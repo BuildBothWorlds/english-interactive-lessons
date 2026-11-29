@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Grade 7 English Week 14 touchscreen classroom activities for Lessons 1-7.">
+  <title>Grade 7 English | Week 14 Touchscreen Challenge</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321;
+      --panel: #10243c;
+      --panel-2: #172e4b;
+      --line: #2e4d72;
+      --text: #f8fbff;
+      --soft: #d8e3f1;
+      --muted: #93a8c1;
+      --cyan: #5de2ea;
+      --yellow: #fff200;
+      --pink: #ff8fa8;
+      --mint: #71e6a2;
+      --orange: #ffb65e;
+      --red: #ff6f7f;
+      --shadow: 0 24px 74px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(93, 226, 234, .14), transparent 28rem),
+        radial-gradient(circle at 100% 12%, rgba(255, 143, 168, .1), transparent 30rem),
+        var(--bg);
+    }
+
+    a, button { touch-action: manipulation; }
+    button { font: inherit; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1660px, 100%);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 18px clamp(18px, 3vw, 46px) 16px;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 13px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .home-link {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--cyan);
+      background: rgba(16, 36, 60, .9);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .brand-kicker,
+    .eyebrow {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .brand-kicker { font-size: clamp(.7rem, 1vw, .9rem); }
+
+    h1 {
+      margin: 5px 0 0;
+      font-size: clamp(1.45rem, 2.4vw, 2.45rem);
+      line-height: 1;
+    }
+
+    .routine {
+      min-width: 340px;
+      min-height: 58px;
+      padding: 8px 16px 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16, 36, 60, .9);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+    }
+
+    .routine-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--bg);
+      background: var(--yellow);
+      font-size: 1.1rem;
+      font-weight: 950;
+    }
+
+    .routine strong { color: var(--text); }
+
+    .lesson-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .lesson-tab {
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(16, 36, 60, .82);
+      color: var(--soft);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .lesson-tab span {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .lesson-tab strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(.82rem, 1.05vw, 1rem);
+    }
+
+    .lesson-tab:hover,
+    .lesson-tab:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .lesson-tab.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 28px rgba(93, 226, 234, .18);
+    }
+
+    .lesson-tab.active span { color: rgba(7, 19, 33, .72); }
+
+    .activity-card {
+      min-height: 0;
+      padding: clamp(16px, 2vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(16, 36, 60, .98), rgba(8, 24, 42, .99));
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto minmax(300px, 1fr) auto;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .activity-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 29%);
+      align-items: end;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      font-size: .78rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 3.55rem);
+      line-height: .99;
+    }
+
+    .instruction {
+      margin: 9px 0 0;
+      color: var(--soft);
+      font-size: clamp(.92rem, 1.3vw, 1.16rem);
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+      color: var(--soft);
+      font-size: .88rem;
+      font-weight: 850;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #08192b;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      transition: width .3s ease;
+    }
+
+    .tier-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tier-step {
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(7, 19, 33, .55);
+      font-size: .72rem;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .tier-step.active[data-tier="START"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+    .tier-step.active[data-tier="BUILD"] { color: var(--bg); background: var(--orange); border-color: var(--orange); }
+    .tier-step.active[data-tier="EXTEND"] { color: var(--bg); background: var(--pink); border-color: var(--pink); }
+
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(330px, .9fr) minmax(460px, 1.2fr);
+      gap: 22px;
+    }
+
+    .prompt-card,
+    .response-card,
+    .finish-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel-2);
+    }
+
+    .prompt-card {
+      min-height: 0;
+      padding: clamp(22px, 3vw, 42px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .challenge-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .tier-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 15px rgba(93, 226, 234, .75);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.25vw, 2.5rem);
+      line-height: 1.18;
+      font-weight: 850;
+    }
+
+    .source-line {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .response-card {
+      min-height: 0;
+      padding: clamp(18px, 2vw, 28px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice {
+      position: relative;
+      min-height: 82px;
+      padding: 15px 16px 15px 50px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      color: var(--text);
+      background: var(--panel);
+      font-size: clamp(.96rem, 1.35vw, 1.24rem);
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .key-hint {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: .78rem;
+      font-weight: 950;
+    }
+
+    .choice:hover,
+    .choice:focus-visible,
+    .tool-button:hover,
+    .tool-button:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .choice.correct {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .choice.correct .key-hint { color: var(--mint); background: var(--bg); }
+
+    .choice.wrong {
+      background: rgba(255, 111, 127, .17);
+      border-color: var(--red);
+    }
+
+    .choice:disabled { cursor: default; transform: none; }
+
+    .oral-gate {
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 242, 0, .58);
+      border-radius: 15px;
+      background: rgba(255, 242, 0, .06);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .oral-gate strong { color: var(--yellow); }
+    .oral-gate p { margin: 4px 0 0; color: var(--soft); }
+
+    .feedback {
+      min-height: 72px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      align-items: center;
+      gap: 13px;
+      background: rgba(7, 19, 33, .74);
+    }
+
+    .feedback-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .feedback strong { font-size: 1.04rem; }
+    .feedback p { margin: 4px 0 0; color: var(--soft); }
+    .feedback.success { border-color: rgba(113, 230, 162, .7); }
+    .feedback.success .feedback-icon { background: var(--mint); }
+    .feedback.error { border-color: rgba(255, 111, 127, .75); }
+    .feedback.error .feedback-icon { color: white; background: var(--red); }
+    .feedback.reveal { border-color: rgba(255, 242, 0, .7); }
+    .feedback.reveal .feedback-icon { background: var(--yellow); }
+
+    .teacher-toolbar {
+      min-height: 56px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .teacher-tip {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .tool-button {
+      min-height: 50px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--soft);
+      background: var(--panel);
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+
+    .tool-button.primary {
+      color: var(--bg);
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .tool-button.confirm {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .tool-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    .finish-card {
+      grid-column: 1 / -1;
+      min-height: 100%;
+      padding: clamp(30px, 5vw, 70px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .finish-inner { width: min(850px, 100%); }
+
+    .finish-mark {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--mint);
+      font-size: 2.45rem;
+      font-weight: 950;
+    }
+
+    .finish-card h3 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+    }
+
+    .finish-card p {
+      max-width: 680px;
+      margin: 14px auto 0;
+      color: var(--soft);
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+      line-height: 1.45;
+    }
+
+    .finish-model {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 7px solid var(--yellow);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--bg);
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    @media (max-width: 1000px) {
+      body { overflow: auto; }
+      .shell { min-height: 100vh; }
+      .lesson-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-tab:last-child { grid-column: span 2; }
+      .stage { grid-template-columns: 1fr; }
+      .teacher-toolbar,
+      .toolbar-left,
+      .toolbar-right { flex-wrap: wrap; }
+      .teacher-tip { max-width: none; flex: 1 1 100%; text-align: left; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .routine { min-width: 0; width: 100%; }
+      .activity-heading { grid-template-columns: 1fr; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .oral-gate { grid-template-columns: 1fr; }
+      .activity-card { overflow: visible; }
+      .teacher-toolbar { flex-direction: column; }
+      .toolbar-left,
+      .toolbar-right { width: 100%; }
+      .tool-button { flex: 1 1 auto; }
+    }
+
+    @media (max-height: 850px) and (min-width: 1001px) {
+      .shell { padding-top: 9px; padding-bottom: 9px; gap: 8px; }
+      .topbar h1 { font-size: 1.7rem; }
+      .routine { min-height: 46px; }
+      .routine-number { width: 36px; height: 36px; }
+      .lesson-tab { min-height: 48px; padding: 6px 10px; }
+      .activity-card { padding: 13px 18px; gap: 9px; grid-template-rows: auto auto minmax(255px, 1fr) auto; }
+      h2 { font-size: clamp(1.7rem, 2.5vw, 2.55rem); }
+      .instruction { margin-top: 5px; }
+      .prompt-card { padding: 20px 28px; }
+      .prompt-text { font-size: clamp(1.2rem, 1.9vw, 1.95rem); }
+      .choice { min-height: 62px; padding-top: 10px; padding-bottom: 10px; }
+      .feedback { min-height: 58px; padding-top: 7px; padding-bottom: 7px; }
+      .teacher-toolbar { min-height: 48px; }
+      .tool-button { min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    .reading-source { font-size:clamp(.95rem,1.2vw,1.12rem); line-height:1.4; color:var(--soft); border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .reading-source strong { display:block; color:var(--cyan); font-size:.78rem; margin-bottom:7px; }
+    .reading-source p { margin:0; }
+    .prompt-card:has(.reading-source) { align-content:start; padding:20px 26px; }
+    .prompt-card:has(.reading-source) .prompt-text { font-size:clamp(1.2rem,1.75vw,1.8rem); }
+    .lesson-tab:focus-visible, .choice:focus-visible, .tool-button:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+    @media(max-width:1150px) and (min-width:1001px){.lesson-tab strong{font-size:.78rem}.lesson-tab{padding-inline:8px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-line">
+        <a class="home-link" href="../index.html" aria-label="Return to lesson library">‹</a>
+        <div>
+          <div class="brand-kicker">MRISB | GRADE 7 ENGLISH</div>
+          <h1>Week 14 Touchscreen Challenge</h1>
+        </div>
+      </div>
+      <div class="routine" aria-label="Classroom routine">
+        <span class="routine-number" id="turnNumber">01</span>
+        <span><strong>Read fully.</strong> Choose carefully. Explain the link.</span>
+      </div>
+    </header>
+
+    <nav class="lesson-tabs" aria-label="Select a lesson"><button class="lesson-tab active" data-lesson="1" aria-pressed="true"><span>Lesson 1</span><strong>Key words</strong></button><button class="lesson-tab" data-lesson="2" aria-pressed="false"><span>Lesson 2</span><strong>Analyze</strong></button><button class="lesson-tab" data-lesson="3" aria-pressed="false"><span>Lesson 3</span><strong>The story</strong></button><button class="lesson-tab" data-lesson="4" aria-pressed="false"><span>Lesson 4</span><strong>Evidence</strong></button><button class="lesson-tab" data-lesson="5" aria-pressed="false"><span>Lesson 5</span><strong>Demonstratives</strong></button><button class="lesson-tab" data-lesson="6" aria-pressed="false"><span>Lesson 6</span><strong>Catch-up</strong></button><button class="lesson-tab" data-lesson="7" aria-pressed="false"><span>Lesson 7</span><strong>Week review</strong></button></nav>
+
+    <main class="activity-card">
+      <section class="activity-heading">
+        <div>
+          <p class="eyebrow" id="activityEyebrow"></p>
+          <h2 id="activityTitle"></h2>
+          <p class="instruction" id="activityInstruction"></p>
+        </div>
+        <div>
+          <div class="score-line"><span id="progressText"></span><span id="scoreText"></span></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <section class="tier-track" aria-label="Challenge level">
+        <div class="tier-step" data-tier="START">START | Recognise</div>
+        <div class="tier-step" data-tier="BUILD">BUILD | Apply</div>
+        <div class="tier-step" data-tier="EXTEND">EXTEND | Justify</div>
+      </section>
+
+      <section class="stage" id="activityStage" aria-live="polite"></section>
+
+      <section class="feedback" id="feedbackPanel" aria-live="assertive">
+        <div class="feedback-icon" id="feedbackIcon">?</div>
+        <div><strong id="feedbackTitle">Read every option</strong><p id="feedbackText">The board player chooses only after the class has formed an answer.</p></div>
+      </section>
+    </main>
+
+    <footer class="teacher-toolbar">
+      <div class="toolbar-left">
+        <button class="tool-button" id="resetButton">Reset lesson</button>
+        <button class="tool-button" id="revealButton">Reveal answer</button>
+        <button class="tool-button" id="soundButton" aria-pressed="true">Sound on</button>
+      </div>
+      <div class="toolbar-right">
+        <span class="teacher-tip" id="teacherTip"></span>
+        <button class="tool-button primary" id="nextButton" disabled>Next challenge</button>
+        <button class="tool-button" id="fullscreenButton">Full screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const lessons = {
+  "1": {
+    "tab": "Key words",
+    "eyebrow": "LESSON 1 | SB p.176 · LC p.69",
+    "title": "Six words in context",
+    "instruction": "Read the sentence. Choose the word or meaning that fits, then explain the clue.",
+    "tip": "Every boy forms an answer before the board turn. Ask: which clue proves it?",
+    "finishTitle": "Six key words, ready to use",
+    "finishText": "Complete LC p.69 A. Then use two key words in one sentence about growing up.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "MEANING | NOUN",
+        "prompt": "Which word means a particular time or event?",
+        "options": [
+          "philosophy",
+          "occasion",
+          "relationship",
+          "sorrow"
+        ],
+        "answer": "occasion",
+        "why": "An occasion is a particular time or event, such as a celebration or a meeting.",
+        "gate": "Name an occasion and explain why it fits.",
+        "tier": "START"
+      },
+      {
+        "label": "MEANING | ADVERB",
+        "prompt": "If the water became slightly warmer, how much did it change?",
+        "options": [
+          "Completely",
+          "Not at all",
+          "As much as possible",
+          "A little"
+        ],
+        "answer": "A little",
+        "why": "Slightly means a little or to a small degree. It describes a limited change.",
+        "gate": "Use slightly in a different sentence.",
+        "tier": "START"
+      },
+      {
+        "label": "CONTEXT | FEELING",
+        "prompt": "After saying goodbye to his closest friend for a long time, Ali felt deep sadness. Which word names this feeling?",
+        "options": [
+          "sorrow",
+          "occasion",
+          "philosophy",
+          "relationship"
+        ],
+        "answer": "sorrow",
+        "why": "Sorrow means deep sadness. The clue is the feeling after a painful goodbye.",
+        "gate": "Which words in the question show the meaning?",
+        "tier": "START"
+      },
+      {
+        "label": "CONTEXT | CONNECTION",
+        "prompt": "Omar trusts his brother and talks to him each day. Which word names their connection?",
+        "options": [
+          "occasion",
+          "sorrow",
+          "relationship",
+          "slightly"
+        ],
+        "answer": "relationship",
+        "why": "A relationship is a connection between people or things. Trust and regular conversation describe this connection.",
+        "gate": "Give a different example of a relationship.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONTEXT | BEHAVIOUR",
+        "prompt": "Even after seeing clear proof that his answer was wrong, Hamza refused to change it. Which adjective fits?",
+        "options": [
+          "stubborn",
+          "slightly",
+          "sorrow",
+          "occasion"
+        ],
+        "answer": "stubborn",
+        "why": "Stubborn describes being unwilling to change an idea or decision. The clear proof makes the refusal important.",
+        "gate": "Explain how this differs from checking an answer carefully.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONTEXT | GUIDING IDEAS",
+        "prompt": "“Treat others fairly, and learn from mistakes” describes Faris’s ideas about living. Which word fits?",
+        "options": [
+          "occasion",
+          "relationship",
+          "sorrow",
+          "philosophy"
+        ],
+        "answer": "philosophy",
+        "why": "A philosophy is a set of ideas about life and how to live. Here the ideas guide behaviour.",
+        "gate": "Explain one action that would follow this philosophy.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "GRAMMAR | WORD CLASS",
+        "prompt": "Which sentence uses slightly correctly?",
+        "options": [
+          "He felt a slightly in his heart.",
+          "The two plans are slightly different.",
+          "It was an important slightly.",
+          "Slightly is my closest friend."
+        ],
+        "answer": "The two plans are slightly different.",
+        "why": "Slightly is an adverb. Here it tells us the small degree of difference.",
+        "gate": "Replace different with another adjective that fits.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "COMPARE | STUBBORN OR DETERMINED?",
+        "prompt": "Which detail most clearly shows stubbornness rather than useful determination?",
+        "options": [
+          "He practises a difficult skill each day.",
+          "He asks for advice and improves his plan.",
+          "He ignores strong evidence and refuses to reconsider.",
+          "He checks whether a new method works."
+        ],
+        "answer": "He ignores strong evidence and refuses to reconsider.",
+        "why": "Determination can include learning and adapting. Ignoring strong evidence shows unwillingness to reconsider.",
+        "gate": "Give a situation in which changing your mind is sensible.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PRECISION | STRONGEST SENTENCE",
+        "prompt": "Which sentence makes both relationship and sorrow clear?",
+        "options": [
+          "His relationship was slightly an occasion of philosophy.",
+          "He sorrow the relationship every morning.",
+          "The occasion relationship became stubbornly a noun.",
+          "His close relationship with his uncle made their long goodbye a time of sorrow."
+        ],
+        "answer": "His close relationship with his uncle made their long goodbye a time of sorrow.",
+        "why": "The sentence shows a close connection and the sadness of a long goodbye. Both meanings fit the grammar.",
+        "gate": "Explain how the two ideas connect.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "REVISION | MEANING AND DETAIL",
+        "prompt": "Which revision best improves “He had ideas and would not change”?",
+        "options": [
+          "His philosophy valued fairness, but he was stubborn about reconsidering one unfair rule.",
+          "His philosophy was an occasion and his ideas were words.",
+          "He slightly sorrow because relationship was stubborn.",
+          "He had very many ideas and still had ideas."
+        ],
+        "answer": "His philosophy valued fairness, but he was stubborn about reconsidering one unfair rule.",
+        "why": "The revision names a guiding belief and a refusal to change. It also creates a meaningful tension between the belief and the behaviour.",
+        "gate": "Explain why his belief and his action may conflict.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "2": {
+    "tab": "Analyze",
+    "eyebrow": "LESSON 2 | SB p.177 · SB pp.178–180",
+    "title": "Thoughts, flashbacks and details",
+    "instruction": "Choose the answer, then explain what the detail shows. Analysis explains; it does not retell.",
+    "tip": "Before each reveal, ask: which technique is it, and what does it show?",
+    "finishTitle": "Ready to analyze",
+    "finishText": "Add two details to your technique table: page, technique and what it shows.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "TECHNIQUE | THOUGHTS",
+        "prompt": "The author stops the action to tell us what Aref is thinking. Which technique is this?",
+        "options": [
+          "a flashback",
+          "showing a character’s thoughts",
+          "a description of a place",
+          "a summary of the plot"
+        ],
+        "answer": "showing a character’s thoughts",
+        "why": "Stopping the action to share a character’s thoughts gives clues to the theme.",
+        "gate": "Say why a character’s thoughts can show the theme.",
+        "tier": "START"
+      },
+      {
+        "label": "TECHNIQUE | FLASHBACK",
+        "prompt": "What is a flashback?",
+        "options": [
+          "the last line of a story",
+          "a description of a place",
+          "a character’s plan for the future",
+          "an event from the past told out of order"
+        ],
+        "answer": "an event from the past told out of order",
+        "why": "A flashback takes the reader back to an earlier event that matters now.",
+        "gate": "Say why an author might use a flashback.",
+        "tier": "START"
+      },
+      {
+        "label": "TECHNIQUE | DETAILS",
+        "prompt": "Why do authors describe a person, place or object in detail?",
+        "options": [
+          "to show relationships between characters and places",
+          "to make the story longer",
+          "to tell the reader the ending",
+          "to list new vocabulary"
+        ],
+        "answer": "to show relationships between characters and places",
+        "why": "Details help the reader understand how characters feel about each other and about places.",
+        "gate": "Name one detail you noticed today.",
+        "tier": "START"
+      },
+      {
+        "label": "ANALYSIS OR RETELLING",
+        "prompt": "Which sentence ANALYZES rather than retells?",
+        "options": [
+          "Aref turns on the television.",
+          "Aref has a drum from Sidi.",
+          "Aref’s wish to be a baby shows that growing up feels hard to him.",
+          "Aref’s mother stands at the door."
+        ],
+        "answer": "Aref’s wish to be a baby shows that growing up feels hard to him.",
+        "why": "Analysis explains what a detail shows. The other sentences only say what happens.",
+        "gate": "Turn one retelling sentence into analysis.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "THOUGHTS | THEME",
+        "prompt": "Aref thinks that babies do not have to explain anything. What does this suggest about growing up?",
+        "options": [
+          "It brings new responsibilities.",
+          "It is always easy.",
+          "It means having no feelings.",
+          "It only happens to babies."
+        ],
+        "answer": "It brings new responsibilities.",
+        "why": "Aref misses a time when he did not have to explain himself, so growing up brings new demands.",
+        "gate": "Say one new responsibility you have now.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "DETAIL | THE DRUM",
+        "prompt": "Aref got his drum from Sidi when he turned four. Why might the author include this detail?",
+        "options": [
+          "It shows Aref dislikes music.",
+          "It explains how drums are made.",
+          "It shows Aref is moving to Muscat.",
+          "It shows his strong connection to Sidi."
+        ],
+        "answer": "It shows his strong connection to Sidi.",
+        "why": "The drum is a gift from Sidi, so it links Aref to his grandfather and his home.",
+        "gate": "Name an object that connects you to someone you love.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "INFERENCE | THE SONG",
+        "prompt": "Aref sings, “No no no, I won’t go.” What can we infer?",
+        "options": [
+          "He wants to move quickly.",
+          "He does not want to leave Oman.",
+          "He is practising for a concert.",
+          "He has forgotten about the move."
+        ],
+        "answer": "He does not want to leave Oman.",
+        "why": "The repeated no shows he is unhappy about leaving.",
+        "gate": "Point to another detail that supports this inference.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "EVIDENCE | BEST SUPPORT",
+        "prompt": "Claim: Aref is very fond of Sidi. Which detail best supports it?",
+        "options": [
+          "He watches a programme about cranes.",
+          "His mother kisses his forehead.",
+          "He says “Yes yes yes!” when Sidi invites him to stay.",
+          "He lies on the rug."
+        ],
+        "answer": "He says “Yes yes yes!” when Sidi invites him to stay.",
+        "why": "His eager answer to Sidi’s invitation shows how much he enjoys being with him.",
+        "gate": "Explain why the other details are weaker.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PURPOSE | THE CRANES",
+        "prompt": "The author shows cranes flying to their winter nesting grounds. Why might she include this?",
+        "options": [
+          "to teach facts about birds",
+          "to show Aref hates television",
+          "to show the story is set in winter",
+          "Like Aref, the birds move from one home to another."
+        ],
+        "answer": "Like Aref, the birds move from one home to another.",
+        "why": "The cranes mirror Aref’s journey: they leave one home for another.",
+        "gate": "Say what the cranes and Aref have in common.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "STRONGEST ANALYSIS",
+        "prompt": "Which answer is the strongest analysis?",
+        "options": [
+          "Aref’s song and his wish to be a baby show that leaving home makes growing up feel hard.",
+          "Aref sings a song and watches TV.",
+          "Aref is sad, and that is all.",
+          "The story is about birds and drums."
+        ],
+        "answer": "Aref’s song and his wish to be a baby show that leaving home makes growing up feel hard.",
+        "why": "The best answer links two details to an idea about growing up.",
+        "gate": "Add a third detail that supports the same idea.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "3": {
+    "tab": "The story",
+    "eyebrow": "LESSON 3 | SB pp.181–183 · LC p.70",
+    "title": "The Turtle of Oman",
+    "instruction": "Choose the answer, then point to the line in the story that proves it.",
+    "tip": "Ask for the proving line before the reveal.",
+    "finishTitle": "Story checked",
+    "finishText": "Complete LC p.70 A and B. Find the line that proves each answer.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "WHO | THE HAPPY SONG",
+        "prompt": "Who can sing “The Happy Song”?",
+        "options": [
+          "Aref’s father",
+          "Sidi",
+          "Aref’s mother",
+          "Aref’s teacher"
+        ],
+        "answer": "Sidi",
+        "why": "Aref’s dad says only Sidi knows it, because Sidi makes it up differently every time.",
+        "gate": "Say why this makes Sidi special to Aref.",
+        "tier": "START"
+      },
+      {
+        "label": "GIFT | THE NEW HAT",
+        "prompt": "What new present does Sidi give Aref?",
+        "options": [
+          "a new drum",
+          "a bicycle",
+          "a phone",
+          "a blue hat with a tassel"
+        ],
+        "answer": "a blue hat with a tassel",
+        "why": "Sidi gives Aref an elegant blue hat with a lush blue tassel.",
+        "gate": "Say why a gift can help someone who is moving.",
+        "tier": "START"
+      },
+      {
+        "label": "TRUE OR FALSE | THE MOVE",
+        "prompt": "“Sidi is moving to the United States with Aref’s family.” True or false?",
+        "options": [
+          "False: Sidi stays in Oman.",
+          "True: Sidi moves too.",
+          "True: Sidi moves first.",
+          "False: Aref stays in Oman."
+        ],
+        "answer": "False: Sidi stays in Oman.",
+        "why": "Sidi stays to look after his home, the frankincense trees and the date palms.",
+        "gate": "Find the line that proves it.",
+        "tier": "START"
+      },
+      {
+        "label": "FLASHBACK | FIND IT",
+        "prompt": "Which part of the story is a flashback?",
+        "options": [
+          "Sidi peels a tangerine.",
+          "Sidi hands Aref two postcards.",
+          "Aref once asked his dad to sing “The Happy Song.”",
+          "The wind blows the curtains."
+        ],
+        "answer": "Aref once asked his dad to sing “The Happy Song.”",
+        "why": "The word once takes us back to an earlier time. The others happen now.",
+        "gate": "Name the clue word that signals a flashback.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "DETAILS | THE HOUSE",
+        "prompt": "Plates piled high with grapes and cherries, Aref’s favourites. What does this detail show?",
+        "options": [
+          "Sidi makes his home welcoming for Aref.",
+          "Sidi does not like fruit.",
+          "The house is empty.",
+          "Aref is hungry and bored."
+        ],
+        "answer": "Sidi makes his home welcoming for Aref.",
+        "why": "Preparing Aref’s favourite fruit shows Sidi’s love and care.",
+        "gate": "Find another detail about Sidi’s house.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "MEANING | SITTI",
+        "prompt": "When the curtains blow, Sidi says, “It’s Sitti welcoming you!” Why?",
+        "options": [
+          "Sitti is hiding behind the curtains.",
+          "Sitti is Aref’s teacher.",
+          "The curtains are brand new.",
+          "Sitti sewed the curtains, so they remind him of her."
+        ],
+        "answer": "Sitti sewed the curtains, so they remind him of her.",
+        "why": "Sitti, Aref’s grandma, sewed the curtains before she died, so they remind Sidi of her.",
+        "gate": "Say how this detail makes the house feel.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "QUOTATION | WHO SAYS IT?",
+        "prompt": "“Friends are everywhere.” Who says this, and why?",
+        "options": [
+          "Aref, to show he is excited",
+          "Sidi, to give Aref hope about making friends",
+          "Aref’s mother, to stop his song",
+          "Aref’s father, to explain the song"
+        ],
+        "answer": "Sidi, to give Aref hope about making friends",
+        "why": "Aref worries about making friends in a new country; Sidi reassures him.",
+        "gate": "Say what Aref is worried about just after this.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "INFERENCE | THE FALCON",
+        "prompt": "Sidi says, “I am the falcon without wings.” What does he mean?",
+        "options": [
+          "He is a real bird.",
+          "He wants to travel the world.",
+          "He cannot fly, so he must stay and look after home.",
+          "He is angry with Aref."
+        ],
+        "answer": "He cannot fly, so he must stay and look after home.",
+        "why": "Sidi does not fly; he stays to protect everything in the nest, like the trees and his house.",
+        "gate": "Say what the nest stands for.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PURPOSE | THE POSTCARDS",
+        "prompt": "Why does Sidi give Aref two postcards?",
+        "options": [
+          "to send letters to his teacher",
+          "to sell them in America",
+          "to show him the way to school",
+          "to help him remember Oman in his new room"
+        ],
+        "answer": "to help him remember Oman in his new room",
+        "why": "Sidi says to pin them on the wall to remember everything and make the new house happy.",
+        "gate": "Say what the turtle beach and camels remind Aref of.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "THEME | CHANGE",
+        "prompt": "Sidi says Aref will be a different boy when he returns. Aref says he will only be “slightly taller.” What does this show?",
+        "options": [
+          "Aref does not want to change, but growing up will change him.",
+          "Aref has stopped growing.",
+          "Sidi wants a new grandson.",
+          "Aref is happy to forget Oman."
+        ],
+        "answer": "Aref does not want to change, but growing up will change him.",
+        "why": "Aref resists change, while Sidi knows growing up changes everyone.",
+        "gate": "Say how you have changed in two years.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "4": {
+    "tab": "Evidence",
+    "eyebrow": "LESSON 4 | SB p.184 · SB p.186",
+    "title": "Evidence that answers the question",
+    "instruction": "Choose the strongest evidence or explanation, then say why.",
+    "tip": "Ask: does this evidence answer the question? What does it show?",
+    "finishTitle": "Ready to write",
+    "finishText": "Write your evidence paragraph: answer, quotation, explanation, link to growing up.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "EVIDENCE | WHAT IS IT?",
+        "prompt": "In an evidence paragraph, what is evidence?",
+        "options": [
+          "your opinion only",
+          "a detail or quotation from the text",
+          "a question for the reader",
+          "a summary of the whole story"
+        ],
+        "answer": "a detail or quotation from the text",
+        "why": "Evidence comes from the text and supports your answer.",
+        "gate": "Read one piece of evidence from your notes.",
+        "tier": "START"
+      },
+      {
+        "label": "PARAGRAPH | ORDER",
+        "prompt": "Which order makes a clear evidence paragraph?",
+        "options": [
+          "evidence → title → answer",
+          "explanation → answer → title",
+          "quotation → quotation → quotation",
+          "answer → evidence → explanation"
+        ],
+        "answer": "answer → evidence → explanation",
+        "why": "Answer the question first, then prove it, then explain how the proof works.",
+        "gate": "Say the three parts in order.",
+        "tier": "START"
+      },
+      {
+        "label": "EXPLANATION | ITS JOB",
+        "prompt": "What does the explanation do in an evidence paragraph?",
+        "options": [
+          "It shows how the evidence supports the answer.",
+          "It repeats the quotation.",
+          "It starts a new topic.",
+          "It lists all the characters."
+        ],
+        "answer": "It shows how the evidence supports the answer.",
+        "why": "Without an explanation, the reader does not know why the quotation matters.",
+        "gate": "Start an explanation with This shows that…",
+        "tier": "START"
+      },
+      {
+        "label": "RELEVANT | CHALLENGE",
+        "prompt": "Question: What is challenging for Aref? Which evidence fits best?",
+        "options": [
+          "“Then you can let them try it on.”",
+          "plates piled high with grapes",
+          "“What if no one likes me?”",
+          "curtains fluttering in the windows"
+        ],
+        "answer": "“What if no one likes me?”",
+        "why": "Aref’s worry about not being liked shows a challenge of growing up.",
+        "gate": "Explain what the quotation shows.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "RELEVANT | REWARD",
+        "prompt": "Question: What is rewarding for Aref? Which evidence fits best?",
+        "options": [
+          "Hearing Sidi’s philosophies makes him feel comfortable.",
+          "He cannot fit the drum in his suitcase.",
+          "He sings, “No no no, I won’t go.”",
+          "He worries people will laugh at his hat."
+        ],
+        "answer": "Hearing Sidi’s philosophies makes him feel comfortable.",
+        "why": "Comfort from Sidi is a reward. The others show challenges.",
+        "gate": "Find a second reward in the story.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "FIGURATIVE | THE HOUSES",
+        "prompt": "Sidi says, “The houses may cry.” Why does the author use this figurative language?",
+        "options": [
+          "because houses really cry",
+          "to describe the weather",
+          "to show the houses are new",
+          "to show the sadness of leaving, while home still waits"
+        ],
+        "answer": "to show the sadness of leaving, while home still waits",
+        "why": "Houses cannot cry; the image shows sorrow at leaving, but the houses, like Sidi, will wait.",
+        "gate": "Say what peeling paint and a crack stand for.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CLOSE READ | CHANGE",
+        "prompt": "What change is Aref experiencing?",
+        "options": [
+          "starting a new sport",
+          "moving from Oman to a new country",
+          "getting a new pet",
+          "moving into Sidi’s house for good"
+        ],
+        "answer": "moving from Oman to a new country",
+        "why": "Aref’s family is moving to the United States for a while.",
+        "gate": "Say how this change affects Aref.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "EXPLAIN | THE LINK",
+        "prompt": "Finish: “Aref sings, ‘No no no, I won’t go.’ This shows…”",
+        "options": [
+          "that he likes singing.",
+          "that the song has six words.",
+          "that he is afraid of leaving the people he loves.",
+          "that he is going to America."
+        ],
+        "answer": "that he is afraid of leaving the people he loves.",
+        "why": "A strong explanation links the evidence to Aref’s feelings, not to facts about the song.",
+        "gate": "Write your own This shows that… sentence.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "COMPARE | STRONGER EVIDENCE",
+        "prompt": "Claim: Sidi helps Aref feel better. Which evidence is strongest?",
+        "options": [
+          "Sidi peels a tangerine.",
+          "Sidi’s house has three small rooms.",
+          "Sidi guards the date palms.",
+          "Sidi tells him, “Friends are everywhere.”"
+        ],
+        "answer": "Sidi tells him, “Friends are everywhere.”",
+        "why": "Only this detail shows Sidi comforting Aref about his worry.",
+        "gate": "Explain your evidence choice to a partner.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "QUALITY | BEST PARAGRAPH",
+        "prompt": "Which is the best start to an evidence paragraph?",
+        "options": [
+          "Leaving Sidi is hardest for Aref. He sings, “No no no, I won’t go,” which shows his fear of change.",
+          "Aref sings a song. The end.",
+          "“No no no, I won’t go.”",
+          "I think the story is good because it is good."
+        ],
+        "answer": "Leaving Sidi is hardest for Aref. He sings, “No no no, I won’t go,” which shows his fear of change.",
+        "why": "It answers, gives evidence and explains in two sentences.",
+        "gate": "Improve one of the weaker starts.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "5": {
+    "tab": "Demonstratives",
+    "eyebrow": "LESSON 5 | LC pp.66–67",
+    "title": "This, that, these or those?",
+    "instruction": "Check one or more than one, near or far, now or past. Choose, then explain.",
+    "tip": "Ask for both reasons before the reveal: number and distance or time.",
+    "finishTitle": "Demonstratives, ready to use",
+    "finishText": "Complete LC pp.66–67 A to C. Then use this or these to link two ideas in your draft.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "NUMBER + DISTANCE | ONE NEAR",
+        "prompt": "I am holding one book in my hand. “___ book is mine.”",
+        "options": [
+          "That",
+          "This",
+          "These",
+          "Those"
+        ],
+        "answer": "This",
+        "why": "The book is singular and near the speaker, so this fits.",
+        "gate": "Name both clues: number and distance.",
+        "tier": "START"
+      },
+      {
+        "label": "NUMBER + DISTANCE | ONE FAR",
+        "prompt": "I point to one clock on the far wall. “___ clock is slow.”",
+        "options": [
+          "This",
+          "These",
+          "Those",
+          "That"
+        ],
+        "answer": "That",
+        "why": "One clock is singular. It is far from the speaker, so use that.",
+        "gate": "How would the sentence change if the clock were in your hand?",
+        "tier": "START"
+      },
+      {
+        "label": "NUMBER + DISTANCE | SEVERAL NEAR",
+        "prompt": "I am holding two pencils. “___ pencils are sharp.”",
+        "options": [
+          "These",
+          "This",
+          "That",
+          "Those"
+        ],
+        "answer": "These",
+        "why": "Two pencils are plural and near the speaker, so use these.",
+        "gate": "Explain why this cannot go before pencils here.",
+        "tier": "START"
+      },
+      {
+        "label": "NUMBER + DISTANCE | SEVERAL FAR",
+        "prompt": "I point across the room to three bags. “___ bags are heavy.”",
+        "options": [
+          "That",
+          "This",
+          "Those",
+          "These"
+        ],
+        "answer": "Those",
+        "why": "The bags are plural and far from the speaker, so those fits.",
+        "gate": "Change the sentence for three bags beside you.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "AGREEMENT | IS OR ARE",
+        "prompt": "Two chairs stand beside me. Which sentence is correct?",
+        "options": [
+          "These chairs are empty.",
+          "These chairs is empty.",
+          "This chairs are empty.",
+          "Those chair is empty."
+        ],
+        "answer": "These chairs are empty.",
+        "why": "These matches the nearby plural chairs, and the plural subject takes are.",
+        "gate": "Explain both the demonstrative and the verb.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "SENTENCE JOB | BEFORE A NOUN OR ALONE",
+        "prompt": "Which pair uses a demonstrative before a noun, then on its own?",
+        "options": [
+          "I have a bag. It is mine.",
+          "A bag is here. The bag is mine.",
+          "Mine is blue. It is a bag.",
+          "This bag is mine. This is mine."
+        ],
+        "answer": "This bag is mine. This is mine.",
+        "why": "In the first sentence this comes before bag. In the second it stands alone and refers to the bag.",
+        "gate": "Give a similar pair using those.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "REPAIR | KEEP THE MEANING",
+        "prompt": "Two books are beside me. Repair: “This books is new.”",
+        "options": [
+          "That books is new.",
+          "These books are new.",
+          "Those book are new.",
+          "This book are new."
+        ],
+        "answer": "These books are new.",
+        "why": "Two nearby books need these and are. The correction keeps both the number and the location.",
+        "gate": "Identify all the changes and explain each one.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "VIEWPOINT | SAME OBJECT",
+        "prompt": "A ball is beside Ali but far from Omar. Each speaks about that one ball. Which pair fits?",
+        "options": [
+          "Ali: “Those ball.” Omar: “These ball.”",
+          "Ali: “That ball.” Omar: “This ball.”",
+          "Ali: “This ball.” Omar: “That ball.”",
+          "Ali: “These balls.” Omar: “Those balls.”"
+        ],
+        "answer": "Ali: “This ball.” Omar: “That ball.”",
+        "why": "The object is singular for both speakers. It is near Ali and far from Omar, so their demonstratives differ.",
+        "gate": "What stays the same, and what changes between the two viewpoints?",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "TIME | NOW OR PAST",
+        "prompt": "“When I was little, I loved cartoons. But ___ years went by quickly.” Which word fits?",
+        "options": [
+          "these",
+          "this",
+          "that",
+          "those"
+        ],
+        "answer": "those",
+        "why": "The years are finished and in the past, and years is plural, so those fits.",
+        "gate": "Say one sentence with these days about now.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "TRANSFER | CHECK THE WHOLE DESCRIPTION",
+        "prompt": "Two bags are beside the speaker. One box is across the room. Which description is accurate?",
+        "options": [
+          "These bags are light, but that box is heavy.",
+          "This bags is light, but those box are heavy.",
+          "Those bags are light, but this box is heavy.",
+          "These bags is light, but that box are heavy."
+        ],
+        "answer": "These bags are light, but that box is heavy.",
+        "why": "These and are match the nearby plural bags. That and is match the distant singular box.",
+        "gate": "Move the box beside the speaker and the bags far away. Say the new sentence.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "6": {
+    "tab": "Catch-up",
+    "eyebrow": "LESSON 6 | Catch-up and correct",
+    "title": "Fix it and finish it",
+    "instruction": "Mixed questions from the week. Choose, then name the rule or the evidence.",
+    "tip": "Students note any question they miss, then return to that task to correct it.",
+    "finishTitle": "Gaps found, gaps fixed",
+    "finishText": "Return to the task linked to any question you missed: SB pp.176–186, LC pp.66–67, LC p.69, LC p.70 or your copybook.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "MEANING | NOUN",
+        "prompt": "Which word means a particular time or event?",
+        "options": [
+          "philosophy",
+          "occasion",
+          "relationship",
+          "sorrow"
+        ],
+        "answer": "occasion",
+        "why": "An occasion is a particular time or event, such as a celebration or a meeting.",
+        "gate": "Name an occasion and explain why it fits.",
+        "tier": "START"
+      },
+      {
+        "label": "NUMBER + DISTANCE | SEVERAL FAR",
+        "prompt": "I point across the room to three bags. “___ bags are heavy.”",
+        "options": [
+          "That",
+          "This",
+          "These",
+          "Those"
+        ],
+        "answer": "Those",
+        "why": "The bags are plural and far from the speaker, so those fits.",
+        "gate": "Change the sentence for three bags beside you.",
+        "tier": "START"
+      },
+      {
+        "label": "TECHNIQUE | FLASHBACK",
+        "prompt": "What is a flashback?",
+        "options": [
+          "an event from the past told out of order",
+          "the last line of a story",
+          "a description of a place",
+          "a character’s plan for the future"
+        ],
+        "answer": "an event from the past told out of order",
+        "why": "A flashback takes the reader back to an earlier event that matters now.",
+        "gate": "Say why an author might use a flashback.",
+        "tier": "START"
+      },
+      {
+        "label": "CONTEXT | BEHAVIOUR",
+        "prompt": "Even after seeing clear proof that his answer was wrong, Hamza refused to change it. Which adjective fits?",
+        "options": [
+          "slightly",
+          "sorrow",
+          "stubborn",
+          "occasion"
+        ],
+        "answer": "stubborn",
+        "why": "Stubborn describes being unwilling to change an idea or decision. The clear proof makes the refusal important.",
+        "gate": "Explain how this differs from checking an answer carefully.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "AGREEMENT | IS OR ARE",
+        "prompt": "Two chairs stand beside me. Which sentence is correct?",
+        "options": [
+          "These chairs are empty.",
+          "These chairs is empty.",
+          "This chairs are empty.",
+          "Those chair is empty."
+        ],
+        "answer": "These chairs are empty.",
+        "why": "These matches the nearby plural chairs, and the plural subject takes are.",
+        "gate": "Explain both the demonstrative and the verb.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "RELEVANT | CHALLENGE",
+        "prompt": "Question: What is challenging for Aref? Which evidence fits best?",
+        "options": [
+          "“Then you can let them try it on.”",
+          "plates piled high with grapes",
+          "curtains fluttering in the windows",
+          "“What if no one likes me?”"
+        ],
+        "answer": "“What if no one likes me?”",
+        "why": "Aref’s worry about not being liked shows a challenge of growing up.",
+        "gate": "Explain what the quotation shows.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "DETAILS | THE HOUSE",
+        "prompt": "Plates piled high with grapes and cherries, Aref’s favourites. What does this detail show?",
+        "options": [
+          "Sidi does not like fruit.",
+          "Sidi makes his home welcoming for Aref.",
+          "The house is empty.",
+          "Aref is hungry and bored."
+        ],
+        "answer": "Sidi makes his home welcoming for Aref.",
+        "why": "Preparing Aref’s favourite fruit shows Sidi’s love and care.",
+        "gate": "Find another detail about Sidi’s house.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "REPAIR | KEEP THE MEANING",
+        "prompt": "Two books are beside me. Repair: “This books is new.”",
+        "options": [
+          "That books is new.",
+          "Those book are new.",
+          "These books are new.",
+          "This book are new."
+        ],
+        "answer": "These books are new.",
+        "why": "Two nearby books need these and are. The correction keeps both the number and the location.",
+        "gate": "Identify all the changes and explain each one.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "EXPLAIN | THE LINK",
+        "prompt": "Finish: “Aref sings, ‘No no no, I won’t go.’ This shows…”",
+        "options": [
+          "that he likes singing.",
+          "that the song has six words.",
+          "that he is going to America.",
+          "that he is afraid of leaving the people he loves."
+        ],
+        "answer": "that he is afraid of leaving the people he loves.",
+        "why": "A strong explanation links the evidence to Aref’s feelings, not to facts about the song.",
+        "gate": "Write your own This shows that… sentence.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "GRAMMAR | WORD CLASS",
+        "prompt": "Which sentence uses slightly correctly?",
+        "options": [
+          "The two plans are slightly different.",
+          "He felt a slightly in his heart.",
+          "It was an important slightly.",
+          "Slightly is my closest friend."
+        ],
+        "answer": "The two plans are slightly different.",
+        "why": "Slightly is an adverb. Here it tells us the small degree of difference.",
+        "gate": "Replace different with another adjective that fits.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "7": {
+    "tab": "Week review",
+    "eyebrow": "LESSON 7 | Week 14 review",
+    "title": "Week 14 review",
+    "instruction": "Use this if the Kahoot is not ready. Answer alone, then check with a partner.",
+    "tip": "Run it like the Kahoot: read each question aloud, give 20 seconds, then reveal.",
+    "finishTitle": "Week 14 complete",
+    "finishText": "Note the two questions the class found hardest and review them next week.",
+    "finishModel": "Finished? Check every answer, correct spelling, capitals and punctuation, complete current book work, try the slide challenge, then read your independent book.",
+    "challenges": [
+      {
+        "label": "CONTEXT | FEELING",
+        "prompt": "After saying goodbye to his closest friend for a long time, Ali felt deep sadness. Which word names this feeling?",
+        "options": [
+          "occasion",
+          "sorrow",
+          "philosophy",
+          "relationship"
+        ],
+        "answer": "sorrow",
+        "why": "Sorrow means deep sadness. The clue is the feeling after a painful goodbye.",
+        "gate": "Which words in the question show the meaning?",
+        "tier": "START"
+      },
+      {
+        "label": "NUMBER + DISTANCE | ONE FAR",
+        "prompt": "I point to one clock on the far wall. “___ clock is slow.”",
+        "options": [
+          "This",
+          "These",
+          "Those",
+          "That"
+        ],
+        "answer": "That",
+        "why": "One clock is singular. It is far from the speaker, so use that.",
+        "gate": "How would the sentence change if the clock were in your hand?",
+        "tier": "START"
+      },
+      {
+        "label": "TECHNIQUE | DETAILS",
+        "prompt": "Why do authors describe a person, place or object in detail?",
+        "options": [
+          "to show relationships between characters and places",
+          "to make the story longer",
+          "to tell the reader the ending",
+          "to list new vocabulary"
+        ],
+        "answer": "to show relationships between characters and places",
+        "why": "Details help the reader understand how characters feel about each other and about places.",
+        "gate": "Name one detail you noticed today.",
+        "tier": "START"
+      },
+      {
+        "label": "CONTEXT | GUIDING IDEAS",
+        "prompt": "“Treat others fairly, and learn from mistakes” describes Faris’s ideas about living. Which word fits?",
+        "options": [
+          "occasion",
+          "relationship",
+          "philosophy",
+          "sorrow"
+        ],
+        "answer": "philosophy",
+        "why": "A philosophy is a set of ideas about life and how to live. Here the ideas guide behaviour.",
+        "gate": "Explain one action that would follow this philosophy.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "SENTENCE JOB | BEFORE A NOUN OR ALONE",
+        "prompt": "Which pair uses a demonstrative before a noun, then on its own?",
+        "options": [
+          "This bag is mine. This is mine.",
+          "I have a bag. It is mine.",
+          "A bag is here. The bag is mine.",
+          "Mine is blue. It is a bag."
+        ],
+        "answer": "This bag is mine. This is mine.",
+        "why": "In the first sentence this comes before bag. In the second it stands alone and refers to the bag.",
+        "gate": "Give a similar pair using those.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "PARAGRAPH | ORDER",
+        "prompt": "Which order makes a clear evidence paragraph?",
+        "options": [
+          "evidence → title → answer",
+          "explanation → answer → title",
+          "quotation → quotation → quotation",
+          "answer → evidence → explanation"
+        ],
+        "answer": "answer → evidence → explanation",
+        "why": "Answer the question first, then prove it, then explain how the proof works.",
+        "gate": "Say the three parts in order.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ANALYSIS OR RETELLING",
+        "prompt": "Which sentence ANALYZES rather than retells?",
+        "options": [
+          "Aref turns on the television.",
+          "Aref’s wish to be a baby shows that growing up feels hard to him.",
+          "Aref has a drum from Sidi.",
+          "Aref’s mother stands at the door."
+        ],
+        "answer": "Aref’s wish to be a baby shows that growing up feels hard to him.",
+        "why": "Analysis explains what a detail shows. The other sentences only say what happens.",
+        "gate": "Turn one retelling sentence into analysis.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "TIME | NOW OR PAST",
+        "prompt": "“When I was little, I loved cartoons. But ___ years went by quickly.” Which word fits?",
+        "options": [
+          "these",
+          "this",
+          "those",
+          "that"
+        ],
+        "answer": "those",
+        "why": "The years are finished and in the past, and years is plural, so those fits.",
+        "gate": "Say one sentence with these days about now.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "COMPARE | STRONGER EVIDENCE",
+        "prompt": "Claim: Sidi helps Aref feel better. Which evidence is strongest?",
+        "options": [
+          "Sidi peels a tangerine.",
+          "Sidi’s house has three small rooms.",
+          "Sidi guards the date palms.",
+          "Sidi tells him, “Friends are everywhere.”"
+        ],
+        "answer": "Sidi tells him, “Friends are everywhere.”",
+        "why": "Only this detail shows Sidi comforting Aref about his worry.",
+        "gate": "Explain your evidence choice to a partner.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "COMPARE | STUBBORN OR DETERMINED?",
+        "prompt": "Which detail most clearly shows stubbornness rather than useful determination?",
+        "options": [
+          "He ignores strong evidence and refuses to reconsider.",
+          "He practises a difficult skill each day.",
+          "He asks for advice and improves his plan.",
+          "He checks whether a new method works."
+        ],
+        "answer": "He ignores strong evidence and refuses to reconsider.",
+        "why": "Determination can include learning and adapting. Ignoring strong evidence shows unwillingness to reconsider.",
+        "gate": "Give a situation in which changing your mind is sensible.",
+        "tier": "EXTEND"
+      }
+    ]
+  }
+};
+
+    const states = {};
+    let currentLesson = 1;
+    let turnNumber = 1;
+    let soundOn = true;
+    let audioContext = null;
+
+    const dom = {
+      tabs: [...document.querySelectorAll('.lesson-tab')],
+      eyebrow: document.getElementById('activityEyebrow'),
+      title: document.getElementById('activityTitle'),
+      instruction: document.getElementById('activityInstruction'),
+      stage: document.getElementById('activityStage'),
+      progressText: document.getElementById('progressText'),
+      scoreText: document.getElementById('scoreText'),
+      progressFill: document.getElementById('progressFill'),
+      tiers: [...document.querySelectorAll('.tier-step')],
+      feedback: document.getElementById('feedbackPanel'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackTitle: document.getElementById('feedbackTitle'),
+      feedbackText: document.getElementById('feedbackText'),
+      tip: document.getElementById('teacherTip'),
+      reset: document.getElementById('resetButton'),
+      reveal: document.getElementById('revealButton'),
+      sound: document.getElementById('soundButton'),
+      next: document.getElementById('nextButton'),
+      fullscreen: document.getElementById('fullscreenButton'),
+      turn: document.getElementById('turnNumber')
+    };
+
+    function newState() {
+      return {
+        index: 0,
+        score: 0,
+        attempts: 0,
+        answered: false,
+        explanationConfirmed: false,
+        revealed: false,
+        finished: false,
+        optionOrder: null
+      };
+    }
+
+    function stateFor(lessonNumber) {
+      if (!states[lessonNumber]) states[lessonNumber] = newState();
+      return states[lessonNumber];
+    }
+
+    function currentChallenge() {
+      const state = stateFor(currentLesson);
+      return lessons[currentLesson].challenges[state.index];
+    }
+
+    function setFeedback(kind, title, text) {
+      dom.feedback.className = `feedback ${kind}`;
+      dom.feedbackIcon.textContent = kind === 'success' ? '✓' : kind === 'error' ? '×' : kind === 'reveal' ? '!' : '?';
+      dom.feedbackTitle.textContent = title;
+      dom.feedbackText.textContent = text;
+    }
+
+    function neutralFeedback() {
+      setFeedback('neutral', 'Read every option', 'The board player chooses only after the class has formed an answer.');
+    }
+
+    function tone(frequency, duration) {
+      if (!soundOn) return;
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.045, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+      } catch (error) {
+        soundOn = false;
+        dom.sound.textContent = 'Sound unavailable';
+      }
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHeader() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      const total = lesson.challenges.length;
+      const itemNumber = state.finished ? total : state.index + 1;
+      dom.eyebrow.textContent = lesson.eyebrow;
+      dom.title.textContent = lesson.title;
+      dom.instruction.textContent = lesson.instruction;
+      dom.tip.textContent = lesson.tip;
+      dom.progressText.textContent = `${itemNumber} of ${total}`;
+      dom.scoreText.textContent = `${state.score} first-try correct`;
+      dom.progressFill.style.width = `${state.finished ? 100 : (state.index / total) * 100}%`;
+      dom.tiers.forEach(step => step.classList.toggle('active', !state.finished && step.dataset.tier === currentChallenge().tier));
+      dom.next.disabled = !state.explanationConfirmed || state.finished;
+      dom.reveal.disabled = state.finished;
+      dom.turn.textContent = String(turnNumber).padStart(2, '0');
+    }
+
+    function render() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      updateHeader();
+
+      if (state.finished) {
+        dom.stage.innerHTML = `
+          <article class="finish-card">
+            <div class="finish-inner">
+              <div class="finish-mark">✓</div>
+              <h3>${lesson.finishTitle}</h3>
+              <p>${lesson.finishText}</p>
+              <div class="finish-model">${lesson.finishModel}</div>
+            </div>
+          </article>`;
+        setFeedback('success', 'Lesson challenge complete', `${state.score} of ${lesson.challenges.length} were correct on the first attempt.`);
+        dom.next.disabled = true;
+        return;
+      }
+
+      const challenge = currentChallenge();
+      dom.stage.innerHTML = `
+        <article class="prompt-card">
+          <div class="challenge-label"><span class="tier-dot"></span>${challenge.tier} | ${challenge.label}</div>
+          ${lesson.practice ? `<div class="reading-source"><strong>Original practice text, not from the book</strong><p>${lesson.practice}</p></div>` : ""}
+          <p class="prompt-text">${challenge.prompt}</p>
+          <div class="source-line">Use the prompt and explain your reasoning.</div>
+        </article>
+        <article class="response-card" id="responseCard"></article>`;
+
+      renderChoices(document.getElementById('responseCard'), challenge, state);
+      if (!state.answered && !state.revealed) neutralFeedback();
+      else if (state.explanationConfirmed) setFeedback('success', 'Reason accepted', challenge.why);
+      else if (state.revealed) setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      else setFeedback('success', 'Correct. Now prove it.', challenge.why);
+    }
+
+    function renderChoices(container, challenge, state) {
+      const options = state.optionOrder || shuffle(challenge.options);
+      state.optionOrder = options;
+      container.innerHTML = `
+        <div class="choice-grid">
+          ${options.map((option, index) => `<button class="choice" data-option="${encodeURIComponent(option)}"><span class="key-hint">${index + 1}</span>${option}</button>`).join('')}
+        </div>
+        <div id="gateArea"></div>`;
+
+      [...container.querySelectorAll('.choice')].forEach(button => {
+        const option = decodeURIComponent(button.dataset.option);
+        if (state.answered || state.revealed) {
+          button.disabled = true;
+          if (option === challenge.answer) button.classList.add('correct');
+        }
+        button.addEventListener('click', () => choose(option, button));
+      });
+
+      if (state.answered || state.revealed) renderGate(challenge, state);
+    }
+
+    function choose(option, button) {
+      const state = stateFor(currentLesson);
+      const challenge = currentChallenge();
+      if (state.answered || state.revealed || button.disabled) return;
+      state.attempts += 1;
+
+      if (option === challenge.answer) {
+        state.answered = true;
+        if (state.attempts === 1) state.score += 1;
+        tone(720, .18);
+        [...document.querySelectorAll('.choice')].forEach(choice => {
+          choice.disabled = true;
+          if (decodeURIComponent(choice.dataset.option) === challenge.answer) choice.classList.add('correct');
+        });
+        setFeedback('success', 'Correct. Now prove it.', challenge.why);
+        renderGate(challenge, state);
+      } else {
+        button.classList.add('wrong');
+        button.disabled = true;
+        tone(190, .16);
+        setFeedback('error', 'Not precise enough', 'Re-read the prompt and every option. Check meaning, grammar and evidence before choosing again.');
+      }
+      updateHeader();
+    }
+
+    function renderGate(challenge, state) {
+      const gateArea = document.getElementById('gateArea');
+      if (!gateArea) return;
+      gateArea.innerHTML = `
+        <div class="oral-gate">
+          <div><strong>Explanation gate</strong><p>${challenge.gate}</p></div>
+          <button class="tool-button confirm" id="confirmExplanation">${state.explanationConfirmed ? 'Explanation confirmed' : 'Explanation heard'}</button>
+        </div>`;
+      const confirm = document.getElementById('confirmExplanation');
+      confirm.disabled = state.explanationConfirmed;
+      confirm.addEventListener('click', () => {
+        state.explanationConfirmed = true;
+        confirm.disabled = true;
+        confirm.textContent = 'Explanation confirmed';
+        setFeedback('success', 'Reason accepted', challenge.why);
+        dom.next.disabled = false;
+        tone(880, .12);
+      });
+    }
+
+    function revealAnswer() {
+      const state = stateFor(currentLesson);
+      if (state.finished) return;
+      const challenge = currentChallenge();
+      state.revealed = true;
+      state.answered = true;
+      render();
+      setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      renderGate(challenge, state);
+    }
+
+    function nextChallenge() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      if (!state.explanationConfirmed) return;
+
+      if (state.index >= lesson.challenges.length - 1) {
+        state.finished = true;
+      } else {
+        state.index += 1;
+        state.attempts = 0;
+        state.answered = false;
+        state.explanationConfirmed = false;
+        state.revealed = false;
+        state.optionOrder = null;
+        turnNumber = turnNumber >= 99 ? 1 : turnNumber + 1;
+      }
+      render();
+    }
+
+    function switchLesson(lessonNumber) {
+      currentLesson = lessonNumber;
+      dom.tabs.forEach(tab => { const active=Number(tab.dataset.lesson) === lessonNumber; tab.classList.toggle('active', active); tab.setAttribute('aria-pressed', String(active)); });
+      window.location.hash = `l${lessonNumber}`;
+      render();
+    }
+
+    function clickChoiceByNumber(number) {
+      const buttons = [...document.querySelectorAll('.choice')];
+      const button = buttons[number - 1];
+      if (button && !button.disabled) button.click();
+    }
+
+    dom.tabs.forEach(tab => tab.addEventListener('click', () => switchLesson(Number(tab.dataset.lesson))));
+    dom.reset.addEventListener('click', () => {
+      states[currentLesson] = newState();
+      render();
+    });
+    dom.reveal.addEventListener('click', revealAnswer);
+    dom.next.addEventListener('click', nextChallenge);
+    dom.sound.addEventListener('click', () => {
+      soundOn = !soundOn;
+      dom.sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+      dom.sound.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) tone(620, .1);
+    });
+    dom.fullscreen.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        setFeedback('error', 'Full screen unavailable', 'Use the browser menu or presentation mode instead.');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      dom.fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey && event.key === 'ArrowRight') {
+        event.preventDefault();
+        switchLesson(currentLesson === 7 ? 1 : currentLesson + 1);
+        return;
+      }
+      if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        switchLesson(currentLesson === 1 ? 7 : currentLesson - 1);
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(event.key)) clickChoiceByNumber(Number(event.key));
+      if (event.key.toLowerCase() === 'e') document.getElementById('confirmExplanation')?.click();
+      if (event.key.toLowerCase() === 'n' && !dom.next.disabled) nextChallenge();
+      if (event.key.toLowerCase() === 'r' && !dom.reveal.disabled) revealAnswer();
+    });
+
+    const hashLesson = Number(window.location.hash.replace('#l', ''));
+    switchLesson(hashLesson >= 1 && hashLesson <= 7 ? hashLesson : 1);
+  </script>
+</body>
+</html>
+
