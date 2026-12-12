@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Grade 8 English Week 16 Lesson 4: Academic Vocabulary: Talking About Happiness. Touchscreen activities.">
+  <title>Grade 8 English | Week 16 Lesson 4 | Academic Vocabulary</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321; --panel: #10243c; --panel-2: #172e4b; --line: #2e4d72;
+      --text: #f8fbff; --soft: #d8e3f1; --muted: #93a8c1;
+      --cyan: #5de2ea; --yellow: #fff200; --pink: #ff8fa8; --mint: #71e6a2; --orange: #ffb65e; --red: #ff6f7f;
+      --shadow: 0 24px 74px rgba(0, 0, 0, .34);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100dvh; overflow-x: hidden;
+      background: radial-gradient(circle at 8% -4%, rgba(93, 226, 234, .14), transparent 28rem),
+                  radial-gradient(circle at 100% 12%, rgba(255, 143, 168, .1), transparent 30rem), var(--bg);
+    }
+    a, button { touch-action: manipulation; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+    .shell { width: min(1660px, 100%); min-height: 100dvh; margin: 0 auto; padding: 18px clamp(18px, 3vw, 46px) 16px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 14px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand-line { display: flex; align-items: center; gap: 14px; }
+    .home-link { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 13px; color: var(--cyan); background: rgba(16, 36, 60, .9); text-decoration: none; font-size: 1.35rem; font-weight: 950; }
+    .kicker { color: var(--cyan); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: clamp(.7rem, 1vw, .9rem); }
+    h1 { margin: 5px 0 0; font-size: clamp(1.4rem, 2.3vw, 2.35rem); line-height: 1.05; }
+    .pick-btn { min-height: 58px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--yellow); color: var(--bg); font-weight: 950; font-size: 1.2rem; box-shadow: var(--shadow); }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+    .tab { min-height: 62px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(16, 36, 60, .82); color: var(--soft); text-align: left; display: grid; gap: 3px; }
+    .tab small { color: var(--muted); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
+    .tab strong { font-size: 1.08rem; }
+    .tab[aria-selected="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
+    .tab[aria-selected="true"] small { color: rgba(7, 19, 33, .7); }
+    .stage { min-height: 0; border: 1px solid var(--line); border-radius: 22px; background: rgba(16, 36, 60, .72); box-shadow: var(--shadow); padding: clamp(16px, 2vw, 28px); }
+    .view { display: none; height: 100%; }
+    .view.active { display: grid; gap: 16px; align-content: start; }
+    .view-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .eyebrow { color: var(--cyan); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; }
+    h2 { margin: 4px 0 0; font-size: clamp(1.5rem, 2.4vw, 2.3rem); }
+    .instruction { margin: 6px 0 0; color: var(--soft); font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn { min-height: 54px; padding: 0 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); color: var(--text); font-weight: 900; font-size: 1.05rem; }
+    .btn.primary { background: var(--mint); border-color: var(--mint); color: var(--bg); }
+    .btn.warn { background: transparent; color: var(--muted); }
+    .timer { min-width: 116px; min-height: 54px; display: grid; place-items: center; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 1.6rem; font-weight: 950; color: var(--yellow); font-variant-numeric: tabular-nums; }
+    .timer.done { color: var(--red); }
+    .bank { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { padding: 10px 18px; border-radius: 999px; background: var(--yellow); color: var(--bg); font-weight: 950; font-size: clamp(1.05rem, 1.5vw, 1.4rem); }
+    .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .item { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; min-height: 92px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); }
+    .num { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--cyan); color: var(--bg); font-weight: 950; font-size: 1.4rem; }
+    .item p { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.3; font-weight: 700; }
+    .gap { display: inline-block; min-width: 140px; border-bottom: 3px solid var(--soft); text-align: center; }
+    .gap.shown { color: var(--yellow); border-color: var(--yellow); }
+    .note { color: var(--muted); font-size: 1.02rem; margin: 0; }
+    /* picture match */
+    .match { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+    .pic-wrap { position: relative; border-radius: 18px; overflow: hidden; background: #eef3f8; aspect-ratio: 1350 / 860; }
+    .pic-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge { position: absolute; top: 14px; left: 14px; padding: 8px 14px; border-radius: 12px; background: var(--bg); color: var(--yellow); font-weight: 950; font-size: 1.05rem; }
+    .side { display: grid; gap: 14px; align-content: start; }
+    .answer { min-height: 170px; border-radius: 18px; border: 2px dashed var(--line); display: grid; place-items: center; text-align: center; padding: 16px; }
+    .answer .word { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 950; color: var(--yellow); }
+    .answer .why { color: var(--soft); font-size: 1.2rem; margin-top: 8px; line-height: 1.35; }
+    .answer .hidden { color: var(--muted); font-size: 1.3rem; font-weight: 900; }
+    .answer.revealed { border-style: solid; border-color: var(--yellow); background: rgba(255, 242, 0, .06); }
+    .nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+    .scores { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+    .team { border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); padding: 8px 6px; text-align: center; display: grid; gap: 4px; }
+    .team b { color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+    .team .pts { font-size: 2rem; font-weight: 950; color: var(--mint); font-variant-numeric: tabular-nums; }
+    .team .row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .team button { min-height: 40px; border: 0; border-radius: 10px; font-weight: 950; font-size: 1.2rem; }
+    .team .plus { background: var(--mint); color: var(--bg); }
+    .team .minus { background: var(--bg); color: var(--muted); }
+    .team.lead { border-color: var(--yellow); }
+    /* worksheet */
+    .ws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .ws-head { grid-column: 1 / -1; color: var(--cyan); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+    .ws button { min-height: 84px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); color: var(--text); display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 10px; padding: 0 16px; text-align: left; }
+    .ws button .num { width: 46px; height: 46px; font-size: 1.2rem; }
+    .ws button span:last-child { font-size: 1.45rem; font-weight: 950; color: var(--muted); }
+    .ws button.shown span:last-child { color: var(--yellow); }
+    /* survey */
+    .survey { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
+    .chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: end; min-height: 420px; padding: 18px 14px 0; border-bottom: 3px solid var(--soft); }
+    .col { display: grid; grid-template-rows: auto 1fr; justify-items: center; height: 100%; align-items: end; }
+    .col .count { font-size: 2rem; font-weight: 950; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .bar { width: 78%; min-height: 6px; border-radius: 12px 12px 0 0; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+    .labels, .ctrls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; padding: 0 14px; }
+    .labels div { text-align: center; font-weight: 900; font-size: 1.15rem; color: var(--soft); }
+    .ctrls div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px; }
+    .ctrls button { min-height: 58px; border: 0; border-radius: 12px; font-size: 1.6rem; font-weight: 950; }
+    .ctrls .plus { background: var(--mint); color: var(--bg); }
+    .ctrls .minus { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+    .facts { display: grid; gap: 12px; align-content: start; }
+    .fact { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); padding: 14px 16px; }
+    .fact small { color: var(--cyan); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    .fact div { font-size: 1.45rem; font-weight: 950; margin-top: 4px; }
+    .frames { border-radius: 16px; background: rgba(255, 242, 0, .08); border: 1px solid rgba(255, 242, 0, .45); padding: 14px 16px; color: var(--soft); font-size: 1.08rem; line-height: 1.45; }
+    .frames b { color: var(--yellow); }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .key { border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); padding: 14px 18px; }
+    .key h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+    .key ol { margin: 0; padding-left: 26px; font-size: 1.35rem; line-height: 1.55; font-weight: 700; }
+    .key ol b { color: var(--yellow); }
+    .hide { display: none !important; }
+    /* picker overlay */
+    .overlay { position: fixed; inset: 0; background: rgba(4, 10, 18, .86); display: grid; place-items: center; z-index: 20; }
+    .overlay.hide { display: none; }
+    .picker { width: min(720px, 92vw); border-radius: 28px; background: var(--panel); border: 2px solid var(--yellow); padding: 34px; text-align: center; box-shadow: var(--shadow); }
+    .picker .big { font-size: clamp(3rem, 8vw, 6rem); font-weight: 950; color: var(--yellow); line-height: 1.05; margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
+    .picker .sub { font-size: clamp(1.6rem, 3.6vw, 2.8rem); font-weight: 950; color: var(--mint); }
+    .picker .tools { justify-content: center; margin-top: 24px; }
+    @media (max-width: 1100px) {
+      .match, .survey { grid-template-columns: 1fr; }
+      .items { grid-template-columns: 1fr; }
+      .ws { grid-template-columns: repeat(2, 1fr); }
+      .scores { grid-template-columns: repeat(5, 1fr); }
+      .keys { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-line">
+      <a class="home-link" href="../index.html" aria-label="All weeks">←</a>
+      <div>
+        <div class="kicker">Grade 8 · Week 16 · Lesson 4</div>
+        <h1>Academic Vocabulary: Talking About Happiness</h1>
+      </div>
+    </div>
+    <button class="pick-btn" id="pickBtn" type="button">Pick a student</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Lesson stages">
+    <button class="tab" role="tab" data-view="before"><small>0–2 min</small><strong>Before check</strong></button>
+    <button class="tab" role="tab" data-view="match"><small>17–23 min</small><strong>Picture match</strong></button>
+    <button class="tab" role="tab" data-view="worksheet"><small>23–29 min</small><strong>Worksheet answers</strong></button>
+    <button class="tab" role="tab" data-view="survey"><small>32–36 min</small><strong>Class survey</strong></button>
+    <button class="tab" role="tab" data-view="after"><small>44–47 min</small><strong>After check</strong></button>
+  </nav>
+
+  <main class="stage">
+    <!-- BEFORE -->
+    <section class="view" id="view-before" aria-label="Before check">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">Before check · on your own</div>
+          <h2>Write the word for each meaning.</h2>
+          <p class="instruction">Copybook: write <b>Before</b> and 1 to 6. Don't know it? Write <b>?</b> No guessing.</p>
+        </div>
+        <div class="tools"><div class="timer" data-timer="120">2:00</div><button class="btn primary" data-start>Start timer</button></div>
+      </div>
+      <div class="bank" id="beforeBank"></div>
+      <div class="items" id="beforeItems"></div>
+      <p class="note">Answers are not shown now. We mark this at the end, in the After check.</p>
+    </section>
+
+    <!-- MATCH -->
+    <section class="view" id="view-match" aria-label="Picture match game">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">Picture match · trios</div>
+          <h2>Which word does this picture show?</h2>
+          <p class="instruction">Writer: write the word in 20 seconds. Show me! Then one student explains: <b>This picture shows ___ because ___.</b></p>
+        </div>
+        <div class="tools"><div class="timer" data-timer="20" id="matchTimer">0:20</div><button class="btn primary" data-start>20 seconds</button></div>
+      </div>
+      <div class="match">
+        <div class="pic-wrap"><img id="matchImg" alt=""><span class="badge" id="matchBadge"></span></div>
+        <div class="side">
+          <div class="answer" id="matchAnswer"></div>
+          <button class="btn primary" id="flipBtn" type="button">Flip: show the answer</button>
+          <div class="nav">
+            <button class="btn" id="prevPic" type="button">← Back</button>
+            <div class="timer" id="picCount" style="color:var(--soft);font-size:1.2rem">1 / 7</div>
+            <button class="btn" id="nextPic" type="button">Next →</button>
+          </div>
+          <p class="note">Tap + for every team that showed the right word. The last picture fits two words and is worth 2 points.</p>
+        </div>
+      </div>
+      <div class="scores" id="scores"></div>
+      <div class="tools"><button class="btn warn" id="resetScores" type="button">Reset scores</button></div>
+    </section>
+
+    <!-- WORKSHEET -->
+    <section class="view" id="view-worksheet" aria-label="Worksheet answers">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">Worksheet · check your answers</div>
+          <h2>Tap a number to show the answer.</h2>
+          <p class="instruction">Tick the right ones. Fix the wrong ones in a different colour.</p>
+        </div>
+        <div class="tools"><button class="btn primary" id="wsAll" type="button">Show all</button><button class="btn warn" id="wsHide" type="button">Hide all</button></div>
+      </div>
+      <div class="ws" id="wsGrid"></div>
+    </section>
+
+    <!-- SURVEY -->
+    <section class="view" id="view-survey" aria-label="Class survey">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">Class survey · one vote each</div>
+          <h2>Which factor affects your happiness the most?</h2>
+          <p class="instruction">Hands up for your factor. The screen helper taps + for every vote.</p>
+        </div>
+        <div class="tools"><button class="btn warn" id="resetSurvey" type="button">Reset votes</button></div>
+      </div>
+      <div class="survey">
+        <div>
+          <div class="chart" id="chart"></div>
+          <div class="labels" id="labels"></div>
+          <div class="ctrls" id="ctrls" style="margin-top:10px"></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><small>Votes counted</small><div id="fTotal">0 out of 26</div></div>
+          <div class="fact"><small>Most votes</small><div id="fMost">–</div></div>
+          <div class="fact"><small>Fewest votes</small><div id="fLeast">–</div></div>
+          <div class="frames"><b>Our class survey shows that</b> ___ out of 26 students chose ___.<br><b>Answers varied from</b> ___ to ___ votes.<br><b>I think</b> ___ <b>affects</b> happiness because ___.</div>
+          <div class="tools"><span class="note">Class size</span><button class="btn" id="sizeDown" type="button">−</button><b id="sizeVal" style="font-size:1.4rem">26</b><button class="btn" id="sizeUp" type="button">+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFTER -->
+    <section class="view" id="view-after" aria-label="After check">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">After check · on your own</div>
+          <h2>Write the missing word in each sentence.</h2>
+          <p class="instruction">Under your Before, write <b>After</b> and 1 to 6. Then mark both with the answers.</p>
+        </div>
+        <div class="tools"><div class="timer" data-timer="90">1:30</div><button class="btn primary" data-start>Start timer</button><button class="btn primary" id="showKeys" type="button">Show answers</button></div>
+      </div>
+      <div class="bank" id="afterBank"></div>
+      <div class="items" id="afterItems"></div>
+      <div class="keys hide" id="keys">
+        <div class="key"><h3>Before check answers</h3><ol id="beforeKey"></ol></div>
+        <div class="key"><h3>After check answers</h3><ol id="afterKey"></ol></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay hide" id="overlay" role="dialog" aria-modal="true" aria-label="Random picker">
+  <div class="picker">
+    <div class="eyebrow">Random picker</div>
+    <div class="big" id="pickTeam">Team ?</div>
+    <div class="sub" id="pickStudent">Student ?</div>
+    <div class="tools">
+      <button class="btn primary" id="pickAgain" type="button">Pick again</button>
+      <button class="btn" id="pickClose" type="button">Close</button>
+    </div>
+    <p class="note" style="margin-top:14px">8 trios (students 1–3) and 1 pair (team 9, students 1–2). Every team is picked once before anyone repeats.</p>
+  </div>
+</div>
+
+<script>
+const WORDS = ['concept', 'survey', 'vary', 'factor', 'affect', 'environment'];
+const BEFORE = [
+  ['an idea', 'concept'],
+  ['to be different', 'vary'],
+  ['one thing that helps make a result', 'factor'],
+  ['the place and things around you', 'environment'],
+  ['a set of questions you ask many people', 'survey'],
+  ['to change something', 'affect'],
+];
+const AFTER = [
+  ['In our ', ', we asked 26 students about their sleep.', 'survey'],
+  ['Noise can ', ' how well you sleep.', 'affect'],
+  ['Friendship is one ', ' that makes people happy.', 'factor'],
+  ['Happiness is a big ', '. People explain it in different ways.', 'concept'],
+  ["Students' answers ", ' from one class to another.', 'vary'],
+  ['Our classroom is a calm ', ' for learning.', 'environment'],
+];
+const PICS = [
+  ['survey', 'survey', 'The phone asks many people the same questions.', 1],
+  ['affect', 'affect', 'The hot sun changes the ice cream: it melts.', 1],
+  ['environment', 'environment', 'A park is a place, with everything around you.', 1],
+  ['vary', 'vary', 'The temperatures are all different.', 1],
+  ['concept', 'concept', 'Happiness is one big idea with many parts.', 1],
+  ['factor', 'factor', 'Each ingredient is one part that makes the cake.', 1],
+  ['stretch', 'environment + affect', 'The environment (dark or sunny) affects how the plant grows.', 2],
+];
+const WS = [
+  ['Part A · everyone', [['1', 'survey'], ['2', 'vary'], ['3', 'factor'], ['4', 'affect'], ['5', 'concept'], ['6', 'environment'], ['7', 'survey'], ['8', 'affect']]],
+  ['Part B · challenge', [['9', 'did'], ['10', 'key'], ['11', 'affect'], ['12', 'from'], ['13', 'safe']]],
+];
+const FACTORS = [['Free time', '#5de2ea'], ['Friends', '#ff8fa8'], ['Family', '#fff200'], ['Sleep', '#71e6a2'], ['Money', '#ffb65e'], ['Exercise', '#a99bff']];
+const TEAMS = 9;
+const KEY = 'g8w16l4-v1';
+const state = Object.assign({ scores: Array(TEAMS).fill(0), votes: Array(6).fill(0), size: 26, pic: 0 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+
+// tabs and hash routing
+const views = ['before', 'match', 'worksheet', 'survey', 'after'];
+function show(v) {
+  if (!views.includes(v)) v = 'before';
+  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.view === v));
+  document.querySelectorAll('.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + v));
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  if (v === 'survey') requestAnimationFrame(drawSurvey);
+}
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => show(t.dataset.view)));
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+// word banks
+[$('#beforeBank'), $('#afterBank')].forEach((b) => WORDS.forEach((w) => b.appendChild(el('span', 'chip', w))));
+BEFORE.forEach(([m], i) => $('#beforeItems').appendChild(el('div', 'item', `<span class="num">${i + 1}</span><p>${m}</p>`)));
+AFTER.forEach(([a, b, w], i) => $('#afterItems').appendChild(el('div', 'item', `<span class="num">${i + 1}</span><p>${a}<span class="gap" data-word="${w}">&nbsp;</span>${b}</p>`)));
+BEFORE.forEach(([m, w]) => $('#beforeKey').appendChild(el('li', '', `${m}: <b>${w}</b>`)));
+AFTER.forEach(([, , w]) => $('#afterKey').appendChild(el('li', '', `<b>${w}</b>`)));
+$('#showKeys').addEventListener('click', () => {
+  const on = $('#keys').classList.toggle('hide') === false;
+  document.querySelectorAll('#afterItems .gap').forEach((g) => { g.textContent = on ? g.dataset.word : ' '; g.classList.toggle('shown', on); });
+  $('#showKeys').textContent = on ? 'Hide answers' : 'Show answers';
+});
+
+// timers
+document.querySelectorAll('[data-start]').forEach((btn) => {
+  const t = btn.parentElement.querySelector('.timer'); let id = null;
+  const total = +t.dataset.timer;
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  btn.addEventListener('click', () => {
+    clearInterval(id); let left = total; t.textContent = fmt(left); t.classList.remove('done');
+    id = setInterval(() => { left--; t.textContent = fmt(Math.max(0, left)); if (left <= 0) { clearInterval(id); t.classList.add('done'); } }, 1000);
+    t._stop = () => { clearInterval(id); t.textContent = fmt(total); t.classList.remove('done'); };
+  });
+});
+
+// picture match
+let flipped = false;
+function drawPic() {
+  const [img, word, why, pts] = PICS[state.pic];
+  $('#matchImg').src = `img/week16-l4/${img}.jpg`;
+  $('#matchImg').alt = `Picture ${state.pic + 1}`;
+  $('#matchBadge').textContent = pts === 2 ? 'Challenge: two words · 2 points' : `Picture ${state.pic + 1}`;
+  $('#picCount').textContent = `${state.pic + 1} / ${PICS.length}`;
+  flipped = false; renderAnswer();
+  const mt = $('#matchTimer'); if (mt._stop) mt._stop();
+}
+function renderAnswer() {
+  const [, word, why] = PICS[state.pic];
+  const a = $('#matchAnswer');
+  a.classList.toggle('revealed', flipped);
+  a.innerHTML = flipped ? `<div><div class="word">${word}</div><div class="why">${why}</div></div>` : '<div class="hidden">Write it. Show it. Then flip.</div>';
+  $('#flipBtn').textContent = flipped ? 'Hide the answer' : 'Flip: show the answer';
+}
+$('#flipBtn').addEventListener('click', () => { flipped = !flipped; renderAnswer(); });
+$('#prevPic').addEventListener('click', () => { state.pic = (state.pic + PICS.length - 1) % PICS.length; save(); drawPic(); });
+$('#nextPic').addEventListener('click', () => { state.pic = (state.pic + 1) % PICS.length; save(); drawPic(); });
+function drawScores() {
+  const box = $('#scores'); box.innerHTML = '';
+  const top = Math.max(...state.scores);
+  state.scores.forEach((p, i) => {
+    const t = el('div', 'team' + (top > 0 && p === top ? ' lead' : ''), `<b>${i === 8 ? 'Pair 9' : 'Team ' + (i + 1)}</b><div class="pts">${p}</div><div class="row"><button class="minus" aria-label="Minus one">−</button><button class="plus" aria-label="Plus one">+</button></div>`);
+    t.querySelector('.plus').addEventListener('click', () => { state.scores[i] += PICS[state.pic][3]; save(); drawScores(); });
+    t.querySelector('.minus').addEventListener('click', () => { state.scores[i] = Math.max(0, state.scores[i] - 1); save(); drawScores(); });
+    box.appendChild(t);
+  });
+}
+$('#resetScores').addEventListener('click', () => { if (confirm('Reset all team scores to 0?')) { state.scores = Array(TEAMS).fill(0); state.pic = 0; save(); drawScores(); drawPic(); } });
+
+// worksheet answers
+WS.forEach(([head, rows]) => {
+  $('#wsGrid').appendChild(el('div', 'ws-head', head));
+  rows.forEach(([n, w]) => {
+    const b = el('button', '', `<span class="num">${n}</span><span>?</span>`);
+    b.addEventListener('click', () => { const on = b.classList.toggle('shown'); b.lastChild.textContent = on ? w : '?'; });
+    b.dataset.word = w; $('#wsGrid').appendChild(b);
+  });
+});
+$('#wsAll').addEventListener('click', () => document.querySelectorAll('#wsGrid button').forEach((b) => { b.classList.add('shown'); b.lastChild.textContent = b.dataset.word; }));
+$('#wsHide').addEventListener('click', () => document.querySelectorAll('#wsGrid button').forEach((b) => { b.classList.remove('shown'); b.lastChild.textContent = '?'; }));
+
+// survey
+FACTORS.forEach(([name, col], i) => {
+  const c = el('div', 'col', `<div class="count" id="cnt${i}">0</div><div class="bar" id="bar${i}" style="background:${col}"></div>`);
+  $('#chart').appendChild(c);
+  $('#labels').appendChild(el('div', '', name));
+  const ctl = el('div', '', `<button class="minus" aria-label="Remove a vote for ${name}">−</button><button class="plus" aria-label="Add a vote for ${name}">+</button>`);
+  ctl.querySelector('.plus').addEventListener('click', () => { state.votes[i]++; save(); drawSurvey(); });
+  ctl.querySelector('.minus').addEventListener('click', () => { state.votes[i] = Math.max(0, state.votes[i] - 1); save(); drawSurvey(); });
+  $('#ctrls').appendChild(ctl);
+});
+function drawSurvey() {
+  const v = state.votes, total = v.reduce((a, b) => a + b, 0), max = Math.max(1, ...v);
+  const chartH = $('#chart').clientHeight - 70;
+  v.forEach((n, i) => { $('#cnt' + i).textContent = n; $('#bar' + i).style.height = Math.max(6, (n / max) * chartH) + 'px'; });
+  $('#fTotal').textContent = `${total} out of ${state.size}`;
+  $('#sizeVal').textContent = state.size;
+  if (!total) { $('#fMost').textContent = '–'; $('#fLeast').textContent = '–'; return; }
+  const hi = Math.max(...v), lo = Math.min(...v);
+  const names = (x) => FACTORS.filter((_, i) => v[i] === x).map((f) => f[0].toLowerCase()).join(' and ');
+  $('#fMost').textContent = `${names(hi)}: ${hi} out of ${state.size}`;
+  $('#fLeast').textContent = `${names(lo)}: ${lo} out of ${state.size}`;
+}
+$('#resetSurvey').addEventListener('click', () => { if (confirm('Reset all votes to 0?')) { state.votes = Array(6).fill(0); save(); drawSurvey(); } });
+$('#sizeUp').addEventListener('click', () => { state.size = Math.min(40, state.size + 1); save(); drawSurvey(); });
+$('#sizeDown').addEventListener('click', () => { state.size = Math.max(1, state.size - 1); save(); drawSurvey(); });
+window.addEventListener('resize', drawSurvey);
+
+// random picker: every team once before any repeat
+let bag = [];
+function pick() {
+  if (!bag.length) bag = Array.from({ length: TEAMS }, (_, i) => i + 1).sort(() => Math.random() - .5);
+  const team = bag.pop(); const student = 1 + Math.floor(Math.random() * (team === 9 ? 2 : 3));
+  let ticks = 0;
+  const spin = setInterval(() => {
+    $('#pickTeam').textContent = (Math.random() < .12 ? 'Pair 9' : 'Team ' + (1 + Math.floor(Math.random() * 8)));
+    $('#pickStudent').textContent = 'Student ' + (1 + Math.floor(Math.random() * 3));
+    if (++ticks > 14) { clearInterval(spin); $('#pickTeam').textContent = team === 9 ? 'Pair 9' : 'Team ' + team; $('#pickStudent').textContent = 'Student ' + student; }
+  }, 70);
+}
+$('#pickBtn').addEventListener('click', () => { $('#overlay').classList.remove('hide'); pick(); });
+$('#pickAgain').addEventListener('click', pick);
+$('#pickClose').addEventListener('click', () => $('#overlay').classList.add('hide'));
+$('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') $('#overlay').classList.add('hide'); });
+
+// keyboard (teacher laptop): arrows move pictures, F flips, P picks
+document.addEventListener('keydown', (e) => {
+  const v = location.hash.slice(1);
+  if (e.key === 'Escape') $('#overlay').classList.add('hide');
+  if (e.key.toLowerCase() === 'p') { $('#overlay').classList.remove('hide'); pick(); }
+  if (v === 'match') {
+    if (e.key === 'ArrowRight') $('#nextPic').click();
+    if (e.key === 'ArrowLeft') $('#prevPic').click();
+    if (e.key.toLowerCase() === 'f' || e.key === ' ') { e.preventDefault(); $('#flipBtn').click(); }
+  }
+});
+
+show(location.hash.slice(1));
+drawPic(); drawScores(); drawSurvey();
+</script>
+</body>
+</html>
