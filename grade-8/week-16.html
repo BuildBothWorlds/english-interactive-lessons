@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Grade 8 English Week 16 touchscreen revision activities for Periods 1-7.">
+  <title>Grade 8 English | Week 16 Revision Challenge</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321;
+      --panel: #10243c;
+      --panel-2: #172e4b;
+      --line: #2e4d72;
+      --text: #f8fbff;
+      --soft: #d8e3f1;
+      --muted: #93a8c1;
+      --cyan: #5de2ea;
+      --yellow: #fff200;
+      --pink: #ff8fa8;
+      --mint: #71e6a2;
+      --orange: #ffb65e;
+      --red: #ff6f7f;
+      --shadow: 0 24px 74px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(93, 226, 234, .14), transparent 28rem),
+        radial-gradient(circle at 100% 12%, rgba(255, 143, 168, .1), transparent 30rem),
+        var(--bg);
+    }
+
+    a, button { touch-action: manipulation; }
+    button { font: inherit; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1660px, 100%);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 18px clamp(18px, 3vw, 46px) 16px;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 13px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .home-link {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--cyan);
+      background: rgba(16, 36, 60, .9);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .brand-kicker,
+    .eyebrow {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .brand-kicker { font-size: clamp(.7rem, 1vw, .9rem); }
+
+    h1 {
+      margin: 5px 0 0;
+      font-size: clamp(1.45rem, 2.4vw, 2.45rem);
+      line-height: 1;
+    }
+
+    .routine {
+      min-width: 340px;
+      min-height: 58px;
+      padding: 8px 16px 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16, 36, 60, .9);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+    }
+
+    .routine-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--bg);
+      background: var(--yellow);
+      font-size: 1.1rem;
+      font-weight: 950;
+    }
+
+    .routine strong { color: var(--text); }
+
+    .lesson-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .lesson-tab {
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(16, 36, 60, .82);
+      color: var(--soft);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .lesson-tab span {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .lesson-tab strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(.82rem, 1.05vw, 1rem);
+    }
+
+    .lesson-tab:hover,
+    .lesson-tab:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .lesson-tab.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 28px rgba(93, 226, 234, .18);
+    }
+
+    .lesson-tab.active span { color: rgba(7, 19, 33, .72); }
+
+    .activity-card {
+      min-height: 0;
+      padding: clamp(16px, 2vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(16, 36, 60, .98), rgba(8, 24, 42, .99));
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto minmax(300px, 1fr) auto;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .activity-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 29%);
+      align-items: end;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      font-size: .78rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 3.55rem);
+      line-height: .99;
+    }
+
+    .instruction {
+      margin: 9px 0 0;
+      color: var(--soft);
+      font-size: clamp(.92rem, 1.3vw, 1.16rem);
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+      color: var(--soft);
+      font-size: .88rem;
+      font-weight: 850;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #08192b;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      transition: width .3s ease;
+    }
+
+    .tier-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tier-step {
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(7, 19, 33, .55);
+      font-size: .72rem;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .tier-step.active[data-tier="START"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+    .tier-step.active[data-tier="BUILD"] { color: var(--bg); background: var(--orange); border-color: var(--orange); }
+    .tier-step.active[data-tier="EXTEND"] { color: var(--bg); background: var(--pink); border-color: var(--pink); }
+
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(330px, .9fr) minmax(460px, 1.2fr);
+      gap: 22px;
+    }
+
+    .prompt-card,
+    .response-card,
+    .finish-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel-2);
+    }
+
+    .prompt-card {
+      min-height: 0;
+      padding: clamp(22px, 3vw, 42px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .challenge-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .tier-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 15px rgba(93, 226, 234, .75);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.25vw, 2.5rem);
+      line-height: 1.18;
+      font-weight: 850;
+    }
+
+    .source-line {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .response-card {
+      min-height: 0;
+      padding: clamp(18px, 2vw, 28px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice {
+      position: relative;
+      min-height: 82px;
+      padding: 15px 16px 15px 50px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      color: var(--text);
+      background: var(--panel);
+      font-size: clamp(.96rem, 1.35vw, 1.24rem);
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .key-hint {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: .78rem;
+      font-weight: 950;
+    }
+
+    .choice:hover,
+    .choice:focus-visible,
+    .tool-button:hover,
+    .tool-button:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .choice.correct {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .choice.correct .key-hint { color: var(--mint); background: var(--bg); }
+
+    .choice.wrong {
+      background: rgba(255, 111, 127, .17);
+      border-color: var(--red);
+    }
+
+    .choice:disabled { cursor: default; transform: none; }
+
+    .oral-gate {
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 242, 0, .58);
+      border-radius: 15px;
+      background: rgba(255, 242, 0, .06);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .oral-gate strong { color: var(--yellow); }
+    .oral-gate p { margin: 4px 0 0; color: var(--soft); }
+
+    .feedback {
+      min-height: 72px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      align-items: center;
+      gap: 13px;
+      background: rgba(7, 19, 33, .74);
+    }
+
+    .feedback-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .feedback strong { font-size: 1.04rem; }
+    .feedback p { margin: 4px 0 0; color: var(--soft); }
+    .feedback.success { border-color: rgba(113, 230, 162, .7); }
+    .feedback.success .feedback-icon { background: var(--mint); }
+    .feedback.error { border-color: rgba(255, 111, 127, .75); }
+    .feedback.error .feedback-icon { color: white; background: var(--red); }
+    .feedback.reveal { border-color: rgba(255, 242, 0, .7); }
+    .feedback.reveal .feedback-icon { background: var(--yellow); }
+
+    .teacher-toolbar {
+      min-height: 56px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .teacher-tip {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .tool-button {
+      min-height: 50px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--soft);
+      background: var(--panel);
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+
+    .tool-button.primary {
+      color: var(--bg);
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .tool-button.confirm {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .tool-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    .finish-card {
+      grid-column: 1 / -1;
+      min-height: 100%;
+      padding: clamp(30px, 5vw, 70px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .finish-inner { width: min(850px, 100%); }
+
+    .finish-mark {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--mint);
+      font-size: 2.45rem;
+      font-weight: 950;
+    }
+
+    .finish-card h3 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+    }
+
+    .finish-card p {
+      max-width: 680px;
+      margin: 14px auto 0;
+      color: var(--soft);
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+      line-height: 1.45;
+    }
+
+    .finish-model {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 7px solid var(--yellow);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--bg);
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    @media (max-width: 1000px) {
+      body { overflow: auto; }
+      .shell { min-height: 100vh; }
+      .lesson-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-tab:last-child { grid-column: span 2; }
+      .stage { grid-template-columns: 1fr; }
+      .teacher-toolbar,
+      .toolbar-left,
+      .toolbar-right { flex-wrap: wrap; }
+      .teacher-tip { max-width: none; flex: 1 1 100%; text-align: left; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .routine { min-width: 0; width: 100%; }
+      .activity-heading { grid-template-columns: 1fr; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .oral-gate { grid-template-columns: 1fr; }
+      .activity-card { overflow: visible; }
+      .teacher-toolbar { flex-direction: column; }
+      .toolbar-left,
+      .toolbar-right { width: 100%; }
+      .tool-button { flex: 1 1 auto; }
+    }
+
+    @media (max-height: 850px) and (min-width: 1001px) {
+      .shell { padding-top: 9px; padding-bottom: 9px; gap: 8px; }
+      .topbar h1 { font-size: 1.7rem; }
+      .routine { min-height: 46px; }
+      .routine-number { width: 36px; height: 36px; }
+      .lesson-tab { min-height: 48px; padding: 6px 10px; }
+      .activity-card { padding: 13px 18px; gap: 9px; grid-template-rows: auto auto minmax(255px, 1fr) auto; }
+      h2 { font-size: clamp(1.7rem, 2.5vw, 2.55rem); }
+      .instruction { margin-top: 5px; }
+      .prompt-card { padding: 20px 28px; }
+      .prompt-text { font-size: clamp(1.2rem, 1.9vw, 1.95rem); }
+      .choice { min-height: 62px; padding-top: 10px; padding-bottom: 10px; }
+      .feedback { min-height: 58px; padding-top: 7px; padding-bottom: 7px; }
+      .teacher-toolbar { min-height: 48px; }
+      .tool-button { min-height: 44px; }
+    }
+
+    .root-bank { font-size: .92rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 10px; }
+    .root-bank summary { cursor: pointer; color: var(--yellow); min-height: 44px; display: flex; align-items: center; font-weight: 850; }
+    .root-bank p { margin: 0; line-height: 1.6; }
+    .tier-step { cursor: pointer; min-height: 44px; font: inherit; font-weight: 850; }
+    .tier-step:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-line">
+        <a class="home-link" href="../index.html" aria-label="Return to lesson library">‹</a>
+        <div>
+          <div class="brand-kicker">MRISB | GRADE 8 ENGLISH</div>
+          <h1>Week 16 Revision Challenge</h1>
+        </div>
+      </div>
+      <div class="routine" aria-label="Classroom routine">
+        <span class="routine-number" id="turnNumber">01</span>
+        <span><strong>Read fully.</strong> Choose carefully. Explain the link.</span>
+      </div>
+    </header>
+
+    <nav class="lesson-tabs" aria-label="Select a lesson">
+      <button class="lesson-tab active" data-lesson="1"><span>Period 1</span><strong>Vocabulary</strong></button>
+      <button class="lesson-tab" data-lesson="2"><span>Period 2</span><strong>Central Ideas</strong></button>
+      <button class="lesson-tab" data-lesson="3"><span>Periods 3–4</span><strong>Grammar</strong></button>
+      <button class="lesson-tab" data-lesson="4"><span>Periods 5–6</span><strong>Argumentative Essay</strong></button>
+      <button class="lesson-tab" data-lesson="5"><span>Period 7</span><strong>Mixed Review</strong></button>
+    </nav>
+
+    <main class="activity-card">
+      <section class="activity-heading">
+        <div>
+          <p class="eyebrow" id="activityEyebrow"></p>
+          <h2 id="activityTitle"></h2>
+          <p class="instruction" id="activityInstruction"></p>
+        </div>
+        <div>
+          <div class="score-line"><span id="progressText"></span><span id="scoreText"></span></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <section class="tier-track" aria-label="Challenge level">
+        <button class="tier-step" data-tier="START" aria-label="Jump to start questions">START | Recognise</button>
+        <button class="tier-step" data-tier="BUILD" aria-label="Jump to build questions">BUILD | Apply</button>
+        <button class="tier-step" data-tier="EXTEND" aria-label="Jump to extend questions">EXTEND | Justify</button>
+      </section>
+
+      <section class="stage" id="activityStage" aria-live="polite"></section>
+
+      <section class="feedback" id="feedbackPanel" aria-live="assertive">
+        <div class="feedback-icon" id="feedbackIcon">?</div>
+        <div><strong id="feedbackTitle">Read every option</strong><p id="feedbackText">The board player chooses only after the class has formed an answer.</p></div>
+      </section>
+    </main>
+
+    <footer class="teacher-toolbar">
+      <div class="toolbar-left">
+        <button class="tool-button" id="resetButton">Reset lesson</button>
+        <button class="tool-button" id="revealButton">Reveal answer</button>
+        <button class="tool-button" id="soundButton" aria-pressed="true">Sound on</button>
+      </div>
+      <div class="toolbar-right">
+        <span class="teacher-tip" id="teacherTip"></span>
+        <button class="tool-button primary" id="nextButton" disabled>Next challenge</button>
+        <button class="tool-button" id="fullscreenButton">Full screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const lessons = {
+  "1": {
+    "eyebrow": "PERIOD 1 | SB 163, 164, 169, 174 · LC 61, 62.A, 64, 68.A",
+    "title": "Unit 4 vocabulary review",
+    "instruction": "Read the whole sentence. Choose the best answer, then prove the meaning with a synonym, an antonym or your own sentence.",
+    "tip": "Use 3–4 challenges as a warm-up. Ask for the clue in the sentence before revealing.",
+    "finishTitle": "Every Unit 4 word, ready for the exam",
+    "finishText": "Finish Vocabulary Worksheets 1–3. Learn a synonym and an antonym for each word.",
+    "finishModel": "A strong answer proves the meaning: The king summoned (called for) his advisors; he did not dismiss them.",
+    "support": "concept · survey · vary · factor · affect · environment · possess · concoction · advisor · summon · handsomely · nourish · raise · bold · order · clear · cure · trouble · DNA · gene · genome · genetic · sample",
+    "supportLabel": "Open word bank",
+    "challenges": [
+      {
+        "tier": "START",
+        "label": "MEANING | CONCEPT",
+        "prompt": "Happiness is a hard ___ to explain because it means different things to different people.",
+        "options": [
+          "concept",
+          "survey",
+          "sample",
+          "advisor"
+        ],
+        "answer": "concept",
+        "why": "A concept is a general idea. Happiness is an idea, not a thing you can touch.",
+        "gate": "Use concept in your own sentence."
+      },
+      {
+        "tier": "START",
+        "label": "SYNONYM | SUMMON",
+        "prompt": "The king summoned his advisors. Which word is a synonym of summon?",
+        "options": [
+          "call for",
+          "send away",
+          "pay",
+          "nourish"
+        ],
+        "answer": "call for",
+        "why": "To summon is to call or send for someone. Send away (dismiss) is the opposite.",
+        "gate": "Say the antonym of summon in a sentence."
+      },
+      {
+        "tier": "BUILD",
+        "label": "ANTONYM | HANDSOMELY",
+        "prompt": "The cook was paid handsomely. Which word is the opposite of handsomely?",
+        "options": [
+          "poorly",
+          "generously",
+          "quickly",
+          "boldly"
+        ],
+        "answer": "poorly",
+        "why": "Handsomely means generously, so poorly is the opposite.",
+        "gate": "Give a synonym of handsomely."
+      },
+      {
+        "tier": "BUILD",
+        "label": "MULTIPLE MEANING | CLEAR",
+        "prompt": "“The water in the lake was so clear that we could see the fish.” What does clear mean here?",
+        "options": [
+          "clean and see-through",
+          "easy to understand",
+          "easy to hear",
+          "bright and sunny"
+        ],
+        "answer": "clean and see-through",
+        "why": "We can see through the water to the fish, so clear means see-through.",
+        "gate": "Use clear to mean easy to understand."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "SCIENCE WORDS | GENETIC",
+        "prompt": "Which sentence uses genetic correctly?",
+        "options": [
+          "Eye colour is genetic; it comes from our parents.",
+          "Each genetic controls one feature.",
+          "The nurse took a genetic of my blood.",
+          "Scientists studied the whole genetic of the plant."
+        ],
+        "answer": "Eye colour is genetic; it comes from our parents.",
+        "why": "Genetic is an adjective meaning related to genes. Gene, sample and genome are nouns.",
+        "gate": "Use gene and genome in one sentence."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "WORD CLASS | AFFECT OR EFFECT",
+        "prompt": "Choose the correct sentence.",
+        "options": [
+          "A noisy environment can affect how well you sleep.",
+          "A noisy environment can effect how well you sleep.",
+          "A noisy environment has an affect on sleep.",
+          "A noisy environment affects on your sleep."
+        ],
+        "answer": "A noisy environment can affect how well you sleep.",
+        "why": "Affect is the verb. Effect is the noun: it has an effect on sleep.",
+        "gate": "Write a sentence with effect as a noun."
+      }
+    ]
+  },
+  "2": {
+    "eyebrow": "PERIOD 2 | SB 175 · LC 69.C",
+    "title": "Central ideas and supporting details",
+    "instruction": "Choose the answer, then explain how you know: is it the topic, the central idea or a supporting detail?",
+    "tip": "Ask: what is the writer's most important point? Which details prove it?",
+    "finishTitle": "Topic → central idea → details",
+    "finishText": "Finish Reading Skills Worksheets 1 and 2. Check every chart has a topic, a central idea and three details.",
+    "finishModel": "Topic: happiness. Central idea: happiness is partly genetic. Detail: about 40 percent of differences in happiness can be explained by genetics.",
+    "support": "Topic = what the text is about (one or two words) · Central idea = the writer's most important point · Supporting detail = an example or an explanation that supports the central idea",
+    "supportLabel": "Open the three parts",
+    "challenges": [
+      {
+        "tier": "START",
+        "label": "DEFINITION | CENTRAL IDEA",
+        "prompt": "What is a central idea?",
+        "options": [
+          "the most important point the writer makes about the topic",
+          "the title of the text",
+          "the first word of every paragraph",
+          "a small detail that describes a picture"
+        ],
+        "answer": "the most important point the writer makes about the topic",
+        "why": "The central idea is the writer's most important point about the topic.",
+        "gate": "What is the difference between a topic and a central idea?"
+      },
+      {
+        "tier": "START",
+        "label": "TOPIC | ONE OR TWO WORDS",
+        "prompt": "A text explains that people in Denmark, Colombia and China describe happiness in different ways. What is the topic?",
+        "options": [
+          "happiness",
+          "Denmark is the happiest country.",
+          "Surveys use many questions.",
+          "China has a large population."
+        ],
+        "answer": "happiness",
+        "why": "The topic is what the text is about, in a word or two. The other answers are sentences or details.",
+        "gate": "Turn the topic into a central idea sentence."
+      },
+      {
+        "tier": "BUILD",
+        "label": "SUPPORTING DETAIL | GENETICS",
+        "prompt": "Central idea: Happiness is partly genetic. Which detail supports it?",
+        "options": [
+          "About 40 percent of differences in happiness can be explained by genetics.",
+          "The speaker thanked the audience at the end.",
+          "Many people like to travel to new places.",
+          "The talk was given on a stage."
+        ],
+        "answer": "About 40 percent of differences in happiness can be explained by genetics.",
+        "why": "The 40 percent figure is evidence that genes play a part in happiness.",
+        "gate": "Is that detail an example or an explanation?"
+      },
+      {
+        "tier": "BUILD",
+        "label": "EXAMPLE OR EXPLANATION",
+        "prompt": "“Exercise matters for happiness because it keeps the body and mind healthy.” What kind of detail is this?",
+        "options": [
+          "an explanation",
+          "an example",
+          "the topic",
+          "a title"
+        ],
+        "answer": "an explanation",
+        "why": "It explains why. The word because gives more information about the idea.",
+        "gate": "Give an example detail for the same idea."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "LABEL | T, CI OR SD",
+        "prompt": "“The study used evidence from over 300,000 people.” Is this the topic, the central idea or a supporting detail?",
+        "options": [
+          "a supporting detail",
+          "the topic",
+          "the central idea",
+          "a conclusion"
+        ],
+        "answer": "a supporting detail",
+        "why": "It is a fact that supports the idea that genes are linked to happiness.",
+        "gate": "Write the central idea it supports."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "WHICH DOES NOT SUPPORT?",
+        "prompt": "Central idea: Green spaces make people happier. Which detail does NOT support it?",
+        "options": [
+          "Some parks close at ten o'clock at night.",
+          "Walking in a forest lowers stress.",
+          "Parks near home help people exercise.",
+          "Parks help neighbours meet each other."
+        ],
+        "answer": "Some parks close at ten o'clock at night.",
+        "why": "Closing times say nothing about happiness. The other details show how green spaces help.",
+        "gate": "Add one more detail that supports the idea."
+      }
+    ]
+  },
+  "3": {
+    "eyebrow": "PERIODS 3–4 | SB 181 · LC 65–66, 70, 71–72",
+    "title": "Indefinite pronouns, clauses and be going to",
+    "instruction": "Choose the correct answer, then say the rule that proves it.",
+    "tip": "Two challenges for each grammar point. Ask for the rule before revealing.",
+    "finishTitle": "Three grammar points, three rules",
+    "finishText": "Finish Grammar Worksheets 1–3. Correct each mistake and write the rule next to it.",
+    "finishModel": "Everyone wants (singular verb). Although the king was rich, he was not happy (comma after the dependent clause). It is going to rain (be + going to + base verb).",
+    "support": "Indefinite pronouns: singular verb, one negative only · Dependent clause = not a complete thought (although, because, if, when, since, while) · be going to = am / is / are + going to + base verb",
+    "supportLabel": "Open the rules",
+    "challenges": [
+      {
+        "tier": "START",
+        "label": "INDEFINITE PRONOUNS | VERB",
+        "prompt": "Choose the correct verb: Everyone ___ to be happy.",
+        "options": [
+          "wants",
+          "want",
+          "are wanting",
+          "have want"
+        ],
+        "answer": "wants",
+        "why": "Indefinite pronouns take a singular verb: everyone wants.",
+        "gate": "Make a sentence with nobody + was."
+      },
+      {
+        "tier": "START",
+        "label": "INDEFINITE PRONOUNS | ONE NEGATIVE",
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "I didn't see anyone at the park.",
+          "I didn't see no one at the park.",
+          "I didn't see nobody at the park.",
+          "I not saw anyone at the park."
+        ],
+        "answer": "I didn't see anyone at the park.",
+        "why": "Use only one negative: didn't + anyone, or saw + no one.",
+        "gate": "Say the same idea with no one."
+      },
+      {
+        "tier": "BUILD",
+        "label": "CLAUSES | DEPENDENT",
+        "prompt": "Which one is a dependent clause?",
+        "options": [
+          "Although the king was rich",
+          "The king was rich.",
+          "His son searched everywhere.",
+          "The happy man had no shirt."
+        ],
+        "answer": "Although the king was rich",
+        "why": "Although makes it an incomplete thought. It needs an independent clause.",
+        "gate": "Finish the sentence with an independent clause."
+      },
+      {
+        "tier": "BUILD",
+        "label": "CLAUSES | COMMA",
+        "prompt": "Which sentence is punctuated correctly?",
+        "options": [
+          "When the bell rang, the students left.",
+          "When the bell rang the students, left.",
+          "When, the bell rang the students left.",
+          "When the bell, rang the students left."
+        ],
+        "answer": "When the bell rang, the students left.",
+        "why": "When the dependent clause comes first, put a comma after it.",
+        "gate": "Move the dependent clause to the end. Do you still need the comma?"
+      },
+      {
+        "tier": "EXTEND",
+        "label": "BE GOING TO | PREDICTION",
+        "prompt": "Look at the dark clouds! It ___ rain.",
+        "options": [
+          "is going to",
+          "are going to",
+          "going to",
+          "is go to"
+        ],
+        "answer": "is going to",
+        "why": "It + is + going to + base verb. We can see the clouds, so it is a prediction.",
+        "gate": "Make it a question."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "BE GOING TO | QUESTIONS",
+        "prompt": "Which question is correct?",
+        "options": [
+          "Is your son going to study biology?",
+          "Your son is going to study biology?",
+          "Is going to your son study biology?",
+          "Is your son going study biology?"
+        ],
+        "answer": "Is your son going to study biology?",
+        "why": "Questions: be + subject + going to + base verb.",
+        "gate": "Answer the question in the negative."
+      }
+    ]
+  },
+  "4": {
+    "eyebrow": "PERIODS 5–6 | SB 96–99 · LC 39",
+    "title": "The 6/7-paragraph argumentative essay",
+    "instruction": "Choose the answer, then name the part of the essay and its job.",
+    "tip": "Use the model essay on SB 99. Point to each part as you reveal.",
+    "finishTitle": "Know every part and its job",
+    "finishText": "Finish the Writing Worksheet. Plan your own essay in the outline.",
+    "finishModel": "Introduction + thesis → reason 1, 2, 3 with evidence → rebuttal → conclusion that restates the thesis.",
+    "support": "1 Introduction: topic + thesis · 2–4 Body: reason + evidence · 5 Rebuttal: counterargument + why you disagree · 6 Conclusion: restate the thesis + summarize the reasons",
+    "supportLabel": "Open the essay plan",
+    "challenges": [
+      {
+        "tier": "START",
+        "label": "STRUCTURE | THESIS",
+        "prompt": "Where does the thesis statement usually go?",
+        "options": [
+          "at the end of the introduction",
+          "at the start of the conclusion",
+          "in the middle of body paragraph 2",
+          "in the title"
+        ],
+        "answer": "at the end of the introduction",
+        "why": "The introduction describes the topic and ends with the thesis: the writer's clear position.",
+        "gate": "What does the conclusion do with the thesis?"
+      },
+      {
+        "tier": "START",
+        "label": "STRUCTURE | ORDER",
+        "prompt": "Which order is correct for a 6-paragraph argumentative essay?",
+        "options": [
+          "introduction → 3 reasons → rebuttal → conclusion",
+          "rebuttal → introduction → 3 reasons → conclusion",
+          "introduction → conclusion → 3 reasons → rebuttal",
+          "3 reasons → introduction → conclusion → rebuttal"
+        ],
+        "answer": "introduction → 3 reasons → rebuttal → conclusion",
+        "why": "Introduce the topic and thesis, give three reasons with evidence, answer the other side, then conclude.",
+        "gate": "Say the job of each paragraph."
+      },
+      {
+        "tier": "BUILD",
+        "label": "BEST THESIS",
+        "prompt": "Topic: Should students wear school uniforms? Choose the best thesis.",
+        "options": [
+          "Students should wear uniforms because they save time, build pride and make everyone equal.",
+          "Many schools have uniforms.",
+          "In this essay, I will write about uniforms.",
+          "Uniforms can be white, grey or blue."
+        ],
+        "answer": "Students should wear uniforms because they save time, build pride and make everyone equal.",
+        "why": "A thesis states a clear position and can preview the reasons.",
+        "gate": "Write a thesis for the opposite position."
+      },
+      {
+        "tier": "BUILD",
+        "label": "EVIDENCE",
+        "prompt": "Reason: Creativity helps leaders solve problems. Which sentence is evidence?",
+        "options": [
+          "Ernest Shackleton made daily routines to keep his men going.",
+          "Creativity is very important.",
+          "I think leaders should be creative.",
+          "In conclusion, creativity matters."
+        ],
+        "answer": "Ernest Shackleton made daily routines to keep his men going.",
+        "why": "Evidence is a fact or an example from the texts. The others are opinions or a conclusion.",
+        "gate": "Find one more piece of evidence from the unit."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "REBUTTAL",
+        "prompt": "Counterargument: Money makes people happier. Which sentence is a rebuttal?",
+        "options": [
+          "However, many people with enough money still do not feel happy.",
+          "Some people believe money makes people happier.",
+          "Money is used to buy food.",
+          "For these reasons, we should spend time with friends."
+        ],
+        "answer": "However, many people with enough money still do not feel happy.",
+        "why": "A rebuttal answers the other side and explains why it is weak.",
+        "gate": "Write a rebuttal with: It is true that ..., but ..."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "TRANSITIONS",
+        "prompt": "Which transition best introduces your answer to the counterargument?",
+        "options": [
+          "However,",
+          "First,",
+          "For example,",
+          "In conclusion,"
+        ],
+        "answer": "However,",
+        "why": "However shows contrast: you turn from the other side's view to your answer.",
+        "gate": "Which transition starts the conclusion?"
+      }
+    ]
+  },
+  "5": {
+    "eyebrow": "PERIOD 7 | WEEKLY REVIEW",
+    "title": "Mixed exam review",
+    "instruction": "Every challenge is from a different part of the exam. Choose the answer, then say which skill it tests.",
+    "tip": "Run these before the Kahoot. Students vote first, then reveal.",
+    "finishTitle": "Ready for the exam",
+    "finishText": "Check your worksheets against the answer keys. Revise the parts you got wrong.",
+    "finishModel": "Vocabulary: meaning, synonym, antonym. Reading: topic, central idea, details. Grammar: pronouns, clauses, be going to. Writing: the six parts of the essay.",
+    "support": "Vocabulary · Central ideas and details · Indefinite pronouns · Independent and dependent clauses · Be going to · Argumentative essay",
+    "supportLabel": "Open the exam topics",
+    "challenges": [
+      {
+        "tier": "START",
+        "label": "VOCABULARY | NOURISH",
+        "prompt": "Fresh fruit and vegetables ___ the body.",
+        "options": [
+          "nourish",
+          "summon",
+          "vary",
+          "possess"
+        ],
+        "answer": "nourish",
+        "why": "To nourish is to feed and help grow.",
+        "gate": "Give the antonym of nourish."
+      },
+      {
+        "tier": "START",
+        "label": "GRAMMAR | INDEFINITE PRONOUN",
+        "prompt": "I looked ___ for my keys, but I couldn't find them.",
+        "options": [
+          "everywhere",
+          "everyone",
+          "everything",
+          "nobody"
+        ],
+        "answer": "everywhere",
+        "why": "Everywhere is a place pronoun. The sentence is about where I looked.",
+        "gate": "Use somewhere in a sentence."
+      },
+      {
+        "tier": "BUILD",
+        "label": "READING | CENTRAL IDEA",
+        "prompt": "“Kindness builds strong relationships. When we help a friend, they trust us more and help us in return.” What is the central idea?",
+        "options": [
+          "Kindness builds strong relationships.",
+          "Friends help us in return.",
+          "They trust us more.",
+          "We help a friend."
+        ],
+        "answer": "Kindness builds strong relationships.",
+        "why": "The first sentence is the main point. The next sentence gives details that support it.",
+        "gate": "Which part is a supporting detail?"
+      },
+      {
+        "tier": "BUILD",
+        "label": "GRAMMAR | BE GOING TO NEGATIVE",
+        "prompt": "We just missed the bus. We ___ on time.",
+        "options": [
+          "are not going to arrive",
+          "not going to arrive",
+          "are going not to arrive",
+          "is not going to arrive"
+        ],
+        "answer": "are not going to arrive",
+        "why": "We + are + not + going to + base verb.",
+        "gate": "Make a negative sentence about tomorrow."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "GRAMMAR | FRAGMENT",
+        "prompt": "Which one is a complete sentence?",
+        "options": [
+          "Since everyone is different, happiness plans should be different.",
+          "Since everyone is different.",
+          "Because happiness is partly genetic.",
+          "Although money is useful."
+        ],
+        "answer": "Since everyone is different, happiness plans should be different.",
+        "why": "It has a dependent clause and an independent clause. The others are fragments.",
+        "gate": "Fix one of the fragments."
+      },
+      {
+        "tier": "EXTEND",
+        "label": "WRITING | CONCLUSION",
+        "prompt": "What should the conclusion of an argumentative essay do?",
+        "options": [
+          "restate the thesis and summarize the reasons",
+          "introduce a brand-new reason",
+          "describe the counterargument for the first time",
+          "copy the introduction word for word"
+        ],
+        "answer": "restate the thesis and summarize the reasons",
+        "why": "The conclusion repeats the position in new words and reminds the reader of the reasons.",
+        "gate": "Start a conclusion with: In conclusion, ..."
+      }
+    ]
+  }
+};
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    const states = {};
+    let currentLesson = 1;
+    let turnNumber = 1;
+    let soundOn = true;
+    let audioContext = null;
+
+    const dom = {
+      tabs: [...document.querySelectorAll('.lesson-tab')],
+      eyebrow: document.getElementById('activityEyebrow'),
+      title: document.getElementById('activityTitle'),
+      instruction: document.getElementById('activityInstruction'),
+      stage: document.getElementById('activityStage'),
+      progressText: document.getElementById('progressText'),
+      scoreText: document.getElementById('scoreText'),
+      progressFill: document.getElementById('progressFill'),
+      tiers: [...document.querySelectorAll('.tier-step')],
+      feedback: document.getElementById('feedbackPanel'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackTitle: document.getElementById('feedbackTitle'),
+      feedbackText: document.getElementById('feedbackText'),
+      tip: document.getElementById('teacherTip'),
+      reset: document.getElementById('resetButton'),
+      reveal: document.getElementById('revealButton'),
+      sound: document.getElementById('soundButton'),
+      next: document.getElementById('nextButton'),
+      fullscreen: document.getElementById('fullscreenButton'),
+      turn: document.getElementById('turnNumber')
+    };
+
+    function newState() {
+      return {
+        index: 0,
+        score: 0,
+        attempts: 0,
+        answered: false,
+        explanationConfirmed: false,
+        revealed: false,
+        finished: false,
+        optionOrder: null,
+        records: {}
+      };
+    }
+
+    function stateFor(lessonNumber) {
+      if (!states[lessonNumber]) states[lessonNumber] = newState();
+      return states[lessonNumber];
+    }
+
+    const questionFields = ['attempts', 'answered', 'explanationConfirmed', 'revealed', 'optionOrder'];
+    function saveQuestion(state) {
+      state.records[state.index] = Object.fromEntries(questionFields.map(key => [key, state[key]]));
+    }
+    function jumpToQuestion(index) {
+      const state = stateFor(currentLesson);
+      saveQuestion(state);
+      state.index = index;
+      state.finished = false;
+      const record = state.records[index] || newState();
+      questionFields.forEach(key => { state[key] = record[key]; });
+      render();
+    }
+    function currentChallenge() {
+      const state = stateFor(currentLesson);
+      return lessons[currentLesson].challenges[state.index];
+    }
+
+    function setFeedback(kind, title, text) {
+      dom.feedback.className = `feedback ${kind}`;
+      dom.feedbackIcon.textContent = kind === 'success' ? '✓' : kind === 'error' ? '×' : kind === 'reveal' ? '!' : '?';
+      dom.feedbackTitle.textContent = title;
+      dom.feedbackText.textContent = text;
+    }
+
+    function neutralFeedback() {
+      setFeedback('neutral', 'Read every option', 'The board player chooses only after the class has formed an answer.');
+    }
+
+    function tone(frequency, duration) {
+      if (!soundOn) return;
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.045, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+      } catch (error) {
+        soundOn = false;
+        dom.sound.textContent = 'Sound unavailable';
+      }
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHeader() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      const total = lesson.challenges.length;
+      const itemNumber = state.finished ? total : state.index + 1;
+      dom.eyebrow.textContent = lesson.eyebrow;
+      dom.title.textContent = lesson.title;
+      dom.instruction.textContent = lesson.instruction;
+      dom.tip.textContent = lesson.tip;
+      dom.progressText.textContent = `${itemNumber} of ${total}`;
+      dom.scoreText.textContent = `${state.score} first-try correct`;
+      dom.progressFill.style.width = `${state.finished ? 100 : (state.index / total) * 100}%`;
+      dom.tiers.forEach(step => step.classList.toggle('active', !state.finished && step.dataset.tier === currentChallenge().tier));
+      dom.next.disabled = !state.explanationConfirmed || state.finished;
+      dom.reveal.disabled = state.finished;
+      dom.turn.textContent = String(turnNumber).padStart(2, '0');
+    }
+
+    function render() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      updateHeader();
+
+      if (state.finished) {
+        dom.stage.innerHTML = `
+          <article class="finish-card">
+            <div class="finish-inner">
+              <div class="finish-mark">✓</div>
+              <h3>${esc(lesson.finishTitle)}</h3>
+              <p>${esc(lesson.finishText)}</p>
+              <div class="finish-model">${esc(lesson.finishModel)}</div>
+            </div>
+          </article>`;
+        setFeedback('success', 'End of challenge bank', `${Object.values(state.records).filter(record => record.answered).length} of ${lesson.challenges.length} explored; ${state.score} correct on the first attempt. Use the level buttons to revisit or extend.`);
+        dom.next.disabled = true;
+        return;
+      }
+
+      const challenge = currentChallenge();
+      dom.stage.innerHTML = `
+        <article class="prompt-card">
+          <div class="challenge-label"><span class="tier-dot"></span>${esc(challenge.tier)} | ${esc(challenge.label)}</div>
+          <p class="prompt-text">${esc(challenge.prompt)}</p>
+          <div class="source-line">Use your reasoning, copybook and the listed SB/LC pages.</div>
+          ${lesson.support ? `<details class="root-bank"><summary>${esc(lesson.supportLabel || 'Open root bank')}</summary><p>${esc(lesson.support)}</p></details>` : ''}
+        </article>
+        <article class="response-card" id="responseCard"></article>`;
+
+      renderChoices(document.getElementById('responseCard'), challenge, state);
+      if (state.explanationConfirmed) setFeedback('success', 'Reason accepted', challenge.why);
+      else if (state.revealed) setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      else if (state.answered) setFeedback('success', 'Correct. Now prove it.', challenge.why);
+      else neutralFeedback();
+    }
+
+    function renderChoices(container, challenge, state) {
+      const options = state.optionOrder || shuffle(challenge.options);
+      state.optionOrder = options;
+      container.innerHTML = `
+        <div class="choice-grid">
+          ${options.map((option, index) => `<button class="choice" data-option="${encodeURIComponent(option)}"><span class="key-hint">${index + 1}</span>${esc(option)}</button>`).join('')}
+        </div>
+        <div id="gateArea"></div>`;
+
+      [...container.querySelectorAll('.choice')].forEach(button => {
+        const option = decodeURIComponent(button.dataset.option);
+        if (state.answered || state.revealed) {
+          button.disabled = true;
+          if (option === challenge.answer) button.classList.add('correct');
+        }
+        button.addEventListener('click', () => choose(option, button));
+      });
+
+      if (state.answered || state.revealed) renderGate(challenge, state);
+    }
+
+    function choose(option, button) {
+      const state = stateFor(currentLesson);
+      const challenge = currentChallenge();
+      if (state.answered || state.revealed || button.disabled) return;
+      state.attempts += 1;
+
+      if (option === challenge.answer) {
+        state.answered = true;
+        if (state.attempts === 1) state.score += 1;
+        tone(720, .18);
+        [...document.querySelectorAll('.choice')].forEach(choice => {
+          choice.disabled = true;
+          if (decodeURIComponent(choice.dataset.option) === challenge.answer) choice.classList.add('correct');
+        });
+        setFeedback('success', 'Correct. Now prove it.', challenge.why);
+        renderGate(challenge, state);
+      } else {
+        button.classList.add('wrong');
+        button.disabled = true;
+        tone(190, .16);
+        setFeedback('error', 'Not precise enough', 'Re-read the prompt and every option. Check meaning, grammar and evidence before choosing again.');
+      }
+      updateHeader();
+    }
+
+    function renderGate(challenge, state) {
+      const gateArea = document.getElementById('gateArea');
+      if (!gateArea) return;
+      gateArea.innerHTML = `
+        <div class="oral-gate">
+          <div><strong>Explanation gate</strong><p>${esc(challenge.gate)}</p></div>
+          <button class="tool-button confirm" id="confirmExplanation">${state.explanationConfirmed ? 'Explanation confirmed' : 'Explanation heard'}</button>
+        </div>`;
+      const confirm = document.getElementById('confirmExplanation');
+      confirm.disabled = state.explanationConfirmed;
+      confirm.addEventListener('click', () => {
+        state.explanationConfirmed = true;
+        confirm.disabled = true;
+        confirm.textContent = 'Explanation confirmed';
+        setFeedback('success', 'Reason accepted', challenge.why);
+        dom.next.disabled = false;
+        tone(880, .12);
+      });
+    }
+
+    function revealAnswer() {
+      const state = stateFor(currentLesson);
+      if (state.finished) return;
+      const challenge = currentChallenge();
+      state.revealed = true;
+      state.answered = true;
+      render();
+      setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      renderGate(challenge, state);
+    }
+
+    function nextChallenge() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      if (!state.explanationConfirmed) return;
+
+      saveQuestion(state);
+      if (state.index >= lesson.challenges.length - 1) {
+        state.finished = true;
+        render();
+      } else {
+        turnNumber = turnNumber >= 99 ? 1 : turnNumber + 1;
+        jumpToQuestion(state.index + 1);
+      }
+    }
+
+    function switchLesson(lessonNumber) {
+      currentLesson = lessonNumber;
+      dom.tabs.forEach(tab => { const active = Number(tab.dataset.lesson) === lessonNumber; tab.classList.toggle('active', active); tab.setAttribute('aria-pressed', String(active)); });
+      window.location.hash = `l${lessonNumber}`;
+      render();
+    }
+
+    function clickChoiceByNumber(number) {
+      const buttons = [...document.querySelectorAll('.choice')];
+      const button = buttons[number - 1];
+      if (button && !button.disabled) button.click();
+    }
+
+    dom.tiers.forEach(step => step.addEventListener('click', () => {
+      const index = lessons[currentLesson].challenges.findIndex(item => item.tier === step.dataset.tier);
+      if (index >= 0) jumpToQuestion(index);
+    }));
+    dom.tabs.forEach(tab => tab.addEventListener('click', () => switchLesson(Number(tab.dataset.lesson))));
+    dom.reset.addEventListener('click', () => {
+      states[currentLesson] = newState();
+      render();
+    });
+    dom.reveal.addEventListener('click', revealAnswer);
+    dom.next.addEventListener('click', nextChallenge);
+    dom.sound.addEventListener('click', () => {
+      soundOn = !soundOn;
+      dom.sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+      dom.sound.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) tone(620, .1);
+    });
+    dom.fullscreen.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        setFeedback('error', 'Full screen unavailable', 'Use the browser menu or presentation mode instead.');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      dom.fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey && event.key === 'ArrowRight') {
+        event.preventDefault();
+        switchLesson(currentLesson === 5 ? 1 : currentLesson + 1);
+        return;
+      }
+      if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        switchLesson(currentLesson === 1 ? 5 : currentLesson - 1);
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(event.key)) clickChoiceByNumber(Number(event.key));
+      if (event.key.toLowerCase() === 'e') document.getElementById('confirmExplanation')?.click();
+      if (event.key.toLowerCase() === 'n' && !dom.next.disabled) nextChallenge();
+      if (event.key.toLowerCase() === 'r' && !dom.reveal.disabled) revealAnswer();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const number = Number(window.location.hash.replace('#l', ''));
+      if (number >= 1 && number <= 5 && number !== currentLesson) switchLesson(number);
+    });
+    const hashLesson = Number(window.location.hash.replace('#l', ''));
+    switchLesson(hashLesson >= 1 && hashLesson <= 5 ? hashLesson : 1);
+  </script>
+</body>
+</html>
