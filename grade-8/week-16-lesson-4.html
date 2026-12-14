@@ -348,8 +348,11 @@ function stage(){
  if(a===29)return speak();
  if(a===32)return vote();
  if(a===34.5||a===36)return report(a===34.5);
- if(a===41)return rule('Peer check &nbsp; / &nbsp; Stay seated','How can you improve one sentence?')+
- '<div class="talk">'+line(0,'Read a neighbour’s work. Check three target words and one number from the chart.')+line(1,'Give one suggestion. Then improve one sentence in your own book. Keep both versions.')+line(2,'One writer will read both versions. What changed?')+'</div>'+note('“Your reason is clear. How many pupils voted for it?”');
+ if(a===41){
+ const steps='<div class="script"><p><strong>41 min</strong> &nbsp; Check a neighbour’s three words and one number. Suggest one change.</p><p><strong>42 min</strong> &nbsp; Improve one sentence in your own book. Keep both versions.</p><p><strong>43 min</strong> &nbsp; One writer reads both versions. What changed?</p></div>';
+ return rule('Peer check &nbsp; / &nbsp; Stay seated','How can you improve one sentence?')+
+ (total()===S.size?'<div class="live">'+chart(false)+steps+'</div>':'<div class="talk">'+line(0,'Read a neighbour’s work. Check three words and one number against the chart on the board.')+line(1,'Give one suggestion. Improve one sentence in your own book. Keep both versions.')+line(2,'One writer will read both versions. What changed?')+'</div>')+note('“Your reason is clear. How many pupils voted for it?”')
+ }
  if(a===44)return after();
  if(a===45.5)return mark();
  if(a===47)return rule('Look back at your three objectives','What can you do now?')+
