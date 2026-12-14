@@ -187,7 +187,7 @@ const $=id=>document.getElementById(id);
 const boardTitle="Academic Vocabulary: Talking About Happiness";
 const labels=["Understand six academic words.","Choose the right word to complete a sentence.","Use three words to talk and write about happiness."];
 const stages=[
-[0,'Before',1],[2,'Teenage happiness',2],[4,'Outcomes',3],[5,'Guess 1',4],[6,'Word 1',5],[7,'Word 2',6],[8,'Word 3',7],[9,'Quick check 1',8],[10,'Guess 2',9],[11,'Word 4',10],[12,'Word 5',11],[13,'Word 6',12],[14,'Quick check 2',13],[15,'Word table',14],[17,'Picture match',15],[23,'Worksheet',16],[27,'Peer check',16],[28,'Mark worksheet',16],[29,'My answer',17],[32,'Class survey',18],[34.5,'Model',19],[36,'Write',20],[41,'Peer feedback',21],[44,'After',22],[45.5,'Mark both',22],[47,'Reflect',23],[48,'Questions',23],[49,'Homework',24]
+[0,'Before',1],[2,'Teenage happiness',2],[4,'Outcomes',3],[5,'Guess 1',4],[6,'Word 1',5],[7,'Word 2',6],[8,'Word 3',7],[9,'Quick check 1',8],[10,'Guess 2',9],[11,'Word 4',10],[12,'Word 5',11],[13,'Word 6',12],[14,'Quick check 2',13],[15,'Word table',14],[17,'Picture match',15],[23,'Worksheet',16],[27,'Peer check',16],[28,'Mark worksheet',16],[29,'My answer',17],[32,'Class survey',18],[34.5,'Read the chart',19],[36,'Write',20],[41,'Peer feedback',21],[44,'After',22],[45.5,'Mark both',22],[47,'Reflect',23],[48,'Questions',23],[49,'Homework',24]
 ];
 const fmt=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
 const minute=n=>Number.isInteger(n)?String(n):fmt(n*60);
@@ -242,20 +242,23 @@ function vote(){
  '<p class="directions">Raise your hand once for your choice. Check the total against the number of pupils here.</p>'+chart(true)+
  '<div class="cue"><em>'+t+' out of '+S.size+' votes</em> &nbsp; '+(t===S.size?'Highest count &nbsp;<strong>'+hi+'</strong> &nbsp; &nbsp; Lowest count &nbsp;<strong>'+lo+'</strong>':(S.size-t)+' still to count')+'</div>'
 }
-function report(model){
- const n=S.size,lo=Math.min(...S.votes),hi=Math.max(...S.votes),leader=FACTORS[S.votes.indexOf(hi)][0].toLowerCase();
- if(total()!==n)return rule('Our class survey','Check the total together.')+'<p>We have counted <strong>'+total()+' out of '+n+'</strong> votes. Everyone gets one vote.</p>'+chart(false)+'<div class="tools">'+btn('backVote','Return to the vote','go')+'</div>';
- const examples=['free time lets me choose what to do','my friends make me laugh','my family makes me feel safe','a good night’s sleep gives me energy','money can help us meet our needs','a walk helps me relax'];
- const opinion=examples[S.votes.indexOf(hi)];
- const tied=S.votes.filter(x=>x===hi).length>1;
- const text=model?'<p>Our class <strong>survey</strong> shows that <em>'+hi+' out of '+n+'</em> '+(n===1?'student':'students')+' chose '+leader+'.</p>'+
- (hi!==lo?'<p>Vote counts <strong>varied</strong> from <em>'+lo+'</em> to <em>'+hi+'</em>.</p>':'<p>Vote counts did not <strong>vary</strong>. Each choice got <em>'+hi+'</em>.</p>')+
- '<p>I think '+leader+(leader==='friends'?' are':' is')+' a key <strong>factor</strong> because '+opinion+'.</p>':
- '<p>Our class <strong>survey</strong> shows that ___ out of '+n+' students chose ___.</p><p>'+(hi!==lo?'Vote counts <strong>varied</strong> from ___ to ___.':'The vote counts did not <strong>vary</strong>. Each choice got ___.')+'</p><p>I think ___ can <strong>affect</strong> happiness because ___.</p>';
- return rule(model?'Our class survey &nbsp; / &nbsp; Model':'Copybook &nbsp; / &nbsp; Work alone',model?'Which sentences describe the chart?':'Write 3 or 4 sentences about our survey.')+
- '<p>'+(model?'Find the three target words. Which sentence gives an opinion?':'Use a real number and <strong>at least three</strong> target words. Choose your own words or use the frames.')+'</p>'+
- '<div class="live">'+chart(false)+'<div class="script">'+text+'</div></div>'+
- note(model?(tied?'Which choices tied? Did everyone agree? Which count proves it?':'Did everyone agree? Which count proves it? What can’t this chart tell us?'):(tied?'Disagree with one of the top choices. Give your reason.':'Can you disagree with the most popular choice? Give a reason.'),model?'Check the evidence.':'Challenge.')
+function discuss(){
+ const n=S.size,lo=Math.min(...S.votes),hi=Math.max(...S.votes);
+ if(total()!==n)return rule('Our class vote','Check the total together.')+'<p>We have counted <strong>'+total()+' out of '+n+'</strong> votes. Everyone gets one vote.</p>'+chart(false)+'<div class="tools">'+btn('backVote','Return to the vote','go')+'</div>';
+ const highCount=S.votes.filter(x=>x===hi).length;
+ const first=hi===lo?'What do you notice about all six counts?':highCount>1?'Which choices tied for the most votes?':'Which choice got the most votes?';
+ return rule('Class vote &nbsp; / &nbsp; '+n+' pupils','What can we tell from the chart?')+
+ '<div class="live">'+chart(false)+'<div class="script"><p>'+first+'</p><p>Which counts are the highest and lowest?</p><p>Did everyone agree? Which number supports your answer?</p></div></div>'+
+ note('What can the chart prove? What is a matter of opinion?')
+}
+function writeFreely(paper=false){
+ const ready=!paper&&total()===S.size;
+ const title=rule('Independent writing &nbsp; / &nbsp; 5 minutes','What do you want to say about happiness?');
+ const task='<p>Write <strong>3 or 4 sentences</strong> in your own words.</p><p>Choose <strong>any three</strong> words from the list. You can use more.</p><p>Include <strong>one real vote count</strong> from the chart.</p>';
+ const live='<div class="live">'+chart(false)+'<div class="script">'+task+'</div></div>';
+ const fallback='<div class="talk">'+task+'</div>';
+ const votes=ready?'<p class="sub">Class vote &nbsp; / &nbsp; '+S.size+' pupils</p>':paper?'<p class="sub">Use the vote counts on the whiteboard.</p>':'<div class="tools">'+btn('backVote','Go to the class vote')+'<span class="sub">The chart appears here when all votes are in.</span></div>';
+ return title+bank(WORDS)+(ready?live:fallback)+votes
 }
 
 const W=WORDS;
@@ -347,11 +350,12 @@ function stage(){
  if(a===28)return worksheet();
  if(a===29)return speak();
  if(a===32)return vote();
- if(a===34.5||a===36)return report(a===34.5);
+ if(a===34.5)return discuss();
+ if(a===36)return writeFreely();
  if(a===41){
- const steps='<div class="script"><p><strong>41 min</strong> &nbsp; Check a neighbour’s three words and one number. Suggest one change.</p><p><strong>42 min</strong> &nbsp; Improve one sentence in your own book. Keep both versions.</p><p><strong>43 min</strong> &nbsp; One writer reads both versions. What changed?</p></div>';
+ const steps='<div class="script"><p><strong>41 min</strong> &nbsp; Check the words your neighbour chose and one number. Suggest one change.</p><p><strong>42 min</strong> &nbsp; Improve one sentence in your own book. Keep both versions.</p><p><strong>43 min</strong> &nbsp; One writer reads both versions. What changed?</p></div>';
  return rule('Peer check &nbsp; / &nbsp; Stay seated','How can you improve one sentence?')+
- (total()===S.size?'<div class="live">'+chart(false)+steps+'</div>':'<div class="talk">'+line(0,'Read a neighbour’s work. Check three words and one number against the chart on the board.')+line(1,'Give one suggestion. Improve one sentence in your own book. Keep both versions.')+line(2,'One writer will read both versions. What changed?')+'</div>')+note('“Your reason is clear. How many pupils voted for it?”')
+ (total()===S.size?'<div class="live">'+chart(false)+steps+'</div>':'<div class="talk">'+line(0,'Check your neighbour’s choice of words and one number against the chart on the board.')+line(1,'Give one suggestion. Improve one sentence in your own book. Keep both versions.')+line(2,'One writer will read both versions. What changed?')+'</div>')+note('“Your reason is clear. How many pupils voted for it?”')
  }
  if(a===44)return after();
  if(a===45.5)return mark();
@@ -386,7 +390,7 @@ function move(d){
    S.pic+=d;miss=-1;hide();render();return
   }
  }
- if(d>0&&(a===32||a===34.5||a===36)&&total()!==S.size){
+ if(d>0&&(a===32||a===34.5)&&total()!==S.size){
   peek('Check the number present and count all the votes.');return
  }
  if(d>0&&a===15)S.pic=0;
@@ -454,7 +458,7 @@ document.addEventListener('keydown',e=>{
 });
 function clearHash(){try{history.replaceState(null,'',location.href.split('#')[0])}catch{}}
 function route(){
- const index=({before:0,slides:1,match:14,worksheet:17,survey:19,after:23})[location.hash.slice(1)];
+ const index=({before:0,slides:1,match:14,worksheet:17,survey:19,write:21,after:23})[location.hash.slice(1)];
  if(Number.isInteger(index)){
   if(index===14){S.pic=0;S.solved.fill(false)}
   clearHash();jump(index)
