@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Grade 7 English Week 16 touchscreen grammar and vocabulary review for Unit 4.">
+  <title>Grade 7 English | Week 16 Grammar and Vocabulary Review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321;
+      --panel: #10243c;
+      --panel-2: #172e4b;
+      --line: #2e4d72;
+      --text: #f8fbff;
+      --soft: #d8e3f1;
+      --muted: #93a8c1;
+      --cyan: #5de2ea;
+      --yellow: #fff200;
+      --pink: #ff8fa8;
+      --mint: #71e6a2;
+      --orange: #ffb65e;
+      --red: #ff6f7f;
+      --shadow: 0 24px 74px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(93, 226, 234, .14), transparent 28rem),
+        radial-gradient(circle at 100% 12%, rgba(255, 143, 168, .1), transparent 30rem),
+        var(--bg);
+    }
+
+    a, button { touch-action: manipulation; }
+    button { font: inherit; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1660px, 100%);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 18px clamp(18px, 3vw, 46px) 16px;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 13px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .home-link {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--cyan);
+      background: rgba(16, 36, 60, .9);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .brand-kicker,
+    .eyebrow {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .brand-kicker { font-size: clamp(.7rem, 1vw, .9rem); }
+
+    h1 {
+      margin: 5px 0 0;
+      font-size: clamp(1.45rem, 2.4vw, 2.45rem);
+      line-height: 1;
+    }
+
+    .routine {
+      min-width: 340px;
+      min-height: 58px;
+      padding: 8px 16px 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16, 36, 60, .9);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+    }
+
+    .routine-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--bg);
+      background: var(--yellow);
+      font-size: 1.1rem;
+      font-weight: 950;
+    }
+
+    .routine strong { color: var(--text); }
+
+    .lesson-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .lesson-tab {
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(16, 36, 60, .82);
+      color: var(--soft);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .lesson-tab span {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .lesson-tab strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(.82rem, 1.05vw, 1rem);
+    }
+
+    .lesson-tab:hover,
+    .lesson-tab:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .lesson-tab.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 28px rgba(93, 226, 234, .18);
+    }
+
+    .lesson-tab.active span { color: rgba(7, 19, 33, .72); }
+
+    .activity-card {
+      min-height: 0;
+      padding: clamp(16px, 2vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(16, 36, 60, .98), rgba(8, 24, 42, .99));
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto minmax(300px, 1fr) auto;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .activity-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 29%);
+      align-items: end;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      font-size: .78rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 3.55rem);
+      line-height: .99;
+    }
+
+    .instruction {
+      margin: 9px 0 0;
+      color: var(--soft);
+      font-size: clamp(.92rem, 1.3vw, 1.16rem);
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+      color: var(--soft);
+      font-size: .88rem;
+      font-weight: 850;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #08192b;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      transition: width .3s ease;
+    }
+
+    .tier-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tier-step {
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(7, 19, 33, .55);
+      font-size: .72rem;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .tier-step.active[data-tier="START"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+    .tier-step.active[data-tier="BUILD"] { color: var(--bg); background: var(--orange); border-color: var(--orange); }
+    .tier-step.active[data-tier="EXTEND"] { color: var(--bg); background: var(--pink); border-color: var(--pink); }
+
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(330px, .9fr) minmax(460px, 1.2fr);
+      gap: 22px;
+    }
+
+    .prompt-card,
+    .response-card,
+    .finish-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel-2);
+    }
+
+    .prompt-card {
+      min-height: 0;
+      padding: clamp(22px, 3vw, 42px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .challenge-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .tier-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 15px rgba(93, 226, 234, .75);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.25vw, 2.5rem);
+      line-height: 1.18;
+      font-weight: 850;
+    }
+
+    .source-line {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .response-card {
+      min-height: 0;
+      padding: clamp(18px, 2vw, 28px);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice {
+      position: relative;
+      min-height: 82px;
+      padding: 15px 16px 15px 50px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      color: var(--text);
+      background: var(--panel);
+      font-size: clamp(.96rem, 1.35vw, 1.24rem);
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .key-hint {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: .78rem;
+      font-weight: 950;
+    }
+
+    .choice:hover,
+    .choice:focus-visible,
+    .tool-button:hover,
+    .tool-button:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .choice.correct {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .choice.correct .key-hint { color: var(--mint); background: var(--bg); }
+
+    .choice.wrong {
+      background: rgba(255, 111, 127, .17);
+      border-color: var(--red);
+    }
+
+    .choice:disabled { cursor: default; transform: none; }
+
+    .oral-gate {
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 242, 0, .58);
+      border-radius: 15px;
+      background: rgba(255, 242, 0, .06);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .oral-gate strong { color: var(--yellow); }
+    .oral-gate p { margin: 4px 0 0; color: var(--soft); }
+
+    .feedback {
+      min-height: 72px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      align-items: center;
+      gap: 13px;
+      background: rgba(7, 19, 33, .74);
+    }
+
+    .feedback-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--muted);
+      font-size: 1.35rem;
+      font-weight: 950;
+    }
+
+    .feedback strong { font-size: 1.04rem; }
+    .feedback p { margin: 4px 0 0; color: var(--soft); }
+    .feedback.success { border-color: rgba(113, 230, 162, .7); }
+    .feedback.success .feedback-icon { background: var(--mint); }
+    .feedback.error { border-color: rgba(255, 111, 127, .75); }
+    .feedback.error .feedback-icon { color: white; background: var(--red); }
+    .feedback.reveal { border-color: rgba(255, 242, 0, .7); }
+    .feedback.reveal .feedback-icon { background: var(--yellow); }
+
+    .teacher-toolbar {
+      min-height: 56px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .teacher-tip {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .tool-button {
+      min-height: 50px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--soft);
+      background: var(--panel);
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, opacity .12s ease;
+    }
+
+    .tool-button.primary {
+      color: var(--bg);
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .tool-button.confirm {
+      color: var(--bg);
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .tool-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    .finish-card {
+      grid-column: 1 / -1;
+      min-height: 100%;
+      padding: clamp(30px, 5vw, 70px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .finish-inner { width: min(850px, 100%); }
+
+    .finish-mark {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--mint);
+      font-size: 2.45rem;
+      font-weight: 950;
+    }
+
+    .finish-card h3 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+    }
+
+    .finish-card p {
+      max-width: 680px;
+      margin: 14px auto 0;
+      color: var(--soft);
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+      line-height: 1.45;
+    }
+
+    .finish-model {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 7px solid var(--yellow);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--bg);
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    @media (max-width: 1000px) {
+      body { overflow: auto; }
+      .shell { min-height: 100vh; }
+      .lesson-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage { grid-template-columns: 1fr; }
+      .teacher-toolbar,
+      .toolbar-left,
+      .toolbar-right { flex-wrap: wrap; }
+      .teacher-tip { max-width: none; flex: 1 1 100%; text-align: left; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .routine { min-width: 0; width: 100%; }
+      .activity-heading { grid-template-columns: 1fr; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .oral-gate { grid-template-columns: 1fr; }
+      .activity-card { overflow: visible; }
+      .teacher-toolbar { flex-direction: column; }
+      .toolbar-left,
+      .toolbar-right { width: 100%; }
+      .tool-button { flex: 1 1 auto; }
+    }
+
+    @media (max-height: 850px) and (min-width: 1001px) {
+      .shell { padding-top: 9px; padding-bottom: 9px; gap: 8px; }
+      .topbar h1 { font-size: 1.7rem; }
+      .routine { min-height: 46px; }
+      .routine-number { width: 36px; height: 36px; }
+      .lesson-tab { min-height: 48px; padding: 6px 10px; }
+      .activity-card { padding: 13px 18px; gap: 9px; grid-template-rows: auto auto minmax(255px, 1fr) auto; }
+      h2 { font-size: clamp(1.7rem, 2.5vw, 2.55rem); }
+      .instruction { margin-top: 5px; }
+      .prompt-card { padding: 20px 28px; }
+      .prompt-text { font-size: clamp(1.2rem, 1.9vw, 1.95rem); }
+      .choice { min-height: 62px; padding-top: 10px; padding-bottom: 10px; }
+      .feedback { min-height: 58px; padding-top: 7px; padding-bottom: 7px; }
+      .teacher-toolbar { min-height: 48px; }
+      .tool-button { min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    .reading-source { font-size:clamp(.95rem,1.2vw,1.12rem); line-height:1.4; color:var(--soft); border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .reading-source strong { display:block; color:var(--cyan); font-size:.78rem; margin-bottom:7px; }
+    .reading-source p { margin:0; }
+    .prompt-card:has(.reading-source) { align-content:start; padding:20px 26px; }
+    .prompt-card:has(.reading-source) .prompt-text { font-size:clamp(1.2rem,1.75vw,1.8rem); }
+    .lesson-tab:focus-visible, .choice:focus-visible, .tool-button:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+    @media(max-width:1150px) and (min-width:1001px){.lesson-tab strong{font-size:.78rem}.lesson-tab{padding-inline:8px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-line">
+        <a class="home-link" href="../index.html" aria-label="Return to lesson library">‹</a>
+        <div>
+          <div class="brand-kicker">MRISB | GRADE 7 ENGLISH</div>
+          <h1>Week 16 Grammar and Vocabulary Review</h1>
+        </div>
+      </div>
+      <div class="routine" aria-label="Classroom routine">
+        <span class="routine-number" id="turnNumber">01</span>
+        <span><strong>Read fully.</strong> Choose carefully. Explain the rule.</span>
+      </div>
+    </header>
+
+    <nav class="lesson-tabs" aria-label="Select a review"><button class="lesson-tab active" data-lesson="1" aria-pressed="true"><span>Vocabulary 1</span><strong>Unit 4 words</strong></button><button class="lesson-tab" data-lesson="2" aria-pressed="false"><span>Vocabulary 2</span><strong>Analogies and meaning</strong></button><button class="lesson-tab" data-lesson="3" aria-pressed="false"><span>Grammar 1</span><strong>Pronouns, this and those</strong></button><button class="lesson-tab" data-lesson="4" aria-pressed="false"><span>Grammar 2</span><strong>Adjectives</strong></button></nav>
+
+    <main class="activity-card">
+      <section class="activity-heading">
+        <div>
+          <p class="eyebrow" id="activityEyebrow"></p>
+          <h2 id="activityTitle"></h2>
+          <p class="instruction" id="activityInstruction"></p>
+        </div>
+        <div>
+          <div class="score-line"><span id="progressText"></span><span id="scoreText"></span></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <section class="tier-track" aria-label="Challenge level">
+        <div class="tier-step" data-tier="START">START | Recognise</div>
+        <div class="tier-step" data-tier="BUILD">BUILD | Apply</div>
+        <div class="tier-step" data-tier="EXTEND">EXTEND | Justify</div>
+      </section>
+
+      <section class="stage" id="activityStage" aria-live="polite"></section>
+
+      <section class="feedback" id="feedbackPanel" aria-live="assertive">
+        <div class="feedback-icon" id="feedbackIcon">?</div>
+        <div><strong id="feedbackTitle">Read every option</strong><p id="feedbackText">The board player chooses only after the class has formed an answer.</p></div>
+      </section>
+    </main>
+
+    <footer class="teacher-toolbar">
+      <div class="toolbar-left">
+        <button class="tool-button" id="resetButton">Reset review</button>
+        <button class="tool-button" id="revealButton">Reveal answer</button>
+        <button class="tool-button" id="soundButton" aria-pressed="true">Sound on</button>
+      </div>
+      <div class="toolbar-right">
+        <span class="teacher-tip" id="teacherTip"></span>
+        <button class="tool-button primary" id="nextButton" disabled>Next challenge</button>
+        <button class="tool-button" id="fullscreenButton">Full screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const lessons = {
+  "1": {
+    "tab": "Unit 4 words",
+    "eyebrow": "VOCABULARY 1 | UNIT 4 WORDS",
+    "title": "Unit 4 words",
+    "instruction": "Read the whole sentence. Find the clue, then choose the word.",
+    "tip": "Ask for the clue before the answer.",
+    "finishTitle": "Unit 4 words reviewed",
+    "finishText": "You matched words to meanings, used clues and checked word class.",
+    "finishModel": "Finished? Write two new sentences in your copybook with the rule or words that were hardest. Then check LC 76–77 and your final draft.",
+    "challenges": [
+      {
+        "label": "MEANING | VERB",
+        "prompt": "Which word means to happen?",
+        "options": [
+          "occur",
+          "reinforce",
+          "navigate",
+          "associate"
+        ],
+        "answer": "occur",
+        "why": "Occur is a verb. For example: Storms occur in winter.",
+        "gate": "Say something that occurs every day at school.",
+        "tier": "START"
+      },
+      {
+        "label": "MEANING | ADJECTIVE",
+        "prompt": "Which word means having many parts or steps?",
+        "options": [
+          "complicated",
+          "significant",
+          "mature",
+          "stubborn"
+        ],
+        "answer": "complicated",
+        "why": "Something complicated is hard to do or understand because it has many parts.",
+        "gate": "Name one thing that is complicated for you.",
+        "tier": "START"
+      },
+      {
+        "label": "MEANING | NOUN",
+        "prompt": "Which word means taking care of yourself without help?",
+        "options": [
+          "self-sufficiency",
+          "supervision",
+          "perception",
+          "reputation"
+        ],
+        "answer": "self-sufficiency",
+        "why": "Self means you, and sufficiency means having enough, so you do not need help.",
+        "gate": "Say one thing you can do without help.",
+        "tier": "START"
+      },
+      {
+        "label": "CONTEXT | FIND THE CLUE",
+        "prompt": "His grandfather died last year. The family still feels deep ___.",
+        "options": [
+          "sorrow",
+          "occasion",
+          "philosophy",
+          "ethic"
+        ],
+        "answer": "sorrow",
+        "why": "A death in the family causes deep sadness, and sorrow means deep sadness.",
+        "gate": "Which words in the sentence are the clue?",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONTEXT | FIND THE CLUE",
+        "prompt": "The photos in the article ___ the writer’s main idea.",
+        "options": [
+          "reinforce",
+          "navigate",
+          "occur",
+          "apprehensive"
+        ],
+        "answer": "reinforce",
+        "why": "Reinforce means to support an idea and make it stronger.",
+        "gate": "Say one way a writer can reinforce an idea.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONTEXT | FIND THE CLUE",
+        "prompt": "“Be kind first” is my father’s ___ of life.",
+        "options": [
+          "philosophy",
+          "supervision",
+          "outcome",
+          "adolescence"
+        ],
+        "answer": "philosophy",
+        "why": "A philosophy is a set of ideas about how to live.",
+        "gate": "Share one idea about how to live well.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONTEXT | FIND THE CLUE",
+        "prompt": "Ali is only ten, but he is very ___. He never blames other people.",
+        "options": [
+          "mature",
+          "apprehensive",
+          "stubborn",
+          "complicated"
+        ],
+        "answer": "mature",
+        "why": "The word but shows a surprise: he is young, but he acts like an adult.",
+        "gate": "Say one thing that a mature student does.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "TWO GAPS | CHECK BOTH",
+        "prompt": "Crossing a busy road alone is a ___. That is why small children need ___.",
+        "options": [
+          "risk / supervision",
+          "supervision / risk",
+          "reputation / independence",
+          "outcome / adolescence"
+        ],
+        "answer": "risk / supervision",
+        "why": "A risk is something that may end badly. Supervision means an adult is watching.",
+        "gate": "Explain why the opposite order does not work.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PRECISION | WORD CLASS",
+        "prompt": "Which sentence uses significant correctly?",
+        "options": [
+          "There was a significant change in his grades, from 60 to 90.",
+          "He is significant that he will win.",
+          "She spoke significant to the class.",
+          "They made a significant of the problem."
+        ],
+        "answer": "There was a significant change in his grades, from 60 to 90.",
+        "why": "Significant is an adjective. Here it describes the noun change.",
+        "gate": "Say your own sentence with a significant change.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PRECISION | MEANING IN USE",
+        "prompt": "Which sentence shows that a person’s perception changed?",
+        "options": [
+          "I thought he was unfriendly, but he is only quiet.",
+          "I met him at school last year.",
+          "He has two brothers and a cat.",
+          "We walked to class together."
+        ],
+        "answer": "I thought he was unfriendly, but he is only quiet.",
+        "why": "Perception is the way you think about something. This speaker now thinks about him in a new way.",
+        "gate": "Say how your perception of something has changed.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "2": {
+    "tab": "Analogies and meaning",
+    "eyebrow": "VOCABULARY 2 | ANALOGIES AND MEANING",
+    "title": "Analogies and meaning",
+    "instruction": "Find the new idea, the known idea and what they share.",
+    "tip": "Ask: is this reason true for both ideas?",
+    "finishTitle": "Analogies reviewed",
+    "finishText": "You found the two ideas, chose strong reasons and compared word feelings.",
+    "finishModel": "Finished? Write two new sentences in your copybook with the rule or words that were hardest. Then check LC 76–77 and your final draft.",
+    "challenges": [
+      {
+        "label": "ANALOGY | SIGNAL WORD",
+        "prompt": "Planning your day is like drawing a map. Which word signals the analogy?",
+        "options": [
+          "like",
+          "planning",
+          "day",
+          "drawing"
+        ],
+        "answer": "like",
+        "why": "Like tells us that two ideas are being compared.",
+        "gate": "Say another signal word for an analogy.",
+        "tier": "START"
+      },
+      {
+        "label": "ANALOGY | KNOWN IDEA",
+        "prompt": "The heart is like a pump. Which idea helps us understand the heart?",
+        "options": [
+          "the pump",
+          "the heart",
+          "the word like",
+          "the body"
+        ],
+        "answer": "the pump",
+        "why": "We can see how a pump works, so it helps us understand the heart.",
+        "gate": "What do a heart and a pump both do?",
+        "tier": "START"
+      },
+      {
+        "label": "WORD MEANING | OPPOSITE",
+        "prompt": "Which word is the opposite of slightly?",
+        "options": [
+          "greatly",
+          "a little",
+          "somewhat",
+          "a bit"
+        ],
+        "answer": "greatly",
+        "why": "Slightly means a little. Greatly means a lot.",
+        "gate": "Use slightly in a sentence about the weather.",
+        "tier": "START"
+      },
+      {
+        "label": "ANALOGY | COMPLETE IT",
+        "prompt": "A good friend is like an umbrella because ___.",
+        "options": [
+          "both help you in hard times",
+          "both can be black",
+          "both have a handle",
+          "both are in my bag"
+        ],
+        "answer": "both help you in hard times",
+        "why": "The reason must be true for both ideas and must explain the new idea.",
+        "gate": "Say why one of the other answers is weak.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ANALOGY | COMPLETE IT",
+        "prompt": "Learning a language is like building a wall because ___.",
+        "options": [
+          "you add a little every day",
+          "walls are made of bricks",
+          "languages have many words",
+          "some walls are white"
+        ],
+        "answer": "you add a little every day",
+        "why": "This reason is true for both. The others are only about walls or only about languages.",
+        "gate": "Give one more reason that is true for both.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ANALOGY | SHARED IDEA",
+        "prompt": "Adolescence is like a bridge. What do they share?",
+        "options": [
+          "Both take you from one side to the next.",
+          "Both are built by workers.",
+          "Both go over water.",
+          "Both last for one day."
+        ],
+        "answer": "Both take you from one side to the next.",
+        "why": "A bridge takes you across a river. Adolescence takes you from childhood to adulthood.",
+        "gate": "What is on each side of this bridge?",
+        "tier": "BUILD"
+      },
+      {
+        "label": "CONNOTATION | POSITIVE",
+        "prompt": "Three of these words can sound negative. Which one sounds positive?",
+        "options": [
+          "determined",
+          "stubborn",
+          "bossy",
+          "careless"
+        ],
+        "answer": "determined",
+        "why": "Determined and stubborn both mean not giving up, but determined sounds like praise.",
+        "gate": "Describe someone you know with the word determined.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ANALOGY OR NOT?",
+        "prompt": "Which sentence is NOT an analogy?",
+        "options": [
+          "I like my brother’s new bike.",
+          "A library is like a garden of ideas.",
+          "Anger is like a fire: it grows if you feed it.",
+          "Memory is similar to a suitcase: it can get full."
+        ],
+        "answer": "I like my brother’s new bike.",
+        "why": "Here, like is a verb that means enjoy. Nothing is being compared.",
+        "gate": "Make an analogy about a bike.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "ANALOGY | BEST REASON",
+        "prompt": "Reading is like opening a window. Which reason makes the analogy clear?",
+        "options": [
+          "because you can see how other people live",
+          "because books have covers",
+          "because windows can break",
+          "because I read every night"
+        ],
+        "answer": "because you can see how other people live",
+        "why": "A window lets you see outside your room. A book lets you see outside your own life.",
+        "gate": "Name a book or text that worked like a window for you.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "ANALOGY | WHAT IT TEACHES",
+        "prompt": "A reputation is like a glass cup. What does this teach us?",
+        "options": [
+          "It is easy to break and hard to repair.",
+          "It is always full of water.",
+          "It is cheap to buy.",
+          "Everyone has the same one."
+        ],
+        "answer": "It is easy to break and hard to repair.",
+        "why": "One bad action can break a good reputation, and it takes a long time to fix.",
+        "gate": "How can someone repair a bad reputation?",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "3": {
+    "tab": "Pronouns, this, that, these and those",
+    "eyebrow": "GRAMMAR 1 | PRONOUNS AND DEMONSTRATIVES",
+    "title": "Pronouns, this, that, these and those",
+    "instruction": "Find the noun first. Is it one or more than one? Near or far?",
+    "tip": "Ask for the noun before the pronoun.",
+    "finishTitle": "Pronouns and demonstratives reviewed",
+    "finishText": "You matched pronouns to nouns and chose this, that, these and those.",
+    "finishModel": "Finished? Write two new sentences in your copybook with the rule or words that were hardest. Then check LC 76–77 and your final draft.",
+    "challenges": [
+      {
+        "label": "PRONOUN | MATCH THE NOUN",
+        "prompt": "The students opened ___ own books.",
+        "options": [
+          "their",
+          "his",
+          "its",
+          "your"
+        ],
+        "answer": "their",
+        "why": "The noun is students, which is more than one, so the pronoun is their.",
+        "gate": "Change the students to my brother and say it again.",
+        "tier": "START"
+      },
+      {
+        "label": "DEMONSTRATIVE | NEAR",
+        "prompt": "You are holding one pen. Which sentence is correct?",
+        "options": [
+          "This pen is mine.",
+          "That pen is mine.",
+          "These pen is mine.",
+          "Those pens are mine."
+        ],
+        "answer": "This pen is mine.",
+        "why": "One pen and near you: this.",
+        "gate": "Now you are holding three pens. Say the sentence.",
+        "tier": "START"
+      },
+      {
+        "label": "PRONOUN | FIND THE NOUN",
+        "prompt": "Khalid lost his keys, but he found them under the bed. What does them replace?",
+        "options": [
+          "his keys",
+          "Khalid",
+          "the bed",
+          "Khalid and the bed"
+        ],
+        "answer": "his keys",
+        "why": "Them replaces more than one thing: the keys.",
+        "gate": "Which word does he replace?",
+        "tier": "START"
+      },
+      {
+        "label": "PRONOUN | CHOOSE",
+        "prompt": "Every city has ___ own problems.",
+        "options": [
+          "its",
+          "it’s",
+          "his",
+          "they"
+        ],
+        "answer": "its",
+        "why": "City is one thing, so use its. It’s means it is.",
+        "gate": "Say a sentence with it’s.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "DEMONSTRATIVE | TIME",
+        "prompt": "My father was born before mobile phones. In ___ days, people wrote letters.",
+        "options": [
+          "those",
+          "these",
+          "this",
+          "that"
+        ],
+        "answer": "those",
+        "why": "Days is more than one, and the time is in the past: those.",
+        "gate": "Finish this sentence: These days, people …",
+        "tier": "BUILD"
+      },
+      {
+        "label": "DEMONSTRATIVE | FAR",
+        "prompt": "Look over there by the gate! ___ are my cousins.",
+        "options": [
+          "Those",
+          "These",
+          "That",
+          "This"
+        ],
+        "answer": "Those",
+        "why": "Cousins is more than one, and they are far away: those.",
+        "gate": "Your cousins are now next to you. Change the sentence.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "PRONOUN | KEEP IT THE SAME",
+        "prompt": "In which sentence does the second pronoun match the word students?",
+        "options": [
+          "If students feel tired, they should sleep earlier.",
+          "If students feel tired, you should sleep earlier.",
+          "If students feel tired, he should sleep earlier.",
+          "If students feel tired, we should sleep earlier."
+        ],
+        "answer": "If students feel tired, they should sleep earlier.",
+        "why": "Students is more than one and means other people, so the pronoun is they.",
+        "gate": "Change students to a student. What else changes?",
+        "tier": "BUILD"
+      },
+      {
+        "label": "REPAIR | TWO ERRORS",
+        "prompt": "Correct this: “This books are old, and it is heavy.”",
+        "options": [
+          "These books are old, and they are heavy.",
+          "These books are old, and it is heavy.",
+          "This books are old, and they are heavy.",
+          "Those book is old, and they are heavy."
+        ],
+        "answer": "These books are old, and they are heavy.",
+        "why": "Books is more than one, so use these and they are.",
+        "gate": "Say the sentence again about one book.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "CLEAR WRITING | WHO IS IT?",
+        "prompt": "“Ahmed told Omar that he was late.” What is the problem?",
+        "options": [
+          "We do not know who “he” is.",
+          "“He” should be “they”.",
+          "“Told” is the wrong tense.",
+          "There is no pronoun."
+        ],
+        "answer": "We do not know who “he” is.",
+        "why": "He could be Ahmed or Omar. Use a name when a pronoun is not clear.",
+        "gate": "Say the sentence again so that it is clear.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "PRECISION | PRONOUN OR ADJECTIVE?",
+        "prompt": "In which sentence does that stand alone, with no noun after it?",
+        "options": [
+          "That was a difficult test.",
+          "That test was difficult.",
+          "I remember that test.",
+          "That boy passed the test."
+        ],
+        "answer": "That was a difficult test.",
+        "why": "Here that is a pronoun. In the others, that comes before a noun: test, test, boy.",
+        "gate": "Say a sentence where those stands alone.",
+        "tier": "EXTEND"
+      }
+    ]
+  },
+  "4": {
+    "tab": "Adjectives, -ed and -ing",
+    "eyebrow": "GRAMMAR 2 | ADJECTIVES",
+    "title": "Adjectives, -ed and -ing",
+    "instruction": "Check the place, check for -s, then ask: feeling or cause?",
+    "tip": "Ask for the rule, not only the answer.",
+    "finishTitle": "Adjectives reviewed",
+    "finishText": "You checked word order, -ed and -ing, and fixed mistakes by naming the rule.",
+    "finishModel": "Finished? Write two new sentences in your copybook with the rule or words that were hardest. Then check LC 76–77 and your final draft.",
+    "challenges": [
+      {
+        "label": "ADJECTIVE | WORD ORDER",
+        "prompt": "Which word order is correct?",
+        "options": [
+          "a tall building",
+          "a building tall",
+          "tall a building",
+          "building a tall"
+        ],
+        "answer": "a tall building",
+        "why": "In English, the adjective goes before the noun.",
+        "gate": "Describe this classroom with an adjective and a noun.",
+        "tier": "START"
+      },
+      {
+        "label": "ADJECTIVE | MORE THAN ONE",
+        "prompt": "My uncle has three ___ cars.",
+        "options": [
+          "fast",
+          "fasts",
+          "fastly",
+          "speed"
+        ],
+        "answer": "fast",
+        "why": "Adjectives never take -s, even when the noun is plural.",
+        "gate": "Add another adjective to the sentence.",
+        "tier": "START"
+      },
+      {
+        "label": "ADJECTIVE | FEELING OR CAUSE?",
+        "prompt": "The road in the mountains was ___.",
+        "options": [
+          "frightening",
+          "frightened",
+          "frighten",
+          "fright"
+        ],
+        "answer": "frightening",
+        "why": "The road causes the feeling, so use -ing.",
+        "gate": "How did the driver feel? Use -ed.",
+        "tier": "START"
+      },
+      {
+        "label": "ADJECTIVE | FEELING OR CAUSE?",
+        "prompt": "The visitors were ___ by the size of the mosque.",
+        "options": [
+          "amazed",
+          "amazing",
+          "amaze",
+          "amazes"
+        ],
+        "answer": "amazed",
+        "why": "The visitors have the feeling, so use -ed.",
+        "gate": "Describe the mosque. Use -ing.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ADJECTIVE | HOW STRONG?",
+        "prompt": "Which sentence shows the strongest feeling?",
+        "options": [
+          "I was extremely worried.",
+          "I was a little worried.",
+          "I was slightly worried.",
+          "I was worried."
+        ],
+        "answer": "I was extremely worried.",
+        "why": "Extremely makes the adjective stronger. A little and slightly make it weaker.",
+        "gate": "Say how worried you feel before a test.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ADJECTIVE OR VERB?",
+        "prompt": "In which sentence is worried a verb?",
+        "options": [
+          "The news worried my mother.",
+          "My mother was worried.",
+          "She looked worried.",
+          "A worried man called the school."
+        ],
+        "answer": "The news worried my mother.",
+        "why": "Here, worried is the action: the news did it to my mother.",
+        "gate": "Explain what worried describes in one of the other sentences.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "ADJECTIVE | AFTER A SENSE VERB",
+        "prompt": "The soup smells ___.",
+        "options": [
+          "delicious",
+          "deliciously",
+          "deliciousness",
+          "deliciouses"
+        ],
+        "answer": "delicious",
+        "why": "After smell, taste, look, sound and feel, use an adjective.",
+        "gate": "Say a sentence with looks and an adjective.",
+        "tier": "BUILD"
+      },
+      {
+        "label": "REPAIR | TWO ERRORS",
+        "prompt": "Correct this: “We watched two excitings matches, and we were very surprising.”",
+        "options": [
+          "We watched two exciting matches, and we were very surprised.",
+          "We watched two excited matches, and we were very surprised.",
+          "We watched two exciting matches, and we were very surprising.",
+          "We watched two matches exciting, and we were very surprised."
+        ],
+        "answer": "We watched two exciting matches, and we were very surprised.",
+        "why": "No -s on an adjective. The matches are the cause (-ing), and we have the feeling (-ed).",
+        "gate": "Name the rule for each error.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "MEANING | BE CAREFUL",
+        "prompt": "What does “He is boring” mean?",
+        "options": [
+          "He makes other people feel bored.",
+          "He has nothing to do.",
+          "He feels tired.",
+          "He does not like people."
+        ],
+        "answer": "He makes other people feel bored.",
+        "why": "Boring is the cause and bored is the feeling. “He is bored” means that he has nothing interesting to do.",
+        "gate": "Say what “I am confusing” would mean.",
+        "tier": "EXTEND"
+      },
+      {
+        "label": "ALL RULES | FINAL CHECK",
+        "prompt": "Which sentence has no mistakes?",
+        "options": [
+          "Those old buildings are amazing, and they are very tall.",
+          "That old buildings are amazing, and they are very tall.",
+          "Those olds buildings are amazing, and they are very tall.",
+          "Those old buildings are amazed, and it is very tall."
+        ],
+        "answer": "Those old buildings are amazing, and they are very tall.",
+        "why": "Those + plural noun, no -s on old, -ing for the cause, and they for buildings.",
+        "gate": "Find the mistake in each of the other sentences.",
+        "tier": "EXTEND"
+      }
+    ]
+  }
+};
+
+    const states = {};
+    let currentLesson = 1;
+    let turnNumber = 1;
+    let soundOn = true;
+    let audioContext = null;
+
+    const dom = {
+      tabs: [...document.querySelectorAll('.lesson-tab')],
+      eyebrow: document.getElementById('activityEyebrow'),
+      title: document.getElementById('activityTitle'),
+      instruction: document.getElementById('activityInstruction'),
+      stage: document.getElementById('activityStage'),
+      progressText: document.getElementById('progressText'),
+      scoreText: document.getElementById('scoreText'),
+      progressFill: document.getElementById('progressFill'),
+      tiers: [...document.querySelectorAll('.tier-step')],
+      feedback: document.getElementById('feedbackPanel'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackTitle: document.getElementById('feedbackTitle'),
+      feedbackText: document.getElementById('feedbackText'),
+      tip: document.getElementById('teacherTip'),
+      reset: document.getElementById('resetButton'),
+      reveal: document.getElementById('revealButton'),
+      sound: document.getElementById('soundButton'),
+      next: document.getElementById('nextButton'),
+      fullscreen: document.getElementById('fullscreenButton'),
+      turn: document.getElementById('turnNumber')
+    };
+
+    function newState() {
+      return {
+        index: 0,
+        score: 0,
+        attempts: 0,
+        answered: false,
+        explanationConfirmed: false,
+        revealed: false,
+        finished: false,
+        optionOrder: null
+      };
+    }
+
+    function stateFor(lessonNumber) {
+      if (!states[lessonNumber]) states[lessonNumber] = newState();
+      return states[lessonNumber];
+    }
+
+    function currentChallenge() {
+      const state = stateFor(currentLesson);
+      return lessons[currentLesson].challenges[state.index];
+    }
+
+    function setFeedback(kind, title, text) {
+      dom.feedback.className = `feedback ${kind}`;
+      dom.feedbackIcon.textContent = kind === 'success' ? '✓' : kind === 'error' ? '×' : kind === 'reveal' ? '!' : '?';
+      dom.feedbackTitle.textContent = title;
+      dom.feedbackText.textContent = text;
+    }
+
+    function neutralFeedback() {
+      setFeedback('neutral', 'Read every option', 'The board player chooses only after the class has formed an answer.');
+    }
+
+    function tone(frequency, duration) {
+      if (!soundOn) return;
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.045, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+      } catch (error) {
+        soundOn = false;
+        dom.sound.textContent = 'Sound unavailable';
+      }
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHeader() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      const total = lesson.challenges.length;
+      const itemNumber = state.finished ? total : state.index + 1;
+      dom.eyebrow.textContent = lesson.eyebrow;
+      dom.title.textContent = lesson.title;
+      dom.instruction.textContent = lesson.instruction;
+      dom.tip.textContent = lesson.tip;
+      dom.progressText.textContent = `${itemNumber} of ${total}`;
+      dom.scoreText.textContent = `${state.score} first-try correct`;
+      dom.progressFill.style.width = `${state.finished ? 100 : (state.index / total) * 100}%`;
+      dom.tiers.forEach(step => step.classList.toggle('active', !state.finished && step.dataset.tier === currentChallenge().tier));
+      dom.next.disabled = !state.explanationConfirmed || state.finished;
+      dom.reveal.disabled = state.finished;
+      dom.turn.textContent = String(turnNumber).padStart(2, '0');
+    }
+
+    function render() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      updateHeader();
+
+      if (state.finished) {
+        dom.stage.innerHTML = `
+          <article class="finish-card">
+            <div class="finish-inner">
+              <div class="finish-mark">✓</div>
+              <h3>${lesson.finishTitle}</h3>
+              <p>${lesson.finishText}</p>
+              <div class="finish-model">${lesson.finishModel}</div>
+            </div>
+          </article>`;
+        setFeedback('success', 'Review complete', `${state.score} of ${lesson.challenges.length} were correct on the first attempt.`);
+        dom.next.disabled = true;
+        return;
+      }
+
+      const challenge = currentChallenge();
+      dom.stage.innerHTML = `
+        <article class="prompt-card">
+          <div class="challenge-label"><span class="tier-dot"></span>${challenge.tier} | ${challenge.label}</div>
+          ${lesson.practice ? `<div class="reading-source"><strong>Original practice text, not from the book</strong><p>${lesson.practice}</p></div>` : ""}
+          <p class="prompt-text">${challenge.prompt}</p>
+          <div class="source-line">Use the prompt and explain your reasoning.</div>
+        </article>
+        <article class="response-card" id="responseCard"></article>`;
+
+      renderChoices(document.getElementById('responseCard'), challenge, state);
+      if (!state.answered && !state.revealed) neutralFeedback();
+      else if (state.explanationConfirmed) setFeedback('success', 'Reason accepted', challenge.why);
+      else if (state.revealed) setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      else setFeedback('success', 'Correct. Now prove it.', challenge.why);
+    }
+
+    function renderChoices(container, challenge, state) {
+      const options = state.optionOrder || shuffle(challenge.options);
+      state.optionOrder = options;
+      container.innerHTML = `
+        <div class="choice-grid">
+          ${options.map((option, index) => `<button class="choice" data-option="${encodeURIComponent(option)}"><span class="key-hint">${index + 1}</span>${option}</button>`).join('')}
+        </div>
+        <div id="gateArea"></div>`;
+
+      [...container.querySelectorAll('.choice')].forEach(button => {
+        const option = decodeURIComponent(button.dataset.option);
+        if (state.answered || state.revealed) {
+          button.disabled = true;
+          if (option === challenge.answer) button.classList.add('correct');
+        }
+        button.addEventListener('click', () => choose(option, button));
+      });
+
+      if (state.answered || state.revealed) renderGate(challenge, state);
+    }
+
+    function choose(option, button) {
+      const state = stateFor(currentLesson);
+      const challenge = currentChallenge();
+      if (state.answered || state.revealed || button.disabled) return;
+      state.attempts += 1;
+
+      if (option === challenge.answer) {
+        state.answered = true;
+        if (state.attempts === 1) state.score += 1;
+        tone(720, .18);
+        [...document.querySelectorAll('.choice')].forEach(choice => {
+          choice.disabled = true;
+          if (decodeURIComponent(choice.dataset.option) === challenge.answer) choice.classList.add('correct');
+        });
+        setFeedback('success', 'Correct. Now prove it.', challenge.why);
+        renderGate(challenge, state);
+      } else {
+        button.classList.add('wrong');
+        button.disabled = true;
+        tone(190, .16);
+        setFeedback('error', 'Not precise enough', 'Re-read the prompt and every option. Check meaning, grammar and evidence before choosing again.');
+      }
+      updateHeader();
+    }
+
+    function renderGate(challenge, state) {
+      const gateArea = document.getElementById('gateArea');
+      if (!gateArea) return;
+      gateArea.innerHTML = `
+        <div class="oral-gate">
+          <div><strong>Explanation gate</strong><p>${challenge.gate}</p></div>
+          <button class="tool-button confirm" id="confirmExplanation">${state.explanationConfirmed ? 'Explanation confirmed' : 'Explanation heard'}</button>
+        </div>`;
+      const confirm = document.getElementById('confirmExplanation');
+      confirm.disabled = state.explanationConfirmed;
+      confirm.addEventListener('click', () => {
+        state.explanationConfirmed = true;
+        confirm.disabled = true;
+        confirm.textContent = 'Explanation confirmed';
+        setFeedback('success', 'Reason accepted', challenge.why);
+        dom.next.disabled = false;
+        tone(880, .12);
+      });
+    }
+
+    function revealAnswer() {
+      const state = stateFor(currentLesson);
+      if (state.finished) return;
+      const challenge = currentChallenge();
+      state.revealed = true;
+      state.answered = true;
+      render();
+      setFeedback('reveal', `Answer: ${challenge.answer}`, challenge.why);
+      renderGate(challenge, state);
+    }
+
+    function nextChallenge() {
+      const lesson = lessons[currentLesson];
+      const state = stateFor(currentLesson);
+      if (!state.explanationConfirmed) return;
+
+      if (state.index >= lesson.challenges.length - 1) {
+        state.finished = true;
+      } else {
+        state.index += 1;
+        state.attempts = 0;
+        state.answered = false;
+        state.explanationConfirmed = false;
+        state.revealed = false;
+        state.optionOrder = null;
+        turnNumber = turnNumber >= 99 ? 1 : turnNumber + 1;
+      }
+      render();
+    }
+
+    function switchLesson(lessonNumber) {
+      currentLesson = lessonNumber;
+      dom.tabs.forEach(tab => { const active=Number(tab.dataset.lesson) === lessonNumber; tab.classList.toggle('active', active); tab.setAttribute('aria-pressed', String(active)); });
+      window.location.hash = `l${lessonNumber}`;
+      render();
+    }
+
+    function clickChoiceByNumber(number) {
+      const buttons = [...document.querySelectorAll('.choice')];
+      const button = buttons[number - 1];
+      if (button && !button.disabled) button.click();
+    }
+
+    dom.tabs.forEach(tab => tab.addEventListener('click', () => switchLesson(Number(tab.dataset.lesson))));
+    dom.reset.addEventListener('click', () => {
+      states[currentLesson] = newState();
+      render();
+    });
+    dom.reveal.addEventListener('click', revealAnswer);
+    dom.next.addEventListener('click', nextChallenge);
+    dom.sound.addEventListener('click', () => {
+      soundOn = !soundOn;
+      dom.sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+      dom.sound.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) tone(620, .1);
+    });
+    dom.fullscreen.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        setFeedback('error', 'Full screen unavailable', 'Use the browser menu or presentation mode instead.');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      dom.fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey && event.key === 'ArrowRight') {
+        event.preventDefault();
+        switchLesson(currentLesson === 4 ? 1 : currentLesson + 1);
+        return;
+      }
+      if (event.altKey && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        switchLesson(currentLesson === 1 ? 4 : currentLesson - 1);
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(event.key)) clickChoiceByNumber(Number(event.key));
+      if (event.key.toLowerCase() === 'e') document.getElementById('confirmExplanation')?.click();
+      if (event.key.toLowerCase() === 'n' && !dom.next.disabled) nextChallenge();
+      if (event.key.toLowerCase() === 'r' && !dom.reveal.disabled) revealAnswer();
+    });
+
+    const hashLesson = Number(window.location.hash.replace('#l', ''));
+    switchLesson(hashLesson >= 1 && hashLesson <= 4 ? hashLesson : 1);
+  </script>
+</body>
+</html>
+
