@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 7 · Week 17 · Term review</title>
+<style>
+:root{--bg:#071321;--panel:#10243c;--panel-2:#172e4b;--line:#2e4d72;--text:#f8fbff;--soft:#d8e3f1;--muted:#93a8c1;--cyan:#5de2ea;--yellow:#fff200;--pink:#ff8fa8;--mint:#71e6a2;--orange:#ffb65e;--red:#ff6f7f;--shadow:0 24px 74px rgba(0,0,0,.34)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+header{display:flex;align-items:center;gap:16px;padding:14px 26px;border-bottom:1px solid var(--line);background:#0b1b2e}
+header .brand{font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--cyan)}
+header .brand b{color:var(--text);letter-spacing:.04em;font-size:22px;margin-left:10px}
+header .grow{flex:1}
+.hbtn{padding:10px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-weight:700;font-size:15px}
+.hbtn:hover{border-color:var(--cyan)}
+.hbtn.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
+nav{display:flex;gap:8px;padding:12px 26px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{padding:11px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:700;white-space:nowrap;font-size:16px}
+nav button small{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:3px}
+nav button.active{background:var(--cyan);color:#06202a;border-color:var(--cyan)}
+nav button.active small{color:#06404a}
+main{flex:1;padding:22px 26px 30px;max-width:1500px;width:100%;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.16em;color:var(--cyan);font-weight:700}
+h1{font-size:34px;margin:6px 0 6px}
+.lead{color:var(--soft);font-size:18px;margin:0 0 16px;max-width:1000px;line-height:1.45}
+.tabpane{display:none}.tabpane.show{display:block}
+/* Jeopardy */
+.board{display:grid;gap:9px;margin-top:6px}
+.cat{background:#1d3f66;border-radius:14px;min-height:62px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:700;font-size:18px;color:var(--yellow);text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.cell{background:linear-gradient(180deg,#1a4fb0,#123d8c);border-radius:14px;min-height:66px;font-size:34px;font-weight:700;color:var(--yellow);box-shadow:0 6px 0 #0a2a63;transition:transform .08s}
+.cell:hover{transform:translateY(-2px)}
+.cell.used{background:#0e2238;color:#33506f;box-shadow:none}
+.scores{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:stretch}
+.team{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:120px;text-align:center}
+.team .n{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.team .s{font-size:30px;font-weight:700;margin:2px 0}
+.team .s.neg{color:var(--red)}
+.team .adj button{padding:2px 8px;border-radius:8px;background:var(--panel-2);font-size:13px;margin:0 2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tools .lab{color:var(--muted);font-size:14px}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(3,10,20,.86);display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
+.ov.show{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);width:min(1180px,100%);max-height:94vh;overflow:auto;padding:28px 34px}
+.clue-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.chip{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.12em;background:var(--panel-2);border:1px solid var(--line)}
+.chip.y{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.chip.p{background:var(--pink);color:#2a0710;border-color:var(--pink)}
+.clue{font-size:clamp(28px,3.4vw,46px);line-height:1.25;font-weight:700;margin:10px 0 18px}
+.answer{display:none;background:#0b2c22;border:1px solid #2f7a59;border-radius:18px;padding:16px 20px;margin-bottom:16px}
+.answer.show{display:block}
+.answer .a{font-size:clamp(24px,2.6vw,36px);font-weight:700;color:var(--mint)}
+.answer .w{color:var(--soft);font-size:18px;margin-top:6px;line-height:1.4}
+.ring{margin-left:auto;font-size:30px;font-weight:700;min-width:70px;text-align:right;color:var(--cyan)}
+.ring.low{color:var(--red)}
+.award{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.award button{padding:12px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-weight:700;font-size:17px}
+.award button.on{background:var(--mint);color:#06281a;border-color:var(--mint)}
+.award button.off{background:#3a1520;border-color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.big{padding:14px 22px;border-radius:14px;font-weight:700;font-size:18px;background:var(--cyan);color:#06202a}
+.big.alt{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
+.big.y{background:var(--yellow);color:#111}
+.dd{font-size:clamp(46px,7vw,96px);font-weight:700;color:var(--yellow);text-align:center;margin:30px 0;letter-spacing:.04em}
+input.wager{width:110px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b1b2e;color:var(--text);font-size:18px;font-weight:700}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.wgrid .wt{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+/* review */
+.modes{display:flex;gap:8px;margin:4px 0 16px}
+.modes button{padding:10px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:16px}
+.modes button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.slide{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 38px;min-height:430px;box-shadow:var(--shadow)}
+.slide h2{font-size:clamp(28px,3vw,40px);margin:4px 0 18px;color:var(--yellow)}
+.slide ul{margin:0;padding-left:28px}
+.slide li{font-size:clamp(19px,1.8vw,25px);line-height:1.45;margin:6px 0}
+.slide li b{color:var(--cyan)}
+.slide table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.6vw,22px)}
+.slide th{text-align:left;color:var(--cyan);font-size:14px;letter-spacing:.12em;padding:8px 10px;border-bottom:2px solid var(--line)}
+.slide td{padding:9px 10px;border-bottom:1px solid #22405f;vertical-align:top;line-height:1.35}
+.slide td:first-child{font-weight:700;color:var(--yellow)}
+.slide .note{margin-top:18px;color:var(--soft);font-size:18px;border-left:4px solid var(--pink);padding:6px 14px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ex div{border-radius:16px;padding:14px 18px;font-size:clamp(17px,1.6vw,22px);line-height:1.4}
+.ex .ok{background:#0b2c22;border:1px solid #2f7a59}.ex .no{background:#34121b;border:1px solid #8a3446}
+.ex b{display:block;font-size:13px;letter-spacing:.12em;margin-bottom:4px}
+.ex .ok b{color:var(--mint)}.ex .no b{color:var(--red)}
+.nav2{display:flex;align-items:center;gap:12px;margin-top:14px}
+.nav2 .count{color:var(--muted);font-weight:700}
+.qwrap{display:grid;gap:18px}
+.qwrap.withp{grid-template-columns:minmax(320px,.9fr) 1.1fr;align-items:start}
+.passage{background:#0d2036;border:1px solid var(--line);border-radius:20px;padding:20px 24px;font-size:18px;line-height:1.6;color:var(--soft);max-height:70vh;overflow:auto}
+.passage h3{margin:0 0 8px;color:var(--yellow);font-size:22px}
+.passage p{margin:0 0 10px}.passage .pn{color:var(--cyan);font-weight:700;margin-right:6px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px 30px;box-shadow:var(--shadow)}
+.qtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qp{font-size:clamp(22px,2.3vw,32px);font-weight:700;line-height:1.3;margin:6px 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{text-align:left;padding:16px 18px;border-radius:16px;background:var(--panel-2);border:2px solid var(--line);font-size:clamp(17px,1.6vw,22px);line-height:1.35;display:flex;gap:12px}
+.opt .k{font-weight:700;color:var(--cyan);min-width:24px}
+.opt.right{background:#0b2c22;border-color:var(--mint)}
+.opt.wrong{background:#34121b;border-color:var(--red)}
+.why{display:none;margin-top:14px;background:#0d2036;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.45;color:var(--soft)}
+.why.show{display:block}.why b{color:var(--yellow)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.dots span{width:26px;height:26px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.dots span.cur{border-color:var(--yellow);color:var(--yellow)}
+.dots span.ok{background:#1f6b49;border-color:var(--mint)}.dots span.bad{background:#7a2a38;border-color:var(--red)}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px 32px}
+.task h2{color:var(--yellow);margin:0 0 10px;font-size:30px}
+.task .prompt{font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.3;margin:6px 0 16px}
+.task .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.task h3{color:var(--cyan);font-size:15px;letter-spacing:.12em;margin:8px 0}
+.task li{font-size:19px;line-height:1.45;margin:4px 0}
+.task label{display:flex;gap:10px;align-items:flex-start;font-size:19px;margin:6px 0;cursor:pointer}
+.task input[type=checkbox]{width:22px;height:22px;margin-top:2px}
+/* picker + timer */
+#pickOv .card{text-align:center;width:min(640px,100%)}
+.pickT{font-size:clamp(64px,10vw,128px);font-weight:700;color:var(--yellow);margin:10px 0 0}
+.pickS{font-size:32px;font-weight:700;color:var(--cyan);margin:4px 0 18px}
+#tmr{font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:10px}
+@media (max-width:900px){.opts,.ex,.task .cols{grid-template-columns:1fr}.qwrap.withp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GRADE 7 · WEEK 17<b>Term review</b></div>
+  <div class="grow"></div>
+  <button class="hbtn" id="pickBtn" title="P">🎲 Pick a team</button>
+  <button class="hbtn" id="tmrBtn" title="T">⏱ <span id="tmr">1:00</span></button>
+  <button class="hbtn" id="tmrLen">60 s</button>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<div class="foot">Keys: ← → move · 1–4 choose an answer · P pick a team · T timer</div>
+
+<div class="ov" id="clueOv"><div class="card" id="clueCard"></div></div>
+<div class="ov" id="pickOv"><div class="card"><div class="eyebrow">YOUR TURN</div><div class="pickT" id="pickT">Team 1</div><div class="pickS" id="pickS">Student 1</div><button class="big" id="pickClose">OK</button></div></div>
+
+<script>
+const DATA = {"storageKey": "g7w17-v1", "defaultTeams": 6, "jeopardy": {"categories": [{"name": "Unit 4 words", "clues": [{"q": "The ages between about 11 and 18, when a child grows into an adult, are called ___.", "a": "adolescence"}, {"q": "The opinion that other people have about you is your ___.", "a": "reputation"}, {"q": "Someone who will not change his mind, even when he is wrong, is ___.", "a": "stubborn"}, {"q": "Taking care of yourself without help from others is called ___.", "a": "self-sufficiency"}, {"q": "Use mature in a sentence that shows what it means.", "a": "Example: He was mature enough to say sorry first.", "why": "Mature means behaving in a sensible, adult way."}]}, {"name": "Word feelings", "clues": [{"q": "The dictionary meaning of a word is its ___.", "a": "denotation"}, {"q": "The feelings and ideas that a word gives is its ___.", "a": "connotation"}, {"q": "Which word sounds kinder: stubborn or determined?", "a": "determined", "why": "Both mean not giving up. Determined is positive; stubborn is negative."}, {"q": "“Growing up is like climbing a mountain.” Which word signals the analogy?", "a": "like"}, {"q": "Explain the analogy: “Adolescence is like a bridge.”", "a": "Both take you from one side to another: from childhood to adulthood."}]}, {"name": "Read closely", "clues": [{"q": "The most important idea in a text is its ___.", "a": "central idea"}, {"q": "Words copied exactly from a text to prove your answer are called ___.", "a": "evidence (a quotation)"}, {"q": "Text: “Omar’s hands shook as he waited for his name.” Infer how Omar feels.", "a": "nervous or worried", "why": "Clue: his hands shook. What I know: people shake when they are nervous."}, {"q": "What is the difference between retelling and analysing?", "a": "Retelling says what happens. Analysing explains what it shows or why it matters."}, {"q": "Put the evidence paragraph in order: evidence, explanation, answer.", "a": "answer → evidence → explanation"}]}, {"name": "This, that, these, those", "clues": [{"q": "Use ___ for one thing that is near you.", "a": "this"}, {"q": "Use ___ for more than one thing that is far away.", "a": "those"}, {"q": "Choose: The students opened (his / their) books.", "a": "their", "why": "The students = more than one person, so their."}, {"q": "Correct it: “This books are heavy.”", "a": "These books are heavy.", "why": "Books is plural and near, so these."}, {"q": "Every city has ___ own problems. (its / their / it’s)", "a": "its", "why": "Every city is singular. It’s means it is."}]}, {"name": "Adjectives", "clues": [{"q": "The film was long and ___. I fell asleep. (boring / bored)", "a": "boring"}, {"q": "-ed adjectives describe ___. -ing adjectives describe ___.", "a": "how a person feels · the thing that causes the feeling"}, {"q": "Fix the order: “a building tall”.", "a": "a tall building", "why": "Adjectives usually come before the noun."}, {"q": "Correct it: “I was very exciting about the trip.”", "a": "I was very excited about the trip.", "why": "It is about how I felt, so -ed."}, {"q": "Which sentence uses worried as a verb? A: The news worried my mother. B: My worried mother called me.", "a": "A", "why": "In A, worried is the action. In B, it describes the mother."}]}, {"name": "Essay builders", "clues": [{"q": "A problem-solution essay explains a problem and gives ___.", "a": "realistic solutions"}, {"q": "Words like however, as a result and for instance are called ___.", "a": "cohesive devices (linking words)"}, {"q": "Which one shows cause and effect: however, as a result or for instance?", "a": "as a result"}, {"q": "What does a topic sentence do?", "a": "It gives the main idea of the paragraph."}, {"q": "Name three things the conclusion of a problem-solution essay does.", "a": "restates the problem · sums up the solutions · ends with a final thought"}]}], "final": {"category": "Demonstratives and adjectives", "q": "Write ONE sentence that uses this, that, these or those AND an -ed or -ing adjective correctly.", "a": "Example: Those films were really exciting.", "why": "Check: the demonstrative matches the noun (one or more, near or far) and the adjective form fits."}}, "tabs": [{"short": "LESSON 1", "name": "Jeopardy", "hash": "l1", "kind": "jeopardy", "eyebrow": "LESSON 1 · TERM REVIEW GAME", "title": "Term review Jeopardy", "lead": "Teams choose a category and a value. Every team writes an answer before the timer ends; tap every team that is right. One square hides **double points**. Finish with the **final question**.", "modes": null}, {"short": "LESSON 2", "name": "Vocabulary", "hash": "l2", "kind": "review", "eyebrow": "LESSON 2 · UNIT 4 WORDS AND WORD MEANING", "title": "Vocabulary review", "lead": "Recap the Unit 4 words, connotation and analogies on the slides, then answer the practice questions. Prove each answer with a clue.", "modes": [{"id": "recap", "name": "Recap slides", "type": "slides", "slides": [{"kicker": "UNIT 4", "title": "Growing up words (1)", "table": {"head": ["WORD", "MEANING"], "rows": [["adolescence", "the time between about 11 and 18 when a child grows into an adult"], ["reputation", "the opinion people have about someone or something"], ["outcome", "the result of something"], ["risk", "the chance that something bad may happen"], ["occasion", "a particular time or event"], ["sorrow", "great sadness"], ["relationship", "the way two people are connected"]]}}, {"kicker": "UNIT 4", "title": "Growing up words (2)", "table": {"head": ["WORD", "MEANING"], "rows": [["stubborn", "refusing to change your mind"], ["philosophy", "a set of ideas about how to live"], ["occur", "to happen"], ["self-sufficiency", "taking care of yourself without help"], ["reinforce", "to make something stronger"], ["mature", "behaving in a sensible, adult way"], ["complicated", "having many parts or steps; hard to understand"]]}}, {"kicker": "LC 71", "title": "Denotation and connotation", "bullets": ["**Denotation**: the dictionary meaning. House, home and mansion all mean a place to live.", "**Connotation**: the feelings a word gives. Home feels warm; mansion feels grand."], "table": {"head": ["POSITIVE", "NEGATIVE", "SHARED MEANING"], "rows": [["determined", "stubborn", "does not give up"], ["careful with money", "mean", "does not spend much"], ["curious", "nosy", "wants to know things"], ["confident", "big-headed", "sure of himself"]]}}, {"kicker": "SB · UNDERSTAND ANALOGIES", "title": "Analogies", "bullets": ["An analogy uses a **known idea** to explain a **new idea**.", "Signal words: **like, similar to, as … as**", "Test it: what do the two ideas **share**?", "Not every sentence with like is an analogy: I like my brother’s bike."]}]}, {"id": "quiz", "name": "Practice · 12", "type": "quiz", "questions": [{"tier": "START", "label": "CONNOTATION | CHOOSE", "prompt": "Which word is the kindest way to describe someone who saves money?", "options": ["stingy", "mean", "tight-fisted", "careful"], "answer": "careful", "why": "All four describe someone who spends little, but careful has a positive connotation.", "gate": "Say a negative word for someone who spends a lot."}, {"tier": "START", "label": "ANALOGY | KNOWN IDEA", "prompt": "The heart is like a pump. Which idea helps us understand the heart?", "options": ["the pump", "the heart", "the word like", "the body"], "answer": "the pump", "why": "We can see how a pump works, so it helps us understand the heart.", "gate": "What do a heart and a pump both do?"}, {"tier": "START", "label": "MEANING | AGES 11–18", "prompt": "Which word names the ages between 11 and 18, when a child develops into an adult?", "options": ["outcome", "reputation", "associate", "adolescence"], "answer": "adolescence", "why": "Adolescence is the time between childhood and adulthood.", "gate": "Say one change that happens in adolescence."}, {"tier": "START", "label": "CONNOTATION | CHAT OR GOSSIP", "prompt": "Which word has a NEGATIVE connotation?", "options": ["chat", "gossip", "talk", "discuss"], "answer": "gossip", "why": "Gossip suggests talking unkindly about other people.", "gate": "Use chat and gossip in two different sentences."}, {"tier": "START", "label": "VOCABULARY | MEANING", "prompt": "Which word means having many parts or steps?", "options": ["outcome", "complicated", "associate", "reputation"], "answer": "complicated", "why": "Complicated describes something with many parts or steps.", "gate": "Name something complicated."}, {"tier": "BUILD", "label": "CONTEXT | FIND THE CLUE", "prompt": "His grandfather died last year. The family still feels deep ___.", "options": ["sorrow", "occasion", "philosophy", "ethic"], "answer": "sorrow", "why": "A death in the family causes deep sadness, and sorrow means deep sadness.", "gate": "Which words in the sentence are the clue?"}, {"tier": "EXTEND", "label": "FEELING WORD", "prompt": "Which feeling word best fits Aref when he asks, “What if no one likes me?”", "options": ["worrying", "excited", "worried", "bored"], "answer": "worried", "why": "Aref feels it, so the -ed form is correct.", "gate": "Name the cause: what is worrying for him?"}, {"tier": "EXTEND", "label": "MEANING SHIFT", "prompt": "Ahmed is boring. Ahmed is bored. What is the difference?", "options": ["The first says Ahmed makes others feel bored; the second says Ahmed feels bored.", "There is no difference.", "The first is past tense; the second is present.", "The first is about a film; the second is about a person."], "answer": "The first says Ahmed makes others feel bored; the second says Ahmed feels bored.", "why": "Changing the ending changes the meaning completely.", "gate": "Make a pair with confusing and confused."}, {"tier": "EXTEND", "label": "PRECISION | STRONGEST SENTENCE", "prompt": "Which sentence makes both relationship and sorrow clear?", "options": ["His relationship was slightly an occasion of philosophy.", "He sorrow the relationship every morning.", "The occasion relationship became stubbornly a noun.", "His close relationship with his uncle made their long goodbye a time of sorrow."], "answer": "His close relationship with his uncle made their long goodbye a time of sorrow.", "why": "The sentence shows a close connection and the sadness of a long goodbye. Both meanings fit the grammar.", "gate": "Explain how the two ideas connect."}, {"tier": "EXTEND", "label": "CONNOTATION | TRIUMPH", "prompt": "Which word gives the most positive feeling about the result? Riding on my own made me feel ___.", "options": ["okay", "fine", "proud", "big-headed"], "answer": "proud", "why": "Proud is strongly positive. Big-headed has a negative connotation.", "gate": "Choose a feeling word with a positive connotation."}, {"tier": "EXTEND", "label": "WORD CHOICE | CONNOTATION", "prompt": "Which word fits a serious essay best? Late-night phone use is ___ for sleep.", "options": ["super bad", "evil", "yucky", "harmful"], "answer": "harmful", "why": "Harmful is clear and formal. The others sound informal or too extreme.", "gate": "Find one informal word in your draft and replace it."}, {"tier": "EXTEND", "label": "CONNOTATION | QUESTIONS", "prompt": "Ali asks his teacher many questions about how volcanoes work. Which word fits best?", "options": ["nosy", "prying", "curious", "interfering"], "answer": "curious", "why": "Curious is positive: wanting to learn. Nosy and prying suggest interest in things that are not your business.", "gate": "Write a sentence where nosy is the right word."}]}]}, {"short": "LESSON 3", "name": "Reading", "hash": "l3", "kind": "review", "eyebrow": "LESSON 3 · READING SKILLS", "title": "Reading skills review", "lead": "Recap the skills, then read the new passage and answer eight exam-style questions. Prove every answer with words from the text.", "modes": [{"id": "recap", "name": "Recap slides", "type": "slides", "slides": [{"kicker": "READING SKILL", "title": "Central idea and details", "bullets": ["**Topic**: what the text is about, in a few words.", "**Central idea**: the most important point about the topic.", "**Details**: facts and examples that support the central idea."]}, {"kicker": "READING SKILL", "title": "Evidence and inference", "bullets": ["**Evidence**: the exact words from the text, in quotation marks.", "**Inference**: clue from the text + what I know.", "Choose the evidence that answers the question, not just any line about the topic."]}, {"kicker": "READING SKILL", "title": "Analyse, do not retell", "bullets": ["Retelling: Aref packs his suitcase.", "Analysing: Aref packs slowly, which shows he does not want to leave.", "Use: **This shows that … · This suggests that …**"]}, {"kicker": "READING SKILL", "title": "Close reading: three reads", "table": {"head": ["READ", "QUESTION"], "rows": [["1", "What does the text say?"], ["2", "How is it built? Parts, order words, links."], ["3", "Why did the writer write it this way?"]]}}, {"kicker": "READING SKILL", "title": "How ideas connect", "table": {"head": ["LINK", "WORDS"], "rows": [["addition", "also, in addition, and"], ["opposition", "however, but, on the other hand"], ["cause and effect", "because, so, as a result"], ["example", "for instance, for example"], ["time", "first, then, finally"]]}}]}, {"id": "quiz", "name": "Passage · 8", "type": "quiz", "passage": {"title": "Small Jobs, Big Steps", "paras": ["In many families, children start helping at home long before they are teenagers. They lay the table, water the plants or carry the shopping. These small jobs may look simple, but experts say they teach an important lesson: you can take care of yourself and others.", "Psychologists call this skill self-sufficiency. A self-sufficient child does not wait for an adult to fix every problem. Instead, he tries first and asks for help only when he really needs it.", "Twelve-year-old Hamad learned this the hard way. When his mother was ill for a week, he decided to make breakfast for his younger brothers. “On the first morning, I burned the eggs, and the kitchen smelled terrible,” he laughed. “By Thursday, my brothers said my eggs were better than the café’s.”", "Of course, jobs at home should match a child’s age. A seven-year-old can fold towels, but he should not use a sharp knife alone. As children grow, their jobs can grow too.", "Growing up is like learning to ride a bike. At first, someone holds the back of the seat. Then, little by little, they let go. Small jobs at home are one way that parents let go, step by step."]}, "questions": [{"tier": "START", "label": "TOPIC", "prompt": "What is the topic of the passage?", "options": ["children doing jobs at home", "cooking eggs", "riding a bike", "being ill"], "answer": "children doing jobs at home", "why": "Every paragraph is about children helping at home.", "gate": "Write the topic in your own words."}, {"tier": "START", "label": "CENTRAL IDEA", "prompt": "Which sentence best states the central idea?", "options": ["Small jobs at home help children become self-sufficient.", "Hamad burned the eggs on the first morning.", "Children should never use knives.", "Cafés make the best eggs."], "answer": "Small jobs at home help children become self-sufficient.", "why": "The other answers are small details or are not in the text.", "gate": "Which paragraph helps you most?"}, {"tier": "BUILD", "label": "VOCABULARY IN CONTEXT", "prompt": "Paragraph 2: What is a self-sufficient child?", "options": ["a child who tries to solve problems without waiting for an adult", "a child who is often ill", "a child who works in a café", "a child who never asks questions"], "answer": "a child who tries to solve problems without waiting for an adult", "why": "The next sentence explains it: he tries first and asks for help only when he needs it.", "gate": "Give one example of self-sufficiency from your life."}, {"tier": "BUILD", "label": "DETAIL", "prompt": "Which detail shows that jobs should match a child’s age?", "options": ["A seven-year-old can fold towels, but he should not use a sharp knife alone.", "They lay the table, water the plants or carry the shopping.", "His mother was ill for a week.", "At first, someone holds the back of the seat."], "answer": "A seven-year-old can fold towels, but he should not use a sharp knife alone.", "why": "It compares a safe job and an unsafe job for a young child.", "gate": "Suggest a good job for a twelve-year-old."}, {"tier": "BUILD", "label": "INFERENCE", "prompt": "“By Thursday, my brothers said my eggs were better than the café’s.” What can you infer?", "options": ["Hamad’s cooking got better with practice.", "Hamad bought the eggs from a café.", "His brothers did not like eggs.", "Hamad stopped cooking on Thursday."], "answer": "Hamad’s cooking got better with practice.", "why": "On Monday he burned the eggs; by Thursday they were good. Practice helped.", "gate": "Which word shows that time passed?"}, {"tier": "BUILD", "label": "CONNOTATION", "prompt": "Hamad “laughed” when he talked about the burned eggs. What does laughed suggest?", "options": ["He is not upset about the mistake now.", "He thinks the story is not true.", "He is angry with his brothers.", "He wants to work in a café."], "answer": "He is not upset about the mistake now.", "why": "Laughed has a happy, relaxed connotation. He can smile about it now.", "gate": "Change laughed to a word with a negative feeling."}, {"tier": "EXTEND", "label": "ANALOGY", "prompt": "“Growing up is like learning to ride a bike.” What do the two ideas share?", "options": ["In both, help is taken away little by little as you learn.", "Both need wheels and a helmet.", "Both are dangerous for children.", "Both happen in a park."], "answer": "In both, help is taken away little by little as you learn.", "why": "Someone holds the seat, then lets go. Parents give jobs, then let go.", "gate": "Write your own analogy for growing up."}, {"tier": "EXTEND", "label": "HOW IDEAS CONNECT", "prompt": "Paragraph 4 begins with “Of course”. What does it do?", "options": ["It adds a limit to the idea: jobs must be safe for the child’s age.", "It gives an example of a job.", "It shows the time order of events.", "It gives the result of a problem."], "answer": "It adds a limit to the idea: jobs must be safe for the child’s age.", "why": "The writer agrees with an obvious point that limits the main idea.", "gate": "Find another linking word in the passage."}]}]}, {"short": "LESSON 4", "name": "Grammar", "hash": "l4", "kind": "review", "eyebrow": "LESSON 4 · PRONOUNS, DEMONSTRATIVES, ADJECTIVES, TENSE", "title": "Grammar review", "lead": "The term’s grammar: pronoun agreement, this, that, these and those, adjectives, -ed and -ing, and keeping the tense the same.", "modes": [{"id": "recap", "name": "Recap slides", "type": "slides", "slides": [{"kicker": "PRONOUNS", "title": "Pronoun agreement", "bullets": ["The pronoun must match the noun: one or more than one, person or thing.", "every + noun = singular: Every city has **its** own problems."], "ok": ["The students opened their books.", "Khalid lost his keys, but he found them."], "no": ["The students opened his books.", "Every city has their own problems."]}, {"kicker": "LC 66–67", "title": "This, that, these, those", "table": {"head": ["", "NEAR", "FAR"], "rows": [["ONE", "this", "that"], ["MORE THAN ONE", "these", "those"]]}, "note": "Before a noun: This bag is mine. On its own: This is mine. Past time: in those days."}, {"kicker": "DEMONSTRATIVES", "title": "Match the noun and the verb", "bullets": ["these / those + plural noun + are", "this / that + singular noun + is"], "ok": ["These chairs are empty.", "That clock is slow."], "no": ["This chairs is empty.", "Those clock is slow."]}, {"kicker": "ADJECTIVES", "title": "Where adjectives go", "bullets": ["Adjectives come **before the noun** or **after be**.", "Adjectives do not take -s: three fast cars."], "ok": ["a tall building", "The building is tall.", "three fast cars"], "no": ["a building tall", "three fasts cars"]}, {"kicker": "LC 72–73", "title": "-ed or -ing?", "bullets": ["**-ed**: how a person feels (bored, excited, worried).", "**-ing**: the thing that causes the feeling (boring, exciting, worrying).", "He is boring = he makes others feel bored."], "ok": ["The film was boring, so I was bored.", "The news was surprising, so everyone was surprised."], "no": ["I was very exciting about the trip.", "The film was bored."]}, {"kicker": "VERBS", "title": "Keep the tense the same", "bullets": ["Telling a past story? Stay in the past.", "Irregular past: go → went · see → saw · take → took · feel → felt · think → thought · buy → bought"], "ok": ["Last year, our school started a club, and many students joined it."], "no": ["Last year, our school starts a club, and many students joined it."]}]}, {"id": "quiz", "name": "Practice · 14", "type": "quiz", "questions": [{"tier": "START", "label": "PRONOUN | MATCH THE NOUN", "prompt": "The students opened ___ own books.", "options": ["their", "his", "its", "your"], "answer": "their", "why": "The noun is students, which is more than one, so the pronoun is their.", "gate": "Change the students to my brother and say it again."}, {"tier": "START", "label": "PRONOUN | FIND THE NOUN", "prompt": "Khalid lost his keys, but he found them under the bed. What does them replace?", "options": ["his keys", "Khalid", "the bed", "Khalid and the bed"], "answer": "his keys", "why": "Them replaces more than one thing: the keys.", "gate": "Which word does he replace?"}, {"tier": "START", "label": "NUMBER + DISTANCE | SEVERAL NEAR", "prompt": "I am holding two pencils. “___ pencils are sharp.”", "options": ["These", "This", "That", "Those"], "answer": "These", "why": "Two pencils are plural and near the speaker, so use these.", "gate": "Explain why this cannot go before pencils here."}, {"tier": "START", "label": "NUMBER + DISTANCE | ONE FAR", "prompt": "I point to one clock on the far wall. “___ clock is slow.”", "options": ["This", "These", "Those", "That"], "answer": "That", "why": "One clock is singular. It is far from the speaker, so use that.", "gate": "How would the sentence change if the clock were in your hand?"}, {"tier": "START", "label": "RULE | -ED", "prompt": "What do -ed adjectives usually describe?", "options": ["what causes a feeling", "how a person feels", "an action in the past", "a plural noun"], "answer": "how a person feels", "why": "An -ed adjective describes a feeling: I was bored.", "gate": "Say how you feel on a Friday with an -ed adjective."}, {"tier": "START", "label": "ADJECTIVE | WORD ORDER", "prompt": "Which word order is correct?", "options": ["a tall building", "a building tall", "tall a building", "building a tall"], "answer": "a tall building", "why": "In English, the adjective goes before the noun.", "gate": "Describe this classroom with an adjective and a noun."}, {"tier": "START", "label": "RULE | -ING", "prompt": "What do -ing adjectives usually describe?", "options": ["how a person feels", "an action happening now", "a person’s age", "the thing that causes the feeling"], "answer": "the thing that causes the feeling", "why": "An -ing adjective describes the cause: The lesson was boring.", "gate": "Name something that is exciting."}, {"tier": "START", "label": "CHOOSE | FEELING", "prompt": "Omar was ___ about his birthday party.", "options": ["excited", "exciting", "excite", "excitedly"], "answer": "excited", "why": "Omar feels it, so the -ed adjective fits.", "gate": "Say why the party was exciting."}, {"tier": "BUILD", "label": "PRONOUN | CHOOSE", "prompt": "Every city has ___ own problems.", "options": ["its", "it’s", "his", "they"], "answer": "its", "why": "City is one thing, so use its. It’s means it is.", "gate": "Say a sentence with it’s."}, {"tier": "BUILD", "label": "NUMBER + DISTANCE | SEVERAL FAR", "prompt": "I point across the room to three bags. “___ bags are heavy.”", "options": ["That", "This", "Those", "These"], "answer": "Those", "why": "The bags are plural and far from the speaker, so those fits.", "gate": "Change the sentence for three bags beside you."}, {"tier": "BUILD", "label": "ADJECTIVE OR VERB?", "prompt": "In which sentence is worried a verb?", "options": ["The news worried my mother.", "My mother was worried.", "She looked worried.", "A worried man called the school."], "answer": "The news worried my mother.", "why": "Here, worried is the action: the news did it to my mother.", "gate": "Explain what worried describes in one of the other sentences."}, {"tier": "BUILD", "label": "GRAMMAR | -ED OR -ING", "prompt": "The news about the storm was ___.", "options": ["worried", "worrying", "worry", "worries"], "answer": "worrying", "why": "The news causes the feeling, so -ing.", "gate": "Say how people felt with an -ed adjective."}, {"tier": "BUILD", "label": "VERB TENSE", "prompt": "Which sentence keeps the tense consistent?", "options": ["Last year, our school starts a club and many students joined.", "Last year, our school started a club and many students joined.", "Last year, our school started a club and many students join.", "Last year, our school will start a club and many students joined."], "answer": "Last year, our school started a club and many students joined.", "why": "Last year signals the past, so both verbs are past tense.", "gate": "Read one paragraph and check that the tense stays the same."}, {"tier": "EXTEND", "label": "REPAIR | TWO ERRORS", "prompt": "Correct this: The film was bored and the ending was surprised.", "options": ["The film was bored and the ending was surprising.", "The film was boring and the ending was surprised.", "The film was boring and the ending was surprising.", "The films was boring and the ending was surprising."], "answer": "The film was boring and the ending was surprising.", "why": "The film and the ending cause the feelings, so both need -ing.", "gate": "Say how the audience felt with two -ed adjectives."}]}]}, {"short": "LESSON 5", "name": "Writing", "hash": "l5", "kind": "review", "eyebrow": "LESSON 5 · PROBLEM-SOLUTION WRITING", "title": "Writing review", "lead": "Recap the essay, the evidence paragraph and cohesive devices, check your knowledge, then write under exam conditions.", "modes": [{"id": "recap", "name": "Recap slides", "type": "slides", "slides": [{"kicker": "WRITING TASK", "title": "The problem-solution essay", "table": {"head": ["PARAGRAPH", "WHAT IT DOES"], "rows": [["Introduction", "Hook, the problem, and the thesis: the solutions you will explain."], ["Body 1", "Solution 1: topic sentence, example or evidence, explanation."], ["Body 2", "Solution 2: topic sentence, example or evidence, explanation."], ["Conclusion", "Restate the problem, sum up the solutions, final thought."]]}}, {"kicker": "WRITING", "title": "The evidence paragraph", "bullets": ["**Answer** the question in your own words.", "**Evidence**: quote the text exactly.", "**Explanation**: This shows that …", "Cut any sentence that is off the topic."]}, {"kicker": "WRITING", "title": "Cohesive devices", "table": {"head": ["JOB", "USE"], "rows": [["add an idea", "also, in addition"], ["show the other side", "however, on the other hand"], ["cause and effect", "because, so, as a result"], ["give an example", "for instance, for example"], ["finish", "in conclusion, finally"]]}}, {"kicker": "WRITING", "title": "Final check", "bullets": ["Capital letters for names, places and the start of sentences.", "One tense all the way through.", "Opinion words for your view: In my opinion, I believe.", "Read it aloud. Does every sentence help to solve the problem?"]}]}, {"id": "quiz", "name": "Practice · 8", "type": "quiz", "questions": [{"tier": "START", "label": "TYPE | EXAMPLE", "prompt": "Which phrase introduces an example?", "options": ["for instance", "in contrast", "as a result", "likewise"], "answer": "for instance", "why": "For instance tells the reader an example is coming.", "gate": "Finish this: I like sport. For instance, …"}, {"tier": "START", "label": "PARAGRAPH | ORDER", "prompt": "Which order makes a clear evidence paragraph?", "options": ["evidence → title → answer", "explanation → answer → title", "quotation → quotation → quotation", "answer → evidence → explanation"], "answer": "answer → evidence → explanation", "why": "Answer the question first, then prove it, then explain how the proof works.", "gate": "Say the three parts in order."}, {"tier": "BUILD", "label": "SENTENCE JOB | BEFORE A NOUN OR ALONE", "prompt": "Which pair uses a demonstrative before a noun, then on its own?", "options": ["I have a bag. It is mine.", "A bag is here. The bag is mine.", "Mine is blue. It is a bag.", "This bag is mine. This is mine."], "answer": "This bag is mine. This is mine.", "why": "In the first sentence this comes before bag. In the second it stands alone and refers to the bag.", "gate": "Give a similar pair using those."}, {"tier": "BUILD", "label": "PART | OPINION", "prompt": "Which sentence is an OPINION about growing up?", "options": ["Aref lives in Muscat.", "Sidi gave Aref two postcards.", "The drum was made of goatskin.", "In my opinion, the hardest part of growing up is saying goodbye."], "answer": "In my opinion, the hardest part of growing up is saying goodbye.", "why": "An opinion says what you think. The others are facts from the story.", "gate": "Say your own opinion about growing up."}, {"tier": "BUILD", "label": "CUT | OFF-TOPIC", "prompt": "Which sentence should be CUT from a paragraph about sleep and school?", "options": ["Sleep helps the brain remember new information.", "Tired students often make more mistakes.", "A regular bedtime can improve sleep.", "My cousin has a red bicycle."], "answer": "My cousin has a red bicycle.", "why": "It does not support the topic. Cutting it makes the paragraph clearer.", "gate": "Find one sentence in your draft that could be cut."}, {"tier": "EXTEND", "label": "PART | EVIDENCE", "prompt": "Which sentence is EVIDENCE from the text?", "options": ["I think growing up is hard.", "Everyone feels nervous sometimes.", "This shows that change is scary.", "Aref asks, “What if no one likes me?”"], "answer": "Aref asks, “What if no one likes me?”", "why": "Evidence comes from the story, often as a quotation.", "gate": "Find one more quotation you could use."}, {"tier": "EXTEND", "label": "FEEDBACK | MOST USEFUL", "prompt": "Which teacher-check comment is most useful?", "options": ["Nice work.", "Write more.", "Try harder next time.", "Your second solution needs evidence: add a fact or an example."], "answer": "Your second solution needs evidence: add a fact or an example.", "why": "Useful feedback is specific and says what to do.", "gate": "Act on one comment now."}, {"tier": "EXTEND", "label": "ESSAY | NEXT STEP", "prompt": "Your third draft has no cohesive devices between paragraphs. What should you add?", "options": ["more full stops", "a longer title", "more adjectives in the title", "linking words such as as a result, another solution is, however"], "answer": "linking words such as as a result, another solution is, however", "why": "Cohesive devices connect ideas and paragraphs.", "gate": "Add one device to your draft now."}]}, {"id": "task", "name": "Timed writing", "type": "task", "task": {"kicker": "EXAM PRACTICE · 15 MINUTES", "title": "Write one solution paragraph", "prompt": "Problem: many students feel tired at school. Write a paragraph that explains ONE realistic solution.", "plan": ["Choose one solution (for example: phones out of the bedroom at night).", "Write a topic sentence that names the solution.", "Add an example or evidence.", "Explain why it works: This shows that …", "Finish with a sentence that links back to the problem."], "frames": ["One realistic solution is …", "For instance, …", "As a result, …", "This shows that …"], "check": ["My topic sentence names the solution.", "I gave an example.", "I used two cohesive devices.", "I used one -ed or -ing adjective correctly.", "My tense stays the same.", "Capitals and full stops are correct."], "minutes": 15}}]}, {"short": "LESSON 6", "name": "Exam practice", "hash": "l6", "kind": "review", "eyebrow": "LESSON 6 · CATCH-UP AND MIXED PRACTICE", "title": "Mixed exam practice", "lead": "Fifteen mixed questions: vocabulary, grammar and reading. Work alone first, then check with your team.", "modes": [{"id": "recap", "name": "Exam tips", "type": "slides", "slides": [{"kicker": "EXAM SKILLS", "title": "Before you answer", "bullets": ["Read the whole question twice. Underline the key word: not, best, correct.", "Think of the answer first, then look at the options.", "Cross out the answers that are clearly wrong."]}, {"kicker": "EXAM SKILLS", "title": "Word and grammar questions", "bullets": ["Read the whole sentence: the clue is often after the gap.", "Feeling or cause? -ed or -ing.", "One or more? Near or far? this, that, these, those."]}, {"kicker": "EXAM SKILLS", "title": "Reading and writing", "bullets": ["Reading: prove the answer with the exact words from the text.", "Writing: plan first. Topic sentence, example, explanation.", "Leave time to check capitals, full stops and spelling."]}]}, {"id": "quiz", "name": "Mixed practice · 15", "type": "quiz", "questions": [{"tier": "START", "label": "VOCABULARY | TRIUMPH", "prompt": "What is a triumph?", "options": ["a problem you cannot solve", "a great success after effort", "a kind of journey", "a sad memory"], "answer": "a great success after effort", "why": "A triumph is a win you worked for. Growing up has challenges and triumphs.", "gate": "Name one triumph you have had this year."}, {"tier": "START", "label": "MEANING | NOUN", "prompt": "Which word means taking care of yourself without help?", "options": ["self-sufficiency", "supervision", "perception", "reputation"], "answer": "self-sufficiency", "why": "Self means you, and sufficiency means having enough, so you do not need help.", "gate": "Say one thing you can do without help."}, {"tier": "START", "label": "VOCABULARY | CONTEXT", "prompt": "Our school has a good ___ for football.", "options": ["risk", "reputation", "outcome", "adolescence"], "answer": "reputation", "why": "Reputation is the opinion people have about the school.", "gate": "Use reputation about a shop or a team."}, {"tier": "START", "label": "PURPOSE | WHAT THEY DO", "prompt": "What do cohesive devices show?", "options": ["which words are nouns", "how ideas are connected", "how long a text is", "who wrote a text"], "answer": "how ideas are connected", "why": "They are words and phrases that show how sentences, paragraphs or sections relate.", "gate": "Say one cohesive device from your copybook."}, {"tier": "START", "label": "CAUSE | -ING", "prompt": "The long journey to the United States was ___ for Aref.", "options": ["tired", "tire", "tires", "tiring"], "answer": "tiring", "why": "-ing adjectives describe what causes the feeling. The journey causes tiredness.", "gate": "Say one thing that is tiring for you."}, {"tier": "BUILD", "label": "ANALOGY | SHARED IDEA", "prompt": "Adolescence is like a bridge. What do they share?", "options": ["Both take you from one side to the next.", "Both are built by workers.", "Both go over water.", "Both last for one day."], "answer": "Both take you from one side to the next.", "why": "A bridge takes you across a river. Adolescence takes you from childhood to adulthood.", "gate": "What is on each side of this bridge?"}, {"tier": "BUILD", "label": "CONTEXT | FIND THE CLUE", "prompt": "Climbing without a rope is dangerous. It is a big ___.", "options": ["outcome", "reputation", "risk", "adolescence"], "answer": "risk", "why": "Something bad might happen, so it is a risk.", "gate": "Use risk in a sentence about sport."}, {"tier": "BUILD", "label": "PRONOUN | KEEP IT THE SAME", "prompt": "In which sentence does the second pronoun match the word students?", "options": ["If students feel tired, they should sleep earlier.", "If students feel tired, you should sleep earlier.", "If students feel tired, he should sleep earlier.", "If students feel tired, we should sleep earlier."], "answer": "If students feel tired, they should sleep earlier.", "why": "Students is more than one and means other people, so the pronoun is they.", "gate": "Change students to a student. What else changes?"}, {"tier": "BUILD", "label": "REPAIR | KEEP THE MEANING", "prompt": "Two books are beside me. Repair: “This books is new.”", "options": ["That books is new.", "These books are new.", "Those book are new.", "This book are new."], "answer": "These books are new.", "why": "Two nearby books need these and are. The correction keeps both the number and the location.", "gate": "Identify all the changes and explain each one."}, {"tier": "BUILD", "label": "ADJECTIVE OR VERB | -ED", "prompt": "In which sentence is the -ed word a VERB?", "options": ["High-order processes are complicated.", "Aref decided to leave his drum at home.", "Aref was surprised by the gift.", "The prolonged trip made him sleepy."], "answer": "Aref decided to leave his drum at home.", "why": "Decided is an action: what Aref did. Complicated, surprised and prolonged describe a noun.", "gate": "Write a sentence where decided is an action."}, {"tier": "BUILD", "label": "ADJECTIVE | HOW STRONG?", "prompt": "Which sentence shows the strongest feeling?", "options": ["I was extremely worried.", "I was a little worried.", "I was slightly worried.", "I was worried."], "answer": "I was extremely worried.", "why": "Extremely makes the adjective stronger. A little and slightly make it weaker.", "gate": "Say how worried you feel before a test."}, {"tier": "BUILD", "label": "DETAILS | THE HOUSE", "prompt": "Plates piled high with grapes and cherries, Aref’s favourites. What does this detail show?", "options": ["Sidi does not like fruit.", "The house is empty.", "Aref is hungry and bored.", "Sidi makes his home welcoming for Aref."], "answer": "Sidi makes his home welcoming for Aref.", "why": "Preparing Aref’s favourite fruit shows Sidi’s love and care.", "gate": "Find another detail about Sidi’s house."}, {"tier": "EXTEND", "label": "REPAIR | TWO ERRORS", "prompt": "Correct this: “This books are old, and it is heavy.”", "options": ["These books are old, and they are heavy.", "These books are old, and it is heavy.", "This books are old, and they are heavy.", "Those book is old, and they are heavy."], "answer": "These books are old, and they are heavy.", "why": "Books is more than one, so use these and they are.", "gate": "Say the sentence again about one book."}, {"tier": "EXTEND", "label": "CLEAR WRITING | WHO IS IT?", "prompt": "“Ahmed told Omar that he was late.” What is the problem?", "options": ["We do not know who “he” is.", "“He” should be “they”.", "“Told” is the wrong tense.", "There is no pronoun."], "answer": "We do not know who “he” is.", "why": "He could be Ahmed or Omar. Use a name when a pronoun is not clear.", "gate": "Say the sentence again so that it is clear."}, {"tier": "EXTEND", "label": "EXPLAIN | THE LINK", "prompt": "Finish: “Aref sings, ‘No no no, I won’t go.’ This shows…”", "options": ["that he likes singing.", "that the song has six words.", "that he is afraid of leaving the people he loves.", "that he is going to America."], "answer": "that he is afraid of leaving the people he loves.", "why": "A strong explanation links the evidence to Aref’s feelings, not to facts about the song.", "gate": "Write your own This shows that… sentence."}]}]}]};
+const KEY = DATA.storageKey;
+const S = Object.assign({tab: 0, teams: DATA.defaultTeams, scores: Array(9).fill(0), used: {}, dd: null, final: false,
+  pos: {}, mode: {}, res: {}, pickBag: [], lastPick: null}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const J = DATA.jeopardy;
+if (S.dd === null) { const c = Math.floor(Math.random() * J.categories.length), r = 2 + Math.floor(Math.random() * 3); S.dd = c + '-' + r; save(); }
+
+/* ---------- tabs ---------- */
+function renderTabs() {
+  $('#tabs').innerHTML = DATA.tabs.map((t, i) => `<button class="${i === S.tab ? 'active' : ''}" data-i="${i}"><small>${esc(t.short)}</small>${esc(t.name)}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+function go(i) { S.tab = i; save(); location.hash = DATA.tabs[i].hash; render(); }
+function render() {
+  renderTabs();
+  const t = DATA.tabs[S.tab];
+  $('#main').innerHTML = `<div class="eyebrow">${esc(t.eyebrow)}</div><h1>${esc(t.title)}</h1><p class="lead">${rich(t.lead)}</p><div id="pane"></div>`;
+  if (t.kind === 'jeopardy') renderBoard(); else renderReview(t);
+}
+
+/* ---------- Jeopardy ---------- */
+const VALUES = [100, 200, 300, 400, 500];
+function renderBoard() {
+  const n = J.categories.length;
+  let h = `<div class="board" style="grid-template-columns:repeat(${n},1fr)">`;
+  h += J.categories.map(c => `<div class="cat">${esc(c.name)}</div>`).join('');
+  for (let r = 0; r < 5; r++) for (let c = 0; c < n; c++) {
+    const id = c + '-' + r;
+    h += `<button class="cell ${S.used[id] ? 'used' : ''}" data-id="${id}">${S.used[id] ? '' : VALUES[r]}</button>`;
+  }
+  h += '</div>';
+  h += `<div class="scores" id="scores"></div>
+  <div class="tools"><span class="lab">Teams</span><button class="hbtn" id="tMinus">−</button><b id="tN">${S.teams}</b><button class="hbtn" id="tPlus">+</button>
+  <span class="grow" style="flex:1"></span><button class="hbtn" id="finalBtn">⭐ Final question</button><button class="hbtn" id="resetBtn">New game</button></div>`;
+  $('#pane').innerHTML = h;
+  document.querySelectorAll('.cell').forEach(b => b.onclick = () => openClue(b.dataset.id));
+  $('#tMinus').onclick = () => { S.teams = Math.max(2, S.teams - 1); save(); renderBoard(); };
+  $('#tPlus').onclick = () => { S.teams = Math.min(9, S.teams + 1); save(); renderBoard(); };
+  $('#finalBtn').onclick = openFinal;
+  $('#resetBtn').onclick = () => { if (confirm('Start a new game? Scores and the board will reset.')) { S.used = {}; S.scores = Array(9).fill(0); S.dd = null; save(); location.reload(); } };
+  renderScores();
+}
+function renderScores() {
+  const el = $('#scores'); if (!el) return;
+  el.innerHTML = Array.from({length: S.teams}, (_, i) => `<div class="team"><div class="n">TEAM ${i + 1}</div><div class="s ${S.scores[i] < 0 ? 'neg' : ''}">${S.scores[i]}</div>
+    <div class="adj"><button data-t="${i}" data-d="-100">−100</button><button data-t="${i}" data-d="100">+100</button></div></div>`).join('');
+  el.querySelectorAll('.adj button').forEach(b => b.onclick = () => { S.scores[+b.dataset.t] += +b.dataset.d; save(); renderScores(); });
+}
+let clock = null;
+function countdown(sec, el, done) {
+  clearInterval(clock); let left = sec;
+  const tick = () => { if (!el.isConnected) return clearInterval(clock); el.textContent = left; el.classList.toggle('low', left <= 5); if (left-- <= 0) { clearInterval(clock); el.textContent = '⏰'; done && done(); } };
+  tick(); clock = setInterval(tick, 1000);
+}
+function openClue(id) {
+  const [c, r] = id.split('-').map(Number), cat = J.categories[c], q = cat.clues[r], val = VALUES[r];
+  const isDD = id === S.dd && !S.used[id];
+  const ov = $('#clueOv'), card = $('#clueCard');
+  const body = (wager, team) => {
+    const pts = isDD ? wager : val;
+    card.innerHTML = `<div class="clue-top"><span class="chip">${esc(cat.name)}</span><span class="chip y">${isDD ? 'DOUBLE · ' + pts : val}</span>${q.level ? `<span class="chip">${esc(q.level)}</span>` : ''}<div class="ring" id="ring">30</div></div>
+      <div class="clue">${rich(q.q)}</div>
+      <div class="answer" id="ans"><div class="a">${rich(q.a)}</div>${q.why ? `<div class="w">${rich(q.why)}</div>` : ''}</div>
+      <div class="row"><button class="big" id="showA">Show answer</button><button class="big alt" id="again">Restart timer</button></div>
+      <div id="awardBox" style="display:none"><div class="eyebrow" style="margin-top:16px">${isDD ? 'WAS TEAM ' + (team + 1) + ' RIGHT?' : 'TAP EVERY TEAM THAT GOT IT RIGHT'}</div><div class="award" id="award"></div></div>
+      <div class="row"><button class="big y" id="doneB">Done · back to board</button></div>`;
+    const ring = $('#ring'); countdown(30, ring);
+    $('#again').onclick = () => countdown(30, ring);
+    const got = new Set();
+    $('#showA').onclick = () => { $('#ans').classList.add('show'); $('#awardBox').style.display = 'block'; clearInterval(clock); };
+    const aw = $('#award');
+    if (isDD) {
+      aw.innerHTML = `<button data-v="1">✓ Right (+${pts})</button><button data-v="-1">✗ Wrong (−${pts})</button>`;
+      aw.querySelectorAll('button').forEach(b => b.onclick = () => { aw.querySelectorAll('button').forEach(x => x.className = ''); b.className = b.dataset.v === '1' ? 'on' : 'off'; got.clear(); got.add(+b.dataset.v); });
+    } else {
+      aw.innerHTML = Array.from({length: S.teams}, (_, i) => `<button data-t="${i}">Team ${i + 1}</button>`).join('');
+      aw.querySelectorAll('button').forEach(b => b.onclick = () => { const t = +b.dataset.t; got.has(t) ? got.delete(t) : got.add(t); b.classList.toggle('on'); });
+    }
+    $('#doneB').onclick = () => {
+      if (isDD) { const v = [...got][0]; if (v) S.scores[team] += v * pts; }
+      else got.forEach(t => S.scores[t] += val);
+      S.used[id] = 1; save(); clearInterval(clock); ov.classList.remove('show'); renderBoard();
+    };
+  };
+  if (isDD) {
+    card.innerHTML = `<div class="dd">DOUBLE POINTS!</div><p class="lead" style="text-align:center">Pick a team. They answer alone and choose how many points to risk (up to ${Math.max(500, 0)} or their score, whichever is higher).</p>
+      <div class="row" style="justify-content:center"><span class="lab">Team</span><select id="ddT" class="wager">${Array.from({length: S.teams}, (_, i) => `<option value="${i}">Team ${i + 1}</option>`).join('')}</select>
+      <span class="lab">Points</span><input class="wager" id="ddW" type="number" min="0" step="100" value="${val}"><button class="big y" id="ddGo">Show the question</button></div>`;
+    $('#ddGo').onclick = () => { const t = +$('#ddT').value; const max = Math.max(500, S.scores[t]); body(Math.min(max, Math.max(0, +$('#ddW').value || 0)), t); };
+  } else body();
+  ov.classList.add('show');
+}
+function openFinal() {
+  const F = J.final, ov = $('#clueOv'), card = $('#clueCard');
+  card.innerHTML = `<div class="clue-top"><span class="chip p">FINAL QUESTION</span><span class="chip">${esc(F.category)}</span></div>
+    <p class="lead">Every team writes a wager first: how many of its points to risk (up to its score, or up to 500 if it has less).</p>
+    <div class="wgrid">${Array.from({length: S.teams}, (_, i) => `<div class="wt"><b>Team ${i + 1}</b><span>${S.scores[i]}</span><input class="wager" data-t="${i}" type="number" min="0" step="100" value="0"></div>`).join('')}</div>
+    <div class="row"><button class="big y" id="fGo">Show the question</button><button class="big alt" id="fX">Close</button></div>`;
+  $('#fX').onclick = () => ov.classList.remove('show');
+  $('#fGo').onclick = () => {
+    const w = [...card.querySelectorAll('input.wager')].map(x => { const t = +x.dataset.t; return Math.min(Math.max(500, S.scores[t]), Math.max(0, +x.value || 0)); });
+    card.innerHTML = `<div class="clue-top"><span class="chip p">FINAL QUESTION</span><span class="chip">${esc(F.category)}</span><div class="ring" id="ring">60</div></div>
+      <div class="clue">${rich(F.q)}</div><div class="answer" id="ans"><div class="a">${rich(F.a)}</div>${F.why ? `<div class="w">${rich(F.why)}</div>` : ''}</div>
+      <div class="row"><button class="big" id="showA">Show answer</button></div>
+      <div id="awardBox" style="display:none"><div class="eyebrow" style="margin-top:16px">MARK EACH TEAM</div><div class="wgrid" id="fm">${w.map((v, i) => `<div class="wt"><b>Team ${i + 1} · ${v}</b><span><button class="hbtn" data-t="${i}" data-v="1">✓</button> <button class="hbtn" data-t="${i}" data-v="-1">✗</button></span></div>`).join('')}</div></div>
+      <div class="row"><button class="big y" id="fDone">Add the points</button></div>`;
+    countdown(60, $('#ring'));
+    const mark = {};
+    $('#showA').onclick = () => { $('#ans').classList.add('show'); $('#awardBox').style.display = 'block'; clearInterval(clock); };
+    card.querySelectorAll('#fm button').forEach(b => b.onclick = () => { mark[b.dataset.t] = +b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+    $('#fDone').onclick = () => { Object.entries(mark).forEach(([t, v]) => S.scores[+t] += v * w[+t]); save(); clearInterval(clock); ov.classList.remove('show'); renderBoard(); };
+  };
+  ov.classList.add('show');
+}
+
+/* ---------- review tabs ---------- */
+function shuffled(q, seed) {
+  const o = q.options.map((t, i) => ({t, i})); let x = seed * 9301 + 49297;
+  for (let i = o.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o.map(v => v.t);
+}
+function renderReview(t) {
+  const modes = t.modes; const m = S.mode[t.hash] || modes[0].id;
+  const pane = $('#pane');
+  pane.innerHTML = `<div class="modes">${modes.map(x => `<button data-m="${x.id}" class="${x.id === m ? 'active' : ''}">${esc(x.name)}</button>`).join('')}</div><div id="body"></div>`;
+  pane.querySelectorAll('.modes button').forEach(b => b.onclick = () => { S.mode[t.hash] = b.dataset.m; save(); renderReview(t); });
+  const mode = modes.find(x => x.id === m);
+  if (mode.type === 'slides') renderSlides(t, mode); else if (mode.type === 'quiz') renderQuiz(t, mode); else renderTask(mode);
+}
+const posKey = (t, mode) => t.hash + ':' + mode.id;
+function renderSlides(t, mode) {
+  const k = posKey(t, mode); let i = Math.min(S.pos[k] || 0, mode.slides.length - 1);
+  const sl = mode.slides[i]; let h = `<div class="slide">${sl.kicker ? `<div class="eyebrow">${esc(sl.kicker)}</div>` : ''}<h2>${rich(sl.title)}</h2>`;
+  if (sl.bullets) h += `<ul>${sl.bullets.map(b => `<li>${rich(b)}</li>`).join('')}</ul>`;
+  if (sl.table) h += `<table><tr>${sl.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${sl.table.rows.map(r => `<tr>${r.map(x => `<td>${rich(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  if (sl.ok) h += `<div class="ex"><div class="ok"><b>✓ CORRECT</b>${sl.ok.map(rich).join('<br>')}</div><div class="no"><b>✗ NOT CORRECT</b>${sl.no.map(rich).join('<br>')}</div></div>`;
+  if (sl.note) h += `<div class="note">${rich(sl.note)}</div>`;
+  h += `</div><div class="nav2"><button class="big alt" id="pv">← Back</button><span class="count">${i + 1} / ${mode.slides.length}</span><button class="big" id="nx">Next →</button></div>`;
+  $('#body').innerHTML = h;
+  const move = d => { S.pos[k] = Math.max(0, Math.min(mode.slides.length - 1, i + d)); save(); renderSlides(t, mode); };
+  $('#pv').onclick = () => move(-1); $('#nx').onclick = () => move(1); keyMove = move; keyPick = null;
+}
+function renderQuiz(t, mode) {
+  const k = posKey(t, mode); const qs = mode.questions; let i = Math.min(S.pos[k] || 0, qs.length - 1);
+  const q = qs[i]; const opts = shuffled(q, i + 7 + t.hash.length); const res = S.res[k] || {};
+  const done = res[i] !== undefined;
+  let h = `<div class="qwrap ${mode.passage ? 'withp' : ''}">`;
+  if (mode.passage) h += `<div class="passage"><h3>${esc(mode.passage.title)}</h3>${mode.passage.paras.map((p, n) => `<p><span class="pn">${n + 1}</span>${rich(p)}</p>`).join('')}</div>`;
+  h += `<div class="q"><div class="qtop">${q.tier ? `<span class="chip y">${esc(q.tier)}</span>` : ''}<span class="chip">${esc(q.label || '')}</span><span class="count" style="margin-left:auto;color:var(--muted);font-weight:700">Question ${i + 1} of ${qs.length}</span></div>
+    <div class="qp">${rich(q.prompt)}</div><div class="opts">${opts.map((o, n) => `<button class="opt" data-o="${esc(o)}"><span class="k">${'ABCD'[n]}</span><span>${rich(o)}</span></button>`).join('')}</div>
+    <div class="why" id="why"><b>Why:</b> ${rich(q.why || '')}${q.gate ? `<br><b>Think deeper:</b> ${rich(q.gate)}` : ''}</div>
+    <div class="nav2"><button class="big alt" id="pv">← Back</button><button class="big alt" id="rv">Show answer</button><button class="big" id="nx">Next →</button>
+    <span class="count" style="margin-left:auto">First try: ${Object.values(res).filter(v => v === 1).length} / ${Object.keys(res).length}</span></div>
+    <div class="dots">${qs.map((_, n) => `<span data-n="${n}" class="${n === i ? 'cur' : ''} ${res[n] === 1 ? 'ok' : res[n] === 0 ? 'bad' : ''}">${n + 1}</span>`).join('')}</div></div></div>`;
+  $('#body').innerHTML = h;
+  const reveal = () => { document.querySelectorAll('.opt').forEach(b => { if (b.dataset.o === q.answer) b.classList.add('right'); }); $('#why').classList.add('show'); };
+  const choose = b => {
+    if (!b) return;
+    if (b.dataset.o !== q.answer) b.classList.add('wrong');
+    if (res[i] === undefined) { res[i] = b.dataset.o === q.answer ? 1 : 0; S.res[k] = res; save(); }
+    reveal(); const c = document.querySelector('.nav2 .count'); if (c) c.textContent = `First try: ${Object.values(res).filter(v => v === 1).length} / ${Object.keys(res).length}`;
+    document.querySelectorAll('.dots span').forEach(d => { const n = +d.dataset.n; d.classList.toggle('ok', res[n] === 1); d.classList.toggle('bad', res[n] === 0); });
+  };
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(b));
+  const move = d => { S.pos[k] = Math.max(0, Math.min(qs.length - 1, i + d)); save(); renderQuiz(t, mode); };
+  $('#pv').onclick = () => move(-1); $('#nx').onclick = () => move(1); $('#rv').onclick = reveal;
+  document.querySelectorAll('.dots span').forEach(d => d.onclick = () => { S.pos[k] = +d.dataset.n; save(); renderQuiz(t, mode); });
+  keyMove = move; keyPick = n => choose(document.querySelectorAll('.opt')[n]);
+  if (done) reveal();
+}
+function renderTask(mode) {
+  const T = mode.task;
+  $('#body').innerHTML = `<div class="task"><div class="eyebrow">${esc(T.kicker)}</div><h2>${rich(T.title)}</h2><div class="prompt">${rich(T.prompt)}</div>
+    <div class="cols"><div><h3>PLAN</h3><ol>${T.plan.map(x => `<li>${rich(x)}</li>`).join('')}</ol>${T.frames ? `<h3>USEFUL LANGUAGE</h3><ul>${T.frames.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}</div>
+    <div><h3>CHECKLIST</h3>${T.check.map(x => `<label><input type="checkbox">${rich(x)}</label>`).join('')}
+    <div class="row"><button class="big y" id="wT">Start ${T.minutes}-minute timer</button></div></div></div></div>`;
+  $('#wT').onclick = () => startTimer(T.minutes * 60);
+  keyMove = null; keyPick = null;
+}
+
+/* ---------- picker + timer ---------- */
+function pick() {
+  if (!S.pickBag.length || S.pickBag.some(x => x >= S.teams)) S.pickBag = Array.from({length: S.teams}, (_, i) => i).sort(() => Math.random() - .5);
+  const t = S.pickBag.pop(); save();
+  $('#pickT').textContent = 'Team ' + (t + 1); $('#pickS').textContent = 'Student ' + (1 + Math.floor(Math.random() * 3));
+  $('#pickOv').classList.add('show');
+}
+$('#pickBtn').onclick = pick; $('#pickClose').onclick = () => $('#pickOv').classList.remove('show');
+const LENS = [30, 60, 90, 120, 300, 600, 900]; let tLen = 60, tLeft = 60, tId = null;
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function startTimer(sec) {
+  clearInterval(tId); tLeft = sec; tLen = sec; $('#tmr').textContent = fmt(tLeft); $('#tmrBtn').classList.add('on');
+  tId = setInterval(() => { tLeft--; $('#tmr').textContent = fmt(Math.max(0, tLeft)); if (tLeft <= 0) { clearInterval(tId); tId = null; $('#tmrBtn').classList.remove('on'); $('#tmr').textContent = 'Time!'; } }, 1000);
+}
+$('#tmrBtn').onclick = () => { if (tId) { clearInterval(tId); tId = null; $('#tmrBtn').classList.remove('on'); $('#tmr').textContent = fmt(tLen); } else startTimer(tLen); };
+$('#tmrLen').onclick = () => { tLen = LENS[(LENS.indexOf(tLen) + 1) % LENS.length]; $('#tmrLen').textContent = tLen < 120 ? tLen + ' s' : tLen / 60 + ' min'; if (!tId) $('#tmr').textContent = fmt(tLen); };
+let keyMove = null, keyPick = null;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if ($('#clueOv').classList.contains('show')) { if (e.key === 'Escape') $('#clueOv').classList.remove('show'); return; }
+  if (e.key === 'ArrowRight' && keyMove) keyMove(1);
+  else if (e.key === 'ArrowLeft' && keyMove) keyMove(-1);
+  else if (/^[1-4]$/.test(e.key) && keyPick) keyPick(+e.key - 1);
+  else if (e.key === 'p' || e.key === 'P') pick();
+  else if (e.key === 't' || e.key === 'T') $('#tmrBtn').click();
+  else if (e.key === 'Escape') $('#pickOv').classList.remove('show');
+});
+const fromHash = DATA.tabs.findIndex(t => '#' + t.hash === location.hash);
+if (fromHash >= 0) S.tab = fromHash;
+render();
+</script>
+</body>
+</html>
